@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VANGUARD ATHLETIC | Membership, Recovery & Club Amenities</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        editorial: {
+                            canvas: '#f8f8f6',
+                            stone: '#f2f2ef',
+                            surface: '#ffffff',
+                            border: '#e4e4df',
+                            ink: '#111211',
+                            muted: '#525552',
+                            blue: '#0b5cff',
+                            orange: '#ff5a1f',
+                            green: '#108a43',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tabular figures & monospace precision for pricing, capacities, and schedules */
+        .tabular-nums-data {
+            font-variant-numeric: tabular-nums;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-editorial-canvas text-editorial-ink font-sans antialiased selection:bg-editorial-blue selection:text-white">
+
+    <!-- ==================== 1. TOP UTILITY & LIVE ZONE CAPACITY BAR ==================== -->
+    <div class="bg-editorial-surface border-b border-editorial-border text-xs tabular-nums-data">
+        <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+            <!-- Zone Capacity Pills & Live Refresh -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 xl:pb-0">
+                <span class="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-editorial-green bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-editorial-green animate-pulse"></span>
+                    LIVE ZONE CAPACITY
+                </span>
+
+                <div id="capacity-zones-container" class="flex items-center gap-2 shrink-0">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <button type="button" onclick="refreshZoneCapacity()" title="Refresh Live Zone Telemetry"
+                    class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-editorial-stone hover:bg-blue-50 border border-editorial-border hover:border-blue-200 font-mono text-[11px] font-semibold text-editorial-muted hover:text-editorial-blue transition cursor-pointer">
+                    <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                    <span id="capacity-last-sync">Synced just now</span>
+                </button>
+            </div>
+
+            <!-- Club Hours & Trial Trigger -->
+            <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3 text-[11px] text-editorial-muted">
+                <span class="inline-flex items-center gap-1.5 font-mono font-medium">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-editorial-blue"></i>
+                    <span>Mon–Sat 05:00–22:30 • Sun 06:30–20:00</span>
+                </span>
+                <button type="button" onclick="openTrialModal()"
+                    class="inline-flex items-center gap-1 font-bold text-editorial-blue hover:underline cursor-pointer">
+                    <span>Start Free Trial</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. STICKY MULTI-PAGE NAVIGATION HEADER ==================== -->
+    <header class="bg-editorial-surface/95 backdrop-blur-md border-b border-editorial-border sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+            <!-- Geometric Brand Emblem + VANGUARD ATHLETIC Wordmark -->
+            <div class="flex items-center gap-6 lg:gap-7 shrink-0">
+                <a href="index.html" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-editorial-ink flex items-center justify-center shadow-xs group-hover:bg-editorial-blue transition" aria-hidden="true">
+                        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 5l8 14 8-14"></path>
+                            <path d="M8.5 5L12 11l3.5-6"></path>
+                        </svg>
+                    </div>
+                    <div class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-editorial-ink leading-none">
+                        VANGUARD <span class="text-editorial-blue">ATHLETIC</span>
+                    </div>
+                </a>
+
+                <!-- Primary Multi-Page Navigation -->
+                <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+                    <a href="index.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-stone transition">Home</a>
+                    <a href="schedule.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-stone transition">Schedule</a>
+                    <a href="programs.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-stone transition">Programs</a>
+                    <a href="coaches.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-stone transition">Coaches</a>
+                    <a href="membership.html" aria-current="page" class="px-3 py-2 rounded-lg text-sm font-bold text-editorial-blue bg-blue-50 transition">Membership</a>
+                    <a href="auth.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-stone transition">Member Portal</a>
+                </nav>
+            </div>
+
+            <!-- Right Controls: Live Search, Start Free Trial CTA, Mobile Menu -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="relative hidden sm:block">
+                    <i data-lucide="search" class="w-4 h-4 text-editorial-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input id="global-search-input" type="search" placeholder="Search tiers, sauna, lab, perks..."
+                        class="bg-editorial-stone border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-full pl-9 pr-4 py-1.5 text-xs text-editorial-ink placeholder:text-editorial-muted w-44 md:w-56 xl:w-64 transition">
+                </div>
+
+                <button type="button" onclick="openTrialModal()"
+                    class="bg-editorial-blue hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-full shadow-2xs transition cursor-pointer shrink-0">
+                    Start Free Trial
+                </button>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu"
+                    class="lg:hidden p-2 rounded-lg bg-editorial-stone border border-editorial-border text-editorial-ink hover:bg-editorial-border/50 cursor-pointer">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-nav" class="hidden lg:hidden bg-editorial-surface border-t border-editorial-border px-4 py-3 space-y-3 shadow-lg">
+            <input id="mobile-search-input" type="search" placeholder="Search tiers, sauna, lab, perks..."
+                class="w-full bg-editorial-stone border border-editorial-border rounded-xl px-3.5 py-2 text-xs text-editorial-ink">
+            <div class="grid grid-cols-3 gap-2 text-center text-xs font-semibold">
+                <a href="index.html" onclick="closeMobileMenu()" class="bg-editorial-stone text-editorial-ink py-2 rounded-lg">Home</a>
+                <a href="schedule.html" onclick="closeMobileMenu()" class="bg-editorial-stone text-editorial-ink py-2 rounded-lg">Schedule</a>
+                <a href="programs.html" onclick="closeMobileMenu()" class="bg-editorial-stone text-editorial-ink py-2 rounded-lg">Programs</a>
+                <a href="coaches.html" onclick="closeMobileMenu()" class="bg-editorial-stone text-editorial-ink py-2 rounded-lg">Coaches</a>
+                <a href="membership.html" onclick="closeMobileMenu()" class="bg-blue-50 border border-blue-200 text-editorial-blue font-bold py-2 rounded-lg">Membership</a>
+                <a href="auth.html" onclick="closeMobileMenu()" class="bg-editorial-stone text-editorial-ink py-2 rounded-lg">Member Portal</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <main class="max-w-7xl mx-auto px-4 py-7 space-y-10">
+
+        <!-- ==================== 3. HERO & LIVE CLUB TELEMETRY STRIP ==================== -->
+        <section class="bg-editorial-surface border border-editorial-border rounded-2xl p-6 sm:p-8 space-y-6 tabular-nums-data" aria-label="Membership Overview and Facility Standards">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center border-b border-editorial-border pb-6">
+                <div class="lg:col-span-8 space-y-2.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-editorial-blue bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+                            <i data-lucide="shield-check" class="w-3 h-3"></i>
+                            MEMBERSHIP & RECOVERY CLUB
+                        </span>
+                        <span class="font-mono text-xs font-semibold text-editorial-green">Save 20% on Annual Plans</span>
+                        <span id="saved-tier-status-badge" class="hidden font-mono text-[11px] font-bold text-editorial-orange bg-orange-50 border border-orange-200 px-2.5 py-0.5 rounded-full">
+                            Selected: Performance
+                        </span>
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-editorial-ink tracking-tight leading-tight">
+                        Transparent Membership Tiers & Contrast Recovery Access
+                    </h1>
+                    <p class="text-xs sm:text-sm text-editorial-muted max-w-2xl leading-relaxed">
+                        Built around a 28,000 sq ft daylight performance club with capped floor occupancy, coached strength and turf tracks, thermal contrast suites, and applied lab testing.
+                    </p>
+                </div>
+
+                <!-- Hero Actions -->
+                <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-2.5">
+                    <button type="button" onclick="openTrialModal()"
+                        class="bg-editorial-blue hover:bg-blue-700 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition cursor-pointer inline-flex items-center justify-center gap-2">
+                        <i data-lucide="ticket" class="w-4 h-4"></i>
+                        <span>Start Free Trial Pass</span>
+                    </button>
+                    <a href="#cost-estimator"
+                        class="bg-editorial-stone hover:bg-editorial-border/60 border border-editorial-border text-editorial-ink font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition inline-flex items-center justify-center gap-2">
+                        <i data-lucide="calculator" class="w-4 h-4 text-editorial-orange"></i>
+                        <span>Estimate Monthly Investment</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Live Club Telemetry Strip (28,000 sq ft + Live Zones) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-editorial-stone/70 border border-editorial-border rounded-xl p-4">
+                    <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-muted">Facility Footprint</div>
+                    <div class="font-mono font-bold text-xl sm:text-2xl text-editorial-ink mt-1">28,000 SQ FT</div>
+                    <div class="text-[11px] text-editorial-muted mt-0.5">Daylight platforms, 40m turf & recovery</div>
+                </div>
+
+                <div class="bg-editorial-stone/70 border border-editorial-border rounded-xl p-4">
+                    <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-muted">Strength Floor Now</div>
+                    <div id="hero-metric-strength" class="font-mono font-bold text-xl sm:text-2xl text-editorial-blue mt-1">64% FULL</div>
+                    <div class="text-[11px] text-editorial-muted mt-0.5">18 competition & training racks</div>
+                </div>
+
+                <div class="bg-editorial-stone/70 border border-editorial-border rounded-xl p-4">
+                    <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-muted">Conditioning Turf Now</div>
+                    <div id="hero-metric-turf" class="font-mono font-bold text-xl sm:text-2xl text-editorial-green mt-1">42% FULL</div>
+                    <div class="text-[11px] text-editorial-muted mt-0.5">Sleds, ergometers & agility lanes</div>
+                </div>
+
+                <div class="bg-editorial-stone/70 border border-editorial-border rounded-xl p-4">
+                    <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-muted">Recovery Suite Now</div>
+                    <div id="hero-metric-recovery" class="font-mono font-bold text-xl sm:text-2xl text-editorial-orange mt-1">79% FULL</div>
+                    <div class="text-[11px] text-editorial-muted mt-0.5">Cedar sauna, cold plunge & lounge</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. MEMBERSHIP TIERS COMPARISON (MONTHLY VS ANNUAL 20% OFF) ==================== -->
+        <section id="membership-tiers" class="space-y-5 tabular-nums-data" aria-label="Membership Tiers Comparison">
+            <div class="bg-editorial-surface border border-editorial-border rounded-2xl p-5 sm:p-7 space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-editorial-border pb-4">
+                    <div>
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-blue">MEMBERSHIP PLANS</span>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-editorial-ink mt-0.5">
+                            Choose Your Training & Recovery Tier
+                        </h2>
+                        <p class="text-xs sm:text-sm text-editorial-muted mt-0.5">
+                            Switch between monthly rolling billing and annual billing to save 20% across every tier.
+                        </p>
+                    </div>
+
+                    <!-- Monthly vs Annual Toggle -->
+                    <div class="inline-flex items-center bg-editorial-stone border border-editorial-border p-1 rounded-xl self-start md:self-auto shrink-0" role="group" aria-label="Billing Cycle Toggle">
+                        <button type="button" id="billing-monthly-btn" onclick="setBillingCycle('MONTHLY')"
+                            class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-editorial-ink text-white transition cursor-pointer">
+                            Monthly Billing
+                        </button>
+                        <button type="button" id="billing-annual-btn" onclick="setBillingCycle('ANNUAL')"
+                            class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-editorial-muted hover:text-editorial-ink transition cursor-pointer inline-flex items-center gap-1.5">
+                            <span>Annual Billing</span>
+                            <span class="font-mono text-[10px] font-bold bg-emerald-50 text-editorial-green border border-emerald-200 px-1.5 py-0.2 rounded">SAVE 20%</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3 Membership Tier Cards -->
+                <div id="membership-tiers-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. INTERACTIVE MONTHLY INVESTMENT & ADD-ON ESTIMATOR ==================== -->
+        <section id="cost-estimator" class="bg-editorial-surface border border-editorial-border rounded-2xl p-6 sm:p-8 space-y-6 tabular-nums-data" aria-label="Interactive Monthly Investment Estimator">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-editorial-border pb-4">
+                <div>
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-orange">CUSTOM INVESTMENT CALCULATOR</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-editorial-ink mt-0.5">
+                        Monthly Investment & Add-On Estimator
+                    </h2>
+                    <p class="text-xs sm:text-sm text-editorial-muted mt-0.5">
+                        Combine a base membership tier and billing cycle with optional diagnostics, contrast priority, or 1-on-1 coaching check-ins.
+                    </p>
+                </div>
+                <button type="button" onclick="resetEstimatorAddOns()"
+                    class="self-start md:self-auto px-3 py-1.5 rounded-xl text-xs font-bold text-editorial-muted hover:text-editorial-blue hover:bg-blue-50 transition cursor-pointer">
+                    Clear Optional Add-Ons
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left 7 Cols: Base Tier + Add-On Checkboxes -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="space-y-2">
+                        <label for="estimator-tier-select" class="block font-mono text-[11px] font-bold uppercase tracking-wider text-editorial-muted">
+                            1. Select Base Membership Tier
+                        </label>
+                        <select id="estimator-tier-select" onchange="selectTier(this.value)"
+                            class="w-full bg-editorial-stone border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold text-editorial-ink cursor-pointer">
+                            <option value="foundations">Foundations — Open Floor + 4 Coached Classes / mo</option>
+                            <option value="performance">Performance — Unlimited Coached Classes + Recovery Suite</option>
+                            <option value="all-access-lab">All-Access Lab — Unlimited Classes + Lab & Contrast Priority</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-editorial-muted">
+                            2. Toggle Optional Monthly Add-Ons
+                        </div>
+                        <div id="estimator-addons-container" class="space-y-2.5">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 5 Cols: Live Tabular Calculation Summary Card -->
+                <div class="lg:col-span-5 bg-editorial-canvas border border-editorial-border rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-editorial-border pb-3">
+                        <div>
+                            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-blue">LIVE ESTIMATE</span>
+                            <h3 id="estimator-selected-tier-name" class="font-display font-bold text-lg text-editorial-ink mt-0.5">Performance Tier</h3>
+                        </div>
+                        <span id="estimator-cycle-pill" class="font-mono text-[11px] font-bold bg-editorial-stone border border-editorial-border text-editorial-ink px-2.5 py-1 rounded-full">
+                            MONTHLY
+                        </span>
+                    </div>
+
+                    <dl class="space-y-2 text-xs">
+                        <div class="flex items-center justify-between py-1">
+                            <dt class="text-editorial-muted font-medium">Base Membership Rate</dt>
+                            <dd id="est-base-rate" class="font-mono font-bold text-editorial-ink">$185/mo</dd>
+                        </div>
+                        <div class="flex items-center justify-between py-1">
+                            <dt class="text-editorial-muted font-medium">Selected Add-Ons (<span id="est-addon-count">0</span>)</dt>
+                            <dd id="est-addons-total" class="font-mono font-bold text-editorial-ink">+$0/mo</dd>
+                        </div>
+                        <div id="est-annual-savings-row" class="hidden flex items-center justify-between py-1 text-editorial-green">
+                            <dt class="font-semibold">Annual 20% Discount Applied</dt>
+                            <dd id="est-monthly-savings" class="font-mono font-bold">-$37/mo</dd>
+                        </div>
+                    </dl>
+
+                    <div class="border-t border-editorial-border pt-3.5 space-y-1">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-xs font-bold text-editorial-ink">Estimated Monthly Total</span>
+                            <span id="est-grand-monthly" class="font-mono font-bold text-2xl sm:text-3xl text-editorial-ink">$185/mo</span>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-editorial-muted">
+                            <span>Billed equivalent</span>
+                            <span id="est-billed-equivalent" class="font-mono font-semibold text-editorial-ink">$185 billed monthly</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-2">
+                        <button type="button" onclick="openTrialModalForEstimator()"
+                            class="flex-1 bg-editorial-blue hover:bg-blue-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer inline-flex items-center justify-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                            <span>Start Trial With This Plan</span>
+                        </button>
+                        <a href="schedule.html"
+                            class="px-4 py-2.5 rounded-xl bg-editorial-surface hover:bg-editorial-stone border border-editorial-border text-xs font-bold text-editorial-ink transition inline-flex items-center justify-center">
+                            Schedule
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. RECOVERY SUITE & CLUB AMENITIES SHOWCASE ==================== -->
+        <section id="recovery-amenities" class="bg-editorial-surface border border-editorial-border rounded-2xl p-6 sm:p-8 space-y-6 tabular-nums-data" aria-label="Recovery Suite and Club Amenities">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-editorial-border pb-4">
+                <div>
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-green">RECOVERY & AMENITIES</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-editorial-ink mt-0.5">
+                        Contrast Therapy, Recovery Lounge & Club Standards
+                    </h2>
+                    <p class="text-xs sm:text-sm text-editorial-muted mt-0.5 max-w-2xl">
+                        Every training floor is paired with recovery protocols and day-to-day club amenities designed for consistency before and after sessions.
+                    </p>
+                </div>
+                <a href="coaches.html#performance-lab" class="text-xs font-bold text-editorial-blue hover:underline inline-flex items-center gap-1 shrink-0">
+                    <span>Inspect Performance Lab Protocols</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+
+            <div id="amenities-grid-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== 7. TRANSPARENT TIER COMPARISON MATRIX ==================== -->
+        <section class="bg-editorial-surface border border-editorial-border rounded-2xl p-6 sm:p-8 space-y-5 tabular-nums-data" aria-label="Transparent Tier Comparison Matrix">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-editorial-border pb-4">
+                <div>
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-blue">FEATURE MATRIX</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-editorial-ink mt-0.5">
+                        Side-by-Side Membership Matrix
+                    </h2>
+                </div>
+                <span class="font-mono text-[11px] font-semibold text-editorial-muted">No hidden annual locker or maintenance fees</span>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="border-b border-editorial-border bg-editorial-stone/70 font-mono text-[11px] uppercase tracking-wider text-editorial-muted">
+                            <th class="py-3 px-4 rounded-tl-xl">Feature / Access</th>
+                            <th class="py-3 px-4">Foundations</th>
+                            <th class="py-3 px-4 text-editorial-blue">Performance</th>
+                            <th class="py-3 px-4 rounded-tr-xl text-editorial-orange">All-Access Lab</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparison-matrix-body" class="divide-y divide-editorial-border">
+                        <!-- Populated dynamically via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== 8. MEMBERSHIP & BILLING FAQ ACCORDION ==================== -->
+        <section class="bg-editorial-surface border border-editorial-border rounded-2xl p-6 sm:p-8 space-y-5" aria-label="Membership and Billing FAQ">
+            <div class="border-b border-editorial-border pb-4">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-orange">MEMBERSHIP & BILLING FAQ</span>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-editorial-ink mt-0.5">
+                    Frequently Asked Questions
+                </h2>
+            </div>
+
+            <div id="membership-faq-container" class="divide-y divide-editorial-border">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 9. DAYLIGHT MULTI-PAGE FOOTER ==================== -->
+    <footer class="bg-editorial-surface border-t border-editorial-border mt-16">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-editorial-border">
+
+                <!-- Brand & Club Info -->
+                <div class="lg:col-span-4 space-y-3.5">
+                    <a href="index.html" class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-editorial-ink flex items-center justify-center text-white">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 5l8 14 8-14"></path>
+                                <path d="M8.5 5L12 11l3.5-6"></path>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-lg text-editorial-ink">VANGUARD <span class="text-editorial-blue">ATHLETIC</span></span>
+                    </a>
+                    <p class="text-xs text-editorial-muted leading-relaxed">
+                        28,000 sq ft performance club offering barbell strength, conditioning turf, contrast thermal recovery, and applied diagnostics.
+                    </p>
+                    <div class="text-xs text-editorial-ink space-y-1.5 pt-1 tabular-nums-data">
+                        <div class="flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-editorial-blue shrink-0 mt-0.5"></i>
+                            <span>410 Foundry Way, Performance District • Member Parking Included</span>
+                        </div>
+                        <div class="flex items-center gap-2 font-mono text-[11px]">
+                            <i data-lucide="clock" class="w-4 h-4 text-editorial-green shrink-0"></i>
+                            <span>Mon–Sat: 05:00–22:30 • Sun: 06:30–20:00</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-editorial-muted shrink-0"></i>
+                            <span>membership@vanguardathletic.example</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Club Pages -->
+                <div class="lg:col-span-2 space-y-2.5 text-xs">
+                    <h4 class="font-mono font-bold text-editorial-ink uppercase tracking-wider mb-3">Club Pages</h4>
+                    <ul class="space-y-2 text-editorial-muted font-medium">
+                        <li><a href="index.html" class="hover:text-editorial-blue transition">Home Front Page</a></li>
+                        <li><a href="schedule.html" class="hover:text-editorial-blue transition">Class Schedule</a></li>
+                        <li><a href="programs.html" class="hover:text-editorial-blue transition">Training Programs</a></li>
+                        <li><a href="coaches.html" class="hover:text-editorial-blue transition">Coaches & Lab</a></li>
+                        <li><a href="membership.html" class="text-editorial-blue font-bold">Membership & Recovery</a></li>
+                        <li><a href="auth.html" class="hover:text-editorial-blue transition">Member Portal</a></li>
+                    </ul>
+                </div>
+
+                <!-- Tiers & Recovery -->
+                <div class="lg:col-span-2 space-y-2.5 text-xs">
+                    <h4 class="font-mono font-bold text-editorial-ink uppercase tracking-wider mb-3">Plans & Recovery</h4>
+                    <ul class="space-y-2 text-editorial-muted font-medium">
+                        <li><button type="button" onclick="selectTier('foundations')" class="hover:text-editorial-blue transition cursor-pointer text-left">Foundations Tier</button></li>
+                        <li><button type="button" onclick="selectTier('performance')" class="hover:text-editorial-blue transition cursor-pointer text-left">Performance Tier</button></li>
+                        <li><button type="button" onclick="selectTier('all-access-lab')" class="hover:text-editorial-blue transition cursor-pointer text-left">All-Access Lab Tier</button></li>
+                        <li><a href="#recovery-amenities" class="hover:text-editorial-blue transition">Contrast Sauna & Plunge</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Dispatch -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="font-mono font-bold text-editorial-ink text-xs uppercase tracking-wider">Club & Recovery Dispatch</h4>
+                    <p class="text-xs text-editorial-muted">
+                        Get seasonal founding-rate openings, thermal recovery protocols, and training cycle dates.
+                    </p>
+                    <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="space-y-2.5">
+                        <div class="flex gap-2">
+                            <input id="newsletter-email" type="email" required placeholder="Enter your email address"
+                                class="flex-1 bg-editorial-stone border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3.5 py-2 text-xs text-editorial-ink">
+                            <button type="submit" class="bg-editorial-blue hover:bg-blue-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition shrink-0 cursor-pointer">
+                                Subscribe
+                            </button>
+                        </div>
+                        <p id="newsletter-feedback" class="hidden text-xs font-bold text-editorial-green"></p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-editorial-muted tabular-nums-data">
+                <p>© 2026 Vanguard Athletic Club. All rights reserved.</p>
+                <div class="flex gap-5 font-medium">
+                    <a href="membership.html" class="hover:text-editorial-ink">Membership Terms</a>
+                    <a href="schedule.html" class="hover:text-editorial-ink">Booking Policy</a>
+                    <a href="auth.html" class="hover:text-editorial-ink">Member Portal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== START FREE TRIAL / ENROLLMENT MODAL ==================== -->
+    <div id="trial-modal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="trial-modal-title">
+        <div class="bg-editorial-surface border border-editorial-border rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 tabular-nums-data">
+            <div class="flex items-center justify-between border-b border-editorial-border pb-3">
+                <div>
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-blue">VANGUARD ATHLETIC</span>
+                    <h3 id="trial-modal-title" class="font-display font-bold text-lg text-editorial-ink">Start Free Trial & Plan Pass</h3>
+                </div>
+                <button type="button" onclick="closeTrialModal()" aria-label="Close Trial Modal"
+                    class="p-1.5 rounded-lg bg-editorial-stone hover:bg-editorial-border text-editorial-ink transition cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div id="modal-plan-summary-box" class="bg-editorial-stone/80 border border-editorial-border rounded-xl p-3 text-xs flex items-center justify-between">
+                <div>
+                    <span class="font-mono text-[10px] font-bold uppercase text-editorial-muted block">Selected Plan</span>
+                    <span id="modal-selected-plan-label" class="font-bold text-editorial-ink">Performance (Monthly)</span>
+                </div>
+                <span id="modal-selected-plan-price" class="font-mono font-bold text-sm text-editorial-blue">$185/mo</span>
+            </div>
+
+            <form id="trial-form" onsubmit="handleTrialSubmit(event)" class="space-y-3.5 text-xs">
+                <div>
+                    <label for="trial-name" class="block font-bold text-editorial-ink mb-1">Full Name</label>
+                    <input id="trial-name" type="text" required placeholder="Kavita Nair"
+                        class="w-full bg-editorial-stone border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3.5 py-2 text-editorial-ink">
+                </div>
+
+                <div>
+                    <label for="trial-email" class="block font-bold text-editorial-ink mb-1">Email Address</label>
+                    <input id="trial-email" type="email" required placeholder="kavita@example.com"
+                        class="w-full bg-editorial-stone border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3.5 py-2 text-editorial-ink">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="trial-tier-select" class="block font-bold text-editorial-ink mb-1">Membership Tier</label>
+                        <select id="trial-tier-select" onchange="selectTier(this.value)"
+                            class="w-full bg-editorial-stone border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3 py-2 font-bold text-editorial-ink cursor-pointer">
+                            <option value="foundations">Foundations</option>
+                            <option value="performance">Performance</option>
+                            <option value="all-access-lab">All-Access Lab</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="trial-window" class="block font-bold text-editorial-ink mb-1">Preferred Visit Window</label>
+                        <select id="trial-window" class="w-full bg-editorial-stone border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3 py-2 font-semibold text-editorial-ink cursor-pointer">
+                            <option value="Morning (05:00–11:59)">Morning (05:00–11:59)</option>
+                            <option value="Midday (12:00–16:59)">Midday (12:00–16:59)</option>
+                            <option value="Evening (17:00–22:30)">Evening (17:00–22:30)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-editorial-blue hover:bg-blue-700 text-white font-bold text-xs sm:text-sm py-3 rounded-xl transition cursor-pointer">
+                    Confirm Trial & Reserve Plan Spot
+                </button>
+            </form>
+
+            <div id="recent-trial-passes-box" class="hidden pt-3 border-t border-editorial-border space-y-1.5">
+                <div class="font-mono text-[10px] font-bold uppercase text-editorial-green">Saved Trial Passes (localStorage)</div>
+                <ul id="recent-trial-passes-list" class="space-y-1 text-[11px] text-editorial-muted"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-banner" role="status" aria-live="polite"
+        class="fixed bottom-5 right-5 z-50 hidden bg-editorial-ink text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 max-w-sm tabular-nums-data">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toast-text">Updated</span>
+    </div>
+
+    <!-- ==================== VANILLA JAVASCRIPT APPLICATION ==================== -->
+    <script>
+        const STORAGE_KEYS = {
+            tier: 'vanguard_selected_tier_v1',
+            billing: 'vanguard_billing_cycle_v1',
+            addons: 'vanguard_estimator_addons_v1',
+            trials: 'vanguard_trial_passes_v1'
+        };
+
+        const capacityZones = [
+            { id: 'strength', name: 'Strength Floor', pct: 64, status: 'Moderate' },
+            { id: 'turf', name: 'Conditioning Turf', pct: 42, status: 'Open' },
+            { id: 'recovery', name: 'Recovery & Sauna', pct: 79, status: 'Filling Fast' }
+        ];
+
+        const membershipTiers = [
+            {
+                id: 'foundations',
+                name: 'Foundations',
+                badge: 'FLOOR + 4 CLASSES',
+                monthlyPrice: 125,
+                tagline: 'Open training floor access plus four coached sessions per month to establish steady habits.',
+                recommended: false,
+                perks: [
+                    'Unlimited open access to Strength Floor & Turf',
+                    '4 coached small-group classes per month',
+                    'Baseline movement & goal onboarding check-in',
+                    'Locker room, towel service & member app access'
+                ]
+            },
+            {
+                id: 'performance',
+                name: 'Performance',
+                badge: 'MOST POPULAR • UNLIMITED',
+                monthlyPrice: 185,
+                tagline: 'Unlimited coached strength, turf, and engine classes plus full contrast recovery suite access.',
+                recommended: true,
+                perks: [
+                    'Unlimited coached Strength, Turf, Engine & Mobility classes',
+                    'Full access to Cedar Sauna, Cold Plunge & Recovery Lounge',
+                    '12-week periodized program tracking & cycle deloads',
+                    'Priority 7-day advance class booking window'
+                ]
+            },
+            {
+                id: 'all-access-lab',
+                name: 'All-Access Lab',
+                badge: 'CLASSES + LAB + PRIORITY',
+                monthlyPrice: 245,
+                tagline: 'Everything in Performance plus quarterly VO2/force-plate diagnostics and monthly 1-on-1 coaching.',
+                recommended: false,
+                perks: [
+                    'Everything in Performance + priority contrast slots',
+                    'Quarterly VO2 Max, Lactate or Force-Plate lab screen',
+                    'Monthly 30-min 1-on-1 program & readiness review',
+                    '2 guest training & recovery passes every month'
+                ]
+            }
+        ];
+
+        const estimatorAddOns = [
+            {
+                id: 'lab-assessments',
+                title: 'Performance Lab Diagnostics Pass',
+                desc: 'Monthly VO2 threshold or force-plate symmetry & readiness check-in',
+                monthlyCost: 45
+            },
+            {
+                id: 'contrast-priority',
+                title: 'Contrast Therapy Priority & Guest Bundle',
+                desc: 'Reserved peak thermal windows + 2 extra recovery/training guest passes',
+                monthlyCost: 30
+            },
+            {
+                id: 'coaching-checkins',
+                title: 'Bi-Weekly 1-on-1 Coaching Check-In',
+                desc: 'Two 25-minute private technical & programming tuning sessions per month',
+                monthlyCost: 75
+            }
+        ];
+
+        const amenitiesCatalog = [
+            {
+                zoneLinkId: 'recovery',
+                tag: 'THERMAL CONTRAST • 88°C / 6°C',
+                title: 'Contrast Therapy: Cedar Sauna & Cold Plunge',
+                capacityLabel: 'Recovery Suite',
+                accentClass: 'text-editorial-orange',
+                badgeClass: 'bg-orange-50 text-editorial-orange border-orange-200',
+                description: 'Full-spectrum cedar dry sauna paired with dual chilled plunge pools to support post-training circulation, down-regulation, and recovery pacing.',
+                protocol: 'Protocol: 10–15 min sauna heat block followed by 2–3 min cold plunge (2–3 rounds), finishing calmly.'
+            },
+            {
+                zoneLinkId: 'recovery',
+                tag: 'ACTIVE MOBILITY • COMPRESSION',
+                title: 'Normatec Compression & Mobility Lounge',
+                capacityLabel: 'Recovery Suite',
+                accentClass: 'text-editorial-green',
+                badgeClass: 'bg-emerald-50 text-editorial-green border-emerald-200',
+                description: 'Quiet daylight lounge equipped with dynamic leg/hip compression boots, lacrosse/mobility tools, and guided down-regulation cues after heavy sessions.',
+                protocol: 'Protocol: 15–20 min post-session compression or mobility reset before heading into the workday.'
+            },
+            {
+                zoneLinkId: 'strength',
+                tag: 'APPLIED TESTING • BASELINE & RETEST',
+                title: 'Performance Lab & Movement Screening',
+                capacityLabel: 'Strength Floor',
+                accentClass: 'text-editorial-blue',
+                badgeClass: 'bg-blue-50 text-editorial-blue border-blue-200',
+                description: 'Dedicated diagnostic station for VO2/threshold heart-rate mapping, force-plate jump/impulse symmetry, and cycle-to-cycle progress tracking.',
+                protocol: 'Protocol: Tested at onboarding and every 8–12 weeks to calibrate training intensity zones.'
+            },
+            {
+                zoneLinkId: 'turf',
+                tag: 'CLUB STANDARDS • DAILY SERVICE',
+                title: 'Locker Suites, Fresh Towels & Daylight Floor',
+                capacityLabel: 'Conditioning Turf',
+                accentClass: 'text-editorial-ink',
+                badgeClass: 'bg-editorial-stone text-editorial-ink border-editorial-border',
+                description: 'Spacious changing suites, rainfall showers, daily laundered training and bath towels, day-use smart lockers, and 28,000 sq ft of natural light.',
+                protocol: 'Protocol: Open Mon–Sat 05:00–22:30 and Sun 06:30–20:00 with member parking on-site.'
+            }
+        ];
+
+        const comparisonMatrixRows = [
+            { feature: 'Open Strength & Turf Floor Access', foundations: 'Included', performance: 'Included', lab: 'Included' },
+            { feature: 'Coached Small-Group Classes', foundations: '4 / month', performance: 'Unlimited', lab: 'Unlimited' },
+            { feature: 'Cedar Sauna & Cold Plunge Access', foundations: '2 passes / mo', performance: 'Unlimited', lab: 'Unlimited + Priority' },
+            { feature: 'Performance Lab (VO2 & Force Plate)', foundations: 'Add-on', performance: 'Add-on', lab: 'Quarterly Included' },
+            { feature: '1-on-1 Coach Program Check-In', foundations: 'Onboarding', performance: 'Every 12 weeks', lab: 'Monthly Included' },
+            { feature: 'Annual Billing Discount', foundations: '20% off', performance: '20% off', lab: '20% off' }
+        ];
+
+        const membershipFaqs = [
+            {
+                q: 'How does the 20% Annual Billing discount work?',
+                a: 'Switching to Annual Billing applies a 20% reduction to your base membership rate (for example, Performance moves from $185/mo to $148/mo equivalent), and you can still add optional monthly diagnostics or coaching check-ins anytime.'
+            },
+            {
+                q: 'Can I upgrade or switch tiers between training cycles?',
+                a: 'Yes. Members can upgrade from Foundations to Performance or All-Access Lab at any time, or adjust their tier at the start of a new billing cycle without penalty.'
+            },
+            {
+                q: 'Do I need a reservation for the Recovery Suite or classes?',
+                a: 'Coached classes and peak thermal recovery slots use quick reservation windows so floor and recovery zones stay comfortable and never overcrowded. Live occupancy is shown in the top bar.'
+            },
+            {
+                q: 'What happens when I book a Free Trial Pass?',
+                a: 'Your trial pass saves your preferred tier interest in your browser, reserves a coached introductory session, and includes a walkthrough of the strength floor, turf, and recovery lounge.'
+            }
+        ];
+
+        function loadInitialTier() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEYS.tier);
+                if (saved && membershipTiers.some(t => t.id === saved)) return saved;
+            } catch (e) {}
+            return 'performance';
+        }
+
+        function loadInitialBilling() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEYS.billing);
+                if (saved === 'MONTHLY' || saved === 'ANNUAL') return saved;
+            } catch (e) {}
+            return 'MONTHLY';
+        }
+
+        function loadInitialAddOns() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.addons);
+                if (raw) {
+                    const arr = JSON.parse(raw);
+                    if (Array.isArray(arr)) {
+                        return new Set(arr.filter(id => estimatorAddOns.some(a => a.id === id)));
+                    }
+                }
+            } catch (e) {}
+            return new Set();
+        }
+
+        function loadTrialPasses() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.trials);
+                if (raw) {
+                    const arr = JSON.parse(raw);
+                    if (Array.isArray(arr)) return arr;
+                }
+            } catch (e) {}
+            return [];
+        }
+
+        function saveStateToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.tier, state.selectedTierId);
+                localStorage.setItem(STORAGE_KEYS.billing, state.billingCycle);
+                localStorage.setItem(STORAGE_KEYS.addons, JSON.stringify(Array.from(state.selectedAddOnIds)));
+            } catch (e) {}
+        }
+
+        const state = {
+            selectedZoneId: 'ALL',
+            selectedTierId: loadInitialTier(),
+            billingCycle: loadInitialBilling(),
+            selectedAddOnIds: loadInitialAddOns(),
+            trialPasses: loadTrialPasses(),
+            searchQuery: '',
+            openFaqIndex: 0
+        };
+
+        function getTierById(id) {
+            return membershipTiers.find(t => t.id === id) || membershipTiers[1];
+        }
+
+        function getEffectiveTierMonthlyPrice(tier) {
+            if (state.billingCycle === 'ANNUAL') {
+                return Math.round(tier.monthlyPrice * 0.8);
+            }
+            return tier.monthlyPrice;
+        }
+
+        // --- 1. LIVE ZONE CAPACITY BAR & HERO METRICS ---
+        function renderCapacityBar() {
+            const container = document.getElementById('capacity-zones-container');
+            container.innerHTML = capacityZones.map(z => {
+                const isSelected = state.selectedZoneId === z.id;
+                let badgeTone = 'text-editorial-green bg-emerald-50 border-emerald-200';
+                if (z.pct >= 75) badgeTone = 'text-editorial-orange bg-orange-50 border-orange-200';
+                else if (z.pct >= 55) badgeTone = 'text-editorial-blue bg-blue-50 border-blue-200';
+
+                return `
+                    <button type="button" onclick="toggleZoneFocus('${z.id}')" aria-pressed="${isSelected}"
+                        class="shrink-0 inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-bold transition cursor-pointer ${isSelected ? 'bg-editorial-ink text-white border-editorial-ink' : 'bg-editorial-stone/80 hover:bg-editorial-stone text-editorial-ink border-editorial-border'}">
+                        <span>${z.name}:</span>
+                        <span class="font-mono font-bold ${isSelected ? 'text-emerald-300' : ''}">${z.pct}%</span>
+                        <span class="hidden sm:inline font-mono text-[10px] px-1.5 py-0.2 rounded ${isSelected ? 'bg-white/15 text-white' : badgeTone}">${z.status}</span>
+                    </button>`;
+            }).join('');
+
+            const sZone = capacityZones.find(z => z.id === 'strength');
+            const tZone = capacityZones.find(z => z.id === 'turf');
+            const rZone = capacityZones.find(z => z.id === 'recovery');
+            if (sZone) document.getElementById('hero-metric-strength').textContent = `${sZone.pct}% FULL`;
+            if (tZone) document.getElementById('hero-metric-turf').textContent = `${tZone.pct}% FULL`;
+            if (rZone) document.getElementById('hero-metric-recovery').textContent = `${rZone.pct}% FULL`;
+        }
+
+        function toggleZoneFocus(zoneId) {
+            state.selectedZoneId = state.selectedZoneId === zoneId ? 'ALL' : zoneId;
+            renderCapacityBar();
+            if (state.selectedZoneId !== 'ALL') {
+                const z = capacityZones.find(item => item.id === zoneId);
+                if (z) showToast(`${z.name} is at ${z.pct}% capacity (${z.status})`);
+            }
+        }
+
+        function refreshZoneCapacity() {
+            capacityZones.forEach(z => {
+                const delta = Math.floor(Math.random() * 11) - 5;
+                z.pct = Math.max(25, Math.min(92, z.pct + delta));
+                if (z.pct >= 78) z.status = 'Filling Fast';
+                else if (z.pct >= 52) z.status = 'Moderate';
+                else z.status = 'Open';
+            });
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('capacity-last-sync').textContent = `Synced ${hh}:${mm}:${ss}`;
+            renderCapacityBar();
+            showToast('Live zone capacity telemetry refreshed');
+        }
+
+        // --- 2. BILLING CYCLE & MEMBERSHIP TIERS ---
+        function setBillingCycle(cycle) {
+            if (cycle !== 'MONTHLY' && cycle !== 'ANNUAL') return;
+            state.billingCycle = cycle;
+            saveStateToStorage();
+            updateBillingToggleButtons();
+            renderMembershipTiers();
+            renderCostEstimator();
+            updateModalPlanSummary();
+            showToast(cycle === 'ANNUAL' ? 'Annual billing active (20% savings applied)' : 'Monthly rolling billing active');
+        }
+
+        function updateBillingToggleButtons() {
+            const mBtn = document.getElementById('billing-monthly-btn');
+            const aBtn = document.getElementById('billing-annual-btn');
+            if (state.billingCycle === 'MONTHLY') {
+                mBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-editorial-ink text-white transition cursor-pointer';
+                aBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-editorial-muted hover:text-editorial-ink transition cursor-pointer inline-flex items-center gap-1.5';
+            } else {
+                mBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-editorial-muted hover:text-editorial-ink transition cursor-pointer';
+                aBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-editorial-ink text-white transition cursor-pointer inline-flex items-center gap-1.5';
+            }
+        }
+
+        function selectTier(tierId) {
+            if (!membershipTiers.some(t => t.id === tierId)) return;
+            state.selectedTierId = tierId;
+            saveStateToStorage();
+            const selectEl = document.getElementById('estimator-tier-select');
+            if (selectEl && selectEl.value !== tierId) selectEl.value = tierId;
+            const modalSelect = document.getElementById('trial-tier-select');
+            if (modalSelect && modalSelect.value !== tierId) modalSelect.value = tierId;
+
+            renderMembershipTiers();
+            renderCostEstimator();
+            updateSavedTierBadge();
+            updateModalPlanSummary();
+        }
+
+        function updateSavedTierBadge() {
+            const badge = document.getElementById('saved-tier-status-badge');
+            const tier = getTierById(state.selectedTierId);
+            badge.textContent = `Selected: ${tier.name} (${state.billingCycle === 'ANNUAL' ? 'Annual -20%' : 'Monthly'})`;
+            badge.classList.remove('hidden');
+        }
+
+        function renderMembershipTiers() {
+            const grid = document.getElementById('membership-tiers-grid');
+            const q = state.searchQuery.trim().toLowerCase();
+
+            grid.innerHTML = membershipTiers.map(tier => {
+                const isSelected = state.selectedTierId === tier.id;
+                const price = getEffectiveTierMonthlyPrice(tier);
+                const annualTotal = price * 12;
+                const monthlySavings = tier.monthlyPrice - price;
+
+                const matchesSearch = !q ||
+                    tier.name.toLowerCase().includes(q) ||
+                    tier.tagline.toLowerCase().includes(q) ||
+                    tier.perks.some(p => p.toLowerCase().includes(q));
+
+                const perksHtml = tier.perks.map(perk => {
+                    const hit = q && perk.toLowerCase().includes(q);
+                    return `
+                        <li class="flex items-start gap-2 text-xs ${hit ? 'text-editorial-blue font-bold' : 'text-editorial-ink'}">
+                            <i data-lucide="check" class="w-3.5 h-3.5 text-editorial-green shrink-0 mt-0.5"></i>
+                            <span>${perk}</span>
+                        </li>`;
+                }).join('');
+
+                return `
+                    <article class="bg-editorial-canvas border rounded-2xl p-5 flex flex-col justify-between gap-5 transition ${isSelected ? 'border-editorial-blue ring-2 ring-editorial-blue/15' : (tier.recommended ? 'border-editorial-ink/30' : 'border-editorial-border')} ${!matchesSearch && q ? 'opacity-50' : ''}">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${tier.recommended ? 'bg-blue-50 text-editorial-blue border-blue-200' : 'bg-editorial-surface text-editorial-muted border-editorial-border'}">
+                                    ${tier.badge}
+                                </span>
+                                ${isSelected ? `<span class="font-mono text-[10px] font-bold text-editorial-green bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">ACTIVE SELECTION</span>` : ''}
+                            </div>
+
+                            <div>
+                                <h3 class="font-display font-bold text-xl text-editorial-ink">${tier.name}</h3>
+                                <p class="text-xs text-editorial-muted mt-1 leading-relaxed">${tier.tagline}</p>
+                            </div>
+
+                            <div class="pt-1">
+                                <div class="flex items-baseline gap-2">
+                                    <span class="font-mono font-bold text-3xl text-editorial-ink">$${price}</span>
+                                    <span class="font-mono text-xs text-editorial-muted">/ month</span>
+                                    ${state.billingCycle === 'ANNUAL' ? `<span class="font-mono text-xs line-through text-editorial-muted">$${tier.monthlyPrice}</span>` : ''}
+                                </div>
+                                <div class="font-mono text-[11px] text-editorial-muted mt-0.5">
+                                    ${state.billingCycle === 'ANNUAL'
+                                        ? `Billed $${annualTotal}/yr • Save $${monthlySavings}/mo (20%)`
+                                        : `Billed monthly • Save $${Math.round(tier.monthlyPrice * 0.2)}/mo on annual`}
+                                </div>
+                            </div>
+
+                            <ul class="space-y-2 pt-2 border-t border-editorial-border">${perksHtml}</ul>
+                        </div>
+
+                        <div class="space-y-2 pt-2">
+                            <button type="button" onclick="selectTier('${tier.id}'); showToast('${tier.name} selected in estimator');"
+                                class="w-full px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${isSelected ? 'bg-editorial-ink text-white' : 'bg-editorial-surface hover:bg-editorial-stone border border-editorial-border text-editorial-ink'}">
+                                ${isSelected ? 'Selected in Estimator ✓' : `Select ${tier.name}`}
+                            </button>
+                            <button type="button" onclick="selectTier('${tier.id}'); openTrialModal();"
+                                class="w-full px-4 py-2.5 rounded-xl bg-editorial-blue hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer inline-flex items-center justify-center gap-1.5">
+                                <span>Start Trial With ${tier.name}</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </article>`;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // --- 3. INTERACTIVE MONTHLY INVESTMENT & ADD-ON ESTIMATOR ---
+        function renderEstimatorAddOns() {
+            const container = document.getElementById('estimator-addons-container');
+            container.innerHTML = estimatorAddOns.map(addon => {
+                const checked = state.selectedAddOnIds.has(addon.id);
+                return `
+                    <label class="flex items-start justify-between gap-3 p-3.5 rounded-xl border transition cursor-pointer ${checked ? 'bg-blue-50/50 border-editorial-blue' : 'bg-editorial-canvas border-editorial-border hover:bg-editorial-stone/60'}">
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleEstimatorAddOn('${addon.id}')"
+                                class="mt-0.5 h-4 w-4 rounded border-editorial-border text-editorial-blue focus:ring-editorial-blue cursor-pointer">
+                            <div>
+                                <div class="text-xs sm:text-sm font-bold text-editorial-ink">${addon.title}</div>
+                                <div class="text-xs text-editorial-muted mt-0.5">${addon.desc}</div>
+                            </div>
+                        </div>
+                        <span class="font-mono text-xs font-bold text-editorial-blue shrink-0">+$${addon.monthlyCost}/mo</span>
+                    </label>`;
+            }).join('');
+        }
+
+        function toggleEstimatorAddOn(addonId) {
+            if (state.selectedAddOnIds.has(addonId)) {
+                state.selectedAddOnIds.delete(addonId);
+            } else {
+                state.selectedAddOnIds.add(addonId);
+            }
+            saveStateToStorage();
+            renderEstimatorAddOns();
+            renderCostEstimator();
+            updateModalPlanSummary();
+        }
+
+        function resetEstimatorAddOns() {
+            state.selectedAddOnIds.clear();
+            saveStateToStorage();
+            renderEstimatorAddOns();
+            renderCostEstimator();
+            updateModalPlanSummary();
+            showToast('Cleared optional add-ons');
+        }
+
+        function calculateEstimatorTotals() {
+            const tier = getTierById(state.selectedTierId);
+            const baseMonthly = getEffectiveTierMonthlyPrice(tier);
+            const monthlySavings = state.billingCycle === 'ANNUAL' ? (tier.monthlyPrice - baseMonthly) : 0;
+
+            let addOnsMonthly = 0;
+            state.selectedAddOnIds.forEach(id => {
+                const found = estimatorAddOns.find(a => a.id === id);
+                if (found) addOnsMonthly += found.monthlyCost;
+            });
+
+            const grandMonthly = baseMonthly + addOnsMonthly;
+            const annualEquivalent = grandMonthly * 12;
+
+            return {
+                tier,
+                baseMonthly,
+                monthlySavings,
+                addOnsCount: state.selectedAddOnIds.size,
+                addOnsMonthly,
+                grandMonthly,
+                annualEquivalent
+            };
+        }
+
+        function renderCostEstimator() {
+            const totals = calculateEstimatorTotals();
+            document.getElementById('estimator-selected-tier-name').textContent = `${totals.tier.name} Tier`;
+            document.getElementById('estimator-cycle-pill').textContent = state.billingCycle === 'ANNUAL' ? 'ANNUAL (-20%)' : 'MONTHLY';
+            document.getElementById('est-base-rate').textContent = `$${totals.baseMonthly}/mo`;
+            document.getElementById('est-addon-count').textContent = String(totals.addOnsCount);
+            document.getElementById('est-addons-total').textContent = `+$${totals.addOnsMonthly}/mo`;
+
+            const savingsRow = document.getElementById('est-annual-savings-row');
+            if (totals.monthlySavings > 0) {
+                savingsRow.classList.remove('hidden');
+                document.getElementById('est-monthly-savings').textContent = `-$${totals.monthlySavings}/mo`;
+            } else {
+                savingsRow.classList.add('hidden');
+            }
+
+            document.getElementById('est-grand-monthly').textContent = `$${totals.grandMonthly}/mo`;
+            document.getElementById('est-billed-equivalent').textContent = state.billingCycle === 'ANNUAL'
+                ? `$${totals.annualEquivalent}/yr total (20% base discount)`
+                : `$${totals.grandMonthly} billed monthly`;
+        }
+
+        // --- 4. RECOVERY SUITE & CLUB AMENITIES ---
+        function renderAmenitiesShowcase() {
+            const container = document.getElementById('amenities-grid-container');
+            const q = state.searchQuery.trim().toLowerCase();
+
+            container.innerHTML = amenitiesCatalog.map(item => {
+                const zoneObj = capacityZones.find(z => z.id === item.zoneLinkId) || capacityZones[0];
+                const matches = !q ||
+                    item.title.toLowerCase().includes(q) ||
+                    item.description.toLowerCase().includes(q) ||
+                    item.protocol.toLowerCase().includes(q);
+
+                return `
+                    <article class="bg-editorial-canvas border border-editorial-border rounded-2xl p-5 flex flex-col justify-between gap-4 ${!matches && q ? 'opacity-50' : ''}">
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${item.badgeClass}">
+                                    ${item.tag}
+                                </span>
+                                <button type="button" onclick="toggleZoneFocus('${zoneObj.id}')"
+                                    class="font-mono text-[11px] font-bold text-editorial-blue hover:underline cursor-pointer">
+                                    ${zoneObj.name}: ${zoneObj.pct}% (${zoneObj.status})
+                                </button>
+                            </div>
+
+                            <h3 class="font-display font-bold text-lg text-editorial-ink">${item.title}</h3>
+                            <p class="text-xs text-editorial-muted leading-relaxed">${item.description}</p>
+
+                            <div class="bg-editorial-surface border border-editorial-border rounded-xl p-3 text-xs text-editorial-ink font-medium">
+                                ${item.protocol}
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2 border-t border-editorial-border text-xs">
+                            <a href="schedule.html" class="font-bold text-editorial-blue hover:underline inline-flex items-center gap-1">
+                                <span>Book Recovery / Class Session</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </a>
+                            <button type="button" onclick="openTrialModal()" class="font-bold text-editorial-ink hover:text-editorial-blue cursor-pointer">
+                                Try With Pass →
+                            </button>
+                        </div>
+                    </article>`;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // --- 5. TRANSPARENT COMPARISON MATRIX ---
+        function renderComparisonMatrix() {
+            const tbody = document.getElementById('comparison-matrix-body');
+            tbody.innerHTML = comparisonMatrixRows.map(row => `
+                <tr class="hover:bg-editorial-canvas/70 transition">
+                    <td class="py-3 px-4 font-bold text-editorial-ink">${row.feature}</td>
+                    <td class="py-3 px-4 text-editorial-muted font-medium">${row.foundations}</td>
+                    <td class="py-3 px-4 text-editorial-ink font-semibold">${row.performance}</td>
+                    <td class="py-3 px-4 text-editorial-ink font-bold">${row.lab}</td>
+                </tr>
+            `).join('');
+        }
+
+        // --- 6. MEMBERSHIP FAQ ACCORDION ---
+        function renderMembershipFaqs() {
+            const container = document.getElementById('membership-faq-container');
+            container.innerHTML = membershipFaqs.map((item, idx) => {
+                const isOpen = state.openFaqIndex === idx;
+                return `
+                    <div class="py-3.5">
+                        <button type="button" onclick="toggleFaq(${idx})" aria-expanded="${isOpen}"
+                            class="w-full flex items-center justify-between gap-4 text-left cursor-pointer group">
+                            <span class="font-display font-bold text-sm sm:text-base text-editorial-ink group-hover:text-editorial-blue transition">
+                                ${item.q}
+                            </span>
+                            <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4 text-editorial-muted shrink-0"></i>
+                        </button>
+                        <div class="${isOpen ? 'mt-2.5 block' : 'hidden'} text-xs sm:text-sm text-editorial-muted leading-relaxed pr-6">
+                            ${item.a}
+                        </div>
+                    </div>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function toggleFaq(idx) {
+            state.openFaqIndex = state.openFaqIndex === idx ? -1 : idx;
+            renderMembershipFaqs();
+        }
+
+        // --- 7. TRIAL MODAL, NEWSLETTER & TOAST ---
+        function updateModalPlanSummary() {
+            const totals = calculateEstimatorTotals();
+            const cycleText = state.billingCycle === 'ANNUAL' ? 'Annual -20%' : 'Monthly';
+            document.getElementById('modal-selected-plan-label').textContent =
+                `${totals.tier.name} (${cycleText})${totals.addOnsCount > 0 ? ` + ${totals.addOnsCount} add-on(s)` : ''}`;
+            document.getElementById('modal-selected-plan-price').textContent = `$${totals.grandMonthly}/mo`;
+            document.getElementById('trial-tier-select').value = state.selectedTierId;
+            renderSavedTrialPasses();
+        }
+
+        function renderSavedTrialPasses() {
+            const box = document.getElementById('recent-trial-passes-box');
+            const list = document.getElementById('recent-trial-passes-list');
+            if (!state.trialPasses || state.trialPasses.length === 0) {
+                box.classList.add('hidden');
+                return;
+            }
+            box.classList.remove('hidden');
+            list.innerHTML = state.trialPasses.slice(0, 3).map(tp =>
+                `<li>• <strong class="text-editorial-ink">${tp.name}</strong> — ${tp.tierName} (${tp.window})</li>`
+            ).join('');
+        }
+
+        function openTrialModal() {
+            updateModalPlanSummary();
+            document.getElementById('trial-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function openTrialModalForEstimator() {
+            saveStateToStorage();
+            openTrialModal();
+        }
+
+        function closeTrialModal() {
+            document.getElementById('trial-modal').classList.add('hidden');
+        }
+
+        function handleTrialSubmit(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('trial-name').value.trim() || 'Guest';
+            const emailVal = document.getElementById('trial-email').value.trim();
+            const winVal = document.getElementById('trial-window').value;
+            const totals = calculateEstimatorTotals();
+
+            const entry = {
+                name: nameVal,
+                email: emailVal,
+                tierName: totals.tier.name,
+                cycle: state.billingCycle,
+                estMonthly: totals.grandMonthly,
+                window: winVal,
+                savedAt: new Date().toISOString()
+            };
+
+            state.trialPasses.unshift(entry);
+            state.trialPasses = state.trialPasses.slice(0, 5);
+            try {
+                localStorage.setItem(STORAGE_KEYS.trials, JSON.stringify(state.trialPasses));
+            } catch (err) {}
+
+            saveStateToStorage();
+            renderSavedTrialPasses();
+            document.getElementById('trial-form').reset();
+            closeTrialModal();
+            showToast(`Trial & ${totals.tier.name} plan ($${totals.grandMonthly}/mo) saved for ${nameVal}`);
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('newsletter-email');
+            const fb = document.getElementById('newsletter-feedback');
+            fb.textContent = `✓ Subscribed ${input.value.trim()} to Vanguard Club & Recovery Dispatch.`;
+            fb.classList.remove('hidden');
+            input.value = '';
+            showToast('Subscribed to Club & Recovery Dispatch');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-nav').classList.add('hidden');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-banner');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window._vgMembershipToast);
+            window._vgMembershipToast = setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        function syncSearch(val) {
+            state.searchQuery = val;
+            ['global-search-input', 'mobile-search-input'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.value !== val) el.value = val;
+            });
+            renderMembershipTiers();
+            renderAmenitiesShowcase();
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            updateBillingToggleButtons();
+            updateSavedTierBadge();
+            document.getElementById('estimator-tier-select').value = state.selectedTierId;
+
+            renderCapacityBar();
+            renderMembershipTiers();
+            renderEstimatorAddOns();
+            renderCostEstimator();
+            renderAmenitiesShowcase();
+            renderComparisonMatrix();
+            renderMembershipFaqs();
+
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-nav').classList.toggle('hidden');
+            });
+
+            ['global-search-input', 'mobile-search-input'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', (e) => syncSearch(e.target.value));
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeTrialModal();
+            });
+
+            document.getElementById('trial-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'trial-modal') closeTrialModal();
+            });
+        });
+    </script>
+</body>
+</html>

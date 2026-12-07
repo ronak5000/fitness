@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VANGUARD ATHLETIC | Contact, Tours & Club Visit Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        editorial: {
+                            ground: '#f8f8f6',
+                            surface: '#f2f2ef',
+                            card: '#ffffff',
+                            border: '#e4e4df',
+                            ink: '#111211',
+                            muted: '#525552',
+                            blue: '#0b5cff',
+                            coral: '#ff5a1f',
+                            emerald: '#108a43',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tabular numbers for capacities, timestamps, phone numbers & square footage */
+        .tabular-nums-data {
+            font-variant-numeric: tabular-nums;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-editorial-ground text-editorial-ink font-sans antialiased selection:bg-editorial-blue selection:text-white">
+
+    <!-- ==================== 1. TOP LIVE CLUB CAPACITY BAR ==================== -->
+    <div class="bg-editorial-card border-b border-editorial-border text-xs tabular-nums-data">
+        <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+            <!-- Zone Capacity Pills & Manual Refresh -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 xl:pb-0">
+                <span class="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-editorial-emerald bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-editorial-emerald animate-pulse"></span>
+                    LIVE ZONE CAPACITY
+                </span>
+
+                <div id="capacity-zones-container" class="flex items-center gap-2 shrink-0">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <button type="button" onclick="refreshZoneCapacity()" title="Refresh Live Zone Occupancy"
+                    class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-editorial-surface hover:bg-blue-50 border border-editorial-border hover:border-blue-200 text-[11px] font-bold text-editorial-muted hover:text-editorial-blue transition cursor-pointer">
+                    <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                    <span id="capacity-last-sync">Synced just now</span>
+                </button>
+            </div>
+
+            <!-- Club Hours & Trial Trigger -->
+            <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3 text-[11px] text-editorial-muted">
+                <span class="inline-flex items-center gap-1.5 font-semibold">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-editorial-blue"></i>
+                    <span>Mon–Sat 05:00–22:30 • Sun 06:30–20:00</span>
+                </span>
+                <button type="button" onclick="openTrialModal()"
+                    class="inline-flex items-center gap-1 font-extrabold text-editorial-blue hover:underline cursor-pointer">
+                    <span>Start Free Trial</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. STICKY NAVIGATION HEADER ==================== -->
+    <header class="bg-editorial-card/95 backdrop-blur-md border-b border-editorial-border sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+            <!-- Geometric Brand Emblem + VANGUARD ATHLETIC Wordmark -->
+            <div class="flex items-center gap-5 xl:gap-6 shrink-0">
+                <a href="index.html" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-editorial-ink flex items-center justify-center shadow-2xs group-hover:bg-editorial-blue transition" aria-hidden="true">
+                        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 5l8 14 8-14"></path>
+                            <path d="M8.5 5L12 11l3.5-6"></path>
+                        </svg>
+                    </div>
+                    <div class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-editorial-ink leading-none">
+                        VANGUARD <span class="text-editorial-blue">ATHLETIC</span>
+                    </div>
+                </a>
+
+                <!-- Primary Multi-Page Navigation -->
+                <nav class="hidden lg:flex items-center gap-0.5" aria-label="Primary Navigation">
+                    <a href="index.html" class="px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-surface transition">Home</a>
+                    <a href="schedule.html" class="px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-surface transition">Schedule</a>
+                    <a href="programs.html" class="px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-surface transition">Programs</a>
+                    <a href="coaches.html" class="px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-surface transition">Coaches</a>
+                    <a href="membership.html" class="px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-surface transition">Membership</a>
+                    <a href="journal.html" class="px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-surface transition">Journal</a>
+                    <a href="contact.html" aria-current="page" class="px-2.5 py-2 rounded-lg text-xs xl:text-sm font-bold text-editorial-blue bg-blue-50 transition">Contact</a>
+                    <a href="auth.html" class="px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-surface transition">Sign In</a>
+                </nav>
+            </div>
+
+            <!-- Right Controls: Live Search / Quick-Filter, Start Free Trial CTA, Mobile Menu -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="relative hidden sm:block">
+                    <i data-lucide="search" class="w-4 h-4 text-editorial-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input id="global-search-input" type="search" placeholder="Filter topics, FAQ or jump..."
+                        class="bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-full pl-9 pr-4 py-1.5 text-xs text-editorial-ink placeholder:text-editorial-muted w-40 md:w-52 xl:w-56 transition">
+                </div>
+
+                <button type="button" onclick="openTrialModal()"
+                    class="bg-editorial-blue hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-full shadow-2xs transition cursor-pointer shrink-0">
+                    Start Free Trial
+                </button>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu"
+                    class="lg:hidden p-2 rounded-lg bg-editorial-surface border border-editorial-border text-editorial-ink hover:bg-editorial-border/50 cursor-pointer">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-nav" class="hidden lg:hidden bg-editorial-card border-t border-editorial-border px-4 py-3 space-y-3 shadow-lg">
+            <input id="mobile-search-input" type="search" placeholder="Filter topics, FAQ or jump..."
+                class="w-full bg-editorial-surface border border-editorial-border rounded-xl px-3.5 py-2 text-xs text-editorial-ink">
+            <div class="grid grid-cols-3 gap-2 text-center text-xs font-semibold">
+                <a href="index.html" onclick="closeMobileMenu()" class="bg-editorial-surface text-editorial-ink py-2 rounded-lg">Home</a>
+                <a href="schedule.html" onclick="closeMobileMenu()" class="bg-editorial-surface text-editorial-ink py-2 rounded-lg">Schedule</a>
+                <a href="programs.html" onclick="closeMobileMenu()" class="bg-editorial-surface text-editorial-ink py-2 rounded-lg">Programs</a>
+                <a href="coaches.html" onclick="closeMobileMenu()" class="bg-editorial-surface text-editorial-ink py-2 rounded-lg">Coaches</a>
+                <a href="membership.html" onclick="closeMobileMenu()" class="bg-editorial-surface text-editorial-ink py-2 rounded-lg">Membership</a>
+                <a href="journal.html" onclick="closeMobileMenu()" class="bg-editorial-surface text-editorial-ink py-2 rounded-lg">Journal</a>
+                <a href="contact.html" onclick="closeMobileMenu()" class="bg-blue-50 border border-blue-200 text-editorial-blue font-bold py-2 rounded-lg">Contact</a>
+                <a href="auth.html" onclick="closeMobileMenu()" class="bg-editorial-surface text-editorial-ink py-2 rounded-lg">Sign In</a>
+                <button type="button" onclick="closeMobileMenu(); openTrialModal();" class="bg-editorial-blue text-white font-bold py-2 rounded-lg cursor-pointer">Free Trial</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <main class="max-w-7xl mx-auto px-4 py-7 space-y-10">
+
+        <!-- ==================== 3. EDITORIAL CONTACT & CLUB VISIT HERO ==================== -->
+        <section class="bg-editorial-card border border-editorial-border rounded-2xl p-6 sm:p-8 space-y-6 tabular-nums-data" aria-label="Contact and Club Visit Overview">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end border-b border-editorial-border pb-6">
+                <div class="lg:col-span-8 space-y-2.5">
+                    <!-- Breadcrumb -->
+                    <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-[11px] font-semibold text-editorial-muted">
+                        <a href="index.html" class="hover:text-editorial-blue transition">Home</a>
+                        <span>/</span>
+                        <span class="text-editorial-ink font-bold">Contact & Club Visits</span>
+                    </nav>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-editorial-blue bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+                            <i data-lucide="compass" class="w-3 h-3"></i>
+                            CLUB CONCIERGE & TOURS
+                        </span>
+                        <span class="text-[11px] font-bold text-editorial-emerald bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                            Private Walkthroughs Daily
+                        </span>
+                    </div>
+
+                    <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-editorial-ink tracking-tight leading-tight">
+                        Visit the Club, Book a Walkthrough & Reach Our Team
+                    </h1>
+                    <p class="text-xs sm:text-sm text-editorial-muted max-w-2xl leading-relaxed">
+                        Whether you are scheduling a private facility tour, asking about membership tiers or corporate passes, or coordinating a Performance Lab screen, our concierge and coaching desk is ready to help.
+                    </p>
+                </div>
+
+                <!-- Quick Jump Actions -->
+                <div class="lg:col-span-4 flex flex-wrap lg:flex-col gap-2">
+                    <a href="#inquiry-tour-form"
+                        class="bg-editorial-blue hover:bg-blue-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition inline-flex items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Inquiry & Tour Form</span>
+                        </span>
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </a>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="#club-hours-access"
+                            class="bg-editorial-surface hover:bg-editorial-border/60 border border-editorial-border text-editorial-ink font-bold text-xs px-3 py-2.5 rounded-xl transition inline-flex items-center justify-center gap-1.5">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-editorial-coral"></i>
+                            <span>Club Hours & Access</span>
+                        </a>
+                        <a href="#contact-faq"
+                            class="bg-editorial-surface hover:bg-editorial-border/60 border border-editorial-border text-editorial-ink font-bold text-xs px-3 py-2.5 rounded-xl transition inline-flex items-center justify-center gap-1.5">
+                            <i data-lucide="help-circle" class="w-3.5 h-3.5 text-editorial-blue"></i>
+                            <span>Visit FAQ</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Telemetry Summary Strip -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-editorial-surface border border-editorial-border rounded-xl p-4">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-editorial-muted">Floor Footprint</div>
+                    <div class="font-display font-extrabold text-xl sm:text-2xl text-editorial-ink mt-1">28,000 sq. ft.</div>
+                    <div class="text-xs text-editorial-muted mt-0.5">Daylight barbell, turf & recovery</div>
+                </div>
+
+                <div class="bg-editorial-surface border border-editorial-border rounded-xl p-4">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-editorial-muted">Club Hours (M–Sa)</div>
+                    <div class="font-display font-extrabold text-lg sm:text-xl text-editorial-blue mt-1">05:00 – 22:30</div>
+                    <div class="text-xs text-editorial-muted mt-0.5">Sun 06:30 – 20:00</div>
+                </div>
+
+                <div class="bg-editorial-surface border border-editorial-border rounded-xl p-4">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-editorial-muted">Desk Response</div>
+                    <div class="font-display font-extrabold text-xl sm:text-2xl text-editorial-emerald mt-1">&lt; 4 Hours</div>
+                    <div class="text-xs text-editorial-muted mt-0.5">Tour & membership concierge</div>
+                </div>
+
+                <div class="bg-editorial-surface border border-editorial-border rounded-xl p-4">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-editorial-muted">Saved Inquiries</div>
+                    <div id="hero-saved-inquiries-count" class="font-display font-extrabold text-xl sm:text-2xl text-editorial-coral mt-1">0 Sent</div>
+                    <div class="text-xs text-editorial-muted mt-0.5">Persisted locally on device</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. MAIN TWO-COLUMN CONTACT & CLUB ACCESS SECTION ==================== -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start tabular-nums-data" aria-label="Inquiry Form and Club Channels">
+
+            <!-- LEFT 7 COLS: INTERACTIVE INQUIRY & PRIVATE CLUB TOUR REQUEST FORM -->
+            <div id="inquiry-tour-form" class="lg:col-span-7 bg-editorial-card border border-editorial-border rounded-2xl p-6 sm:p-7 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-editorial-border pb-4">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-editorial-blue">INQUIRY & TOUR DESK</span>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-editorial-ink mt-0.5">
+                            Send an Inquiry or Request a Private Club Tour
+                        </h2>
+                    </div>
+                    <span class="text-[11px] font-bold text-editorial-muted bg-editorial-surface border border-editorial-border px-2.5 py-1 rounded-full self-start sm:self-auto">
+                        1-on-1 Walkthroughs
+                    </span>
+                </div>
+
+                <!-- Quick Topic Filter Chips -->
+                <div class="space-y-1.5">
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-editorial-muted">Quick Topic Selector</span>
+                    <div id="topic-chips-container" class="flex flex-wrap gap-1.5">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- Inline Validation Banner -->
+                <div id="inquiry-error-banner" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 px-3.5 py-2.5 text-xs font-semibold flex items-start gap-2" role="alert">
+                    <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                    <span id="inquiry-error-text"></span>
+                </div>
+
+                <form id="contact-inquiry-form" onsubmit="handleInquirySubmit(event)" novalidate class="space-y-4 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label for="inquiry-name" class="block font-bold text-editorial-ink mb-1">Full Name *</label>
+                            <input id="inquiry-name" type="text" required placeholder="Rohan Kulkarni"
+                                class="w-full bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3.5 py-2.5 text-editorial-ink">
+                        </div>
+
+                        <div>
+                            <label for="inquiry-email" class="block font-bold text-editorial-ink mb-1">Email Address *</label>
+                            <input id="inquiry-email" type="email" required placeholder="rohan@example.com"
+                                class="w-full bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3.5 py-2.5 text-editorial-ink">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                        <div>
+                            <label for="inquiry-phone" class="block font-bold text-editorial-ink mb-1">Phone (Optional)</label>
+                            <input id="inquiry-phone" type="tel" placeholder="+1 (555) 019-2834"
+                                class="w-full bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3.5 py-2.5 text-editorial-ink">
+                        </div>
+
+                        <div>
+                            <label for="inquiry-topic" class="block font-bold text-editorial-ink mb-1">Inquiry Topic *</label>
+                            <select id="inquiry-topic" onchange="syncTopicChipFromSelect(this.value)"
+                                class="w-full bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3 py-2.5 font-bold text-editorial-ink cursor-pointer">
+                                <option value="Membership & Plans">Membership & Plans</option>
+                                <option value="Private Club Tour">Private Club Tour</option>
+                                <option value="Performance Lab & Coaching">Performance Lab & Coaching</option>
+                                <option value="Corporate & Team Inquiries">Corporate & Team Inquiries</option>
+                                <option value="Billing & Account">Billing & Account</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="inquiry-window" class="block font-bold text-editorial-ink mb-1">Preferred Day & Window</label>
+                            <select id="inquiry-window"
+                                class="w-full bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3 py-2.5 font-semibold text-editorial-ink cursor-pointer">
+                                <option value="Weekday Morning (07:00–11:30)">Weekday Morning (07:00–11:30)</option>
+                                <option value="Weekday Midday (12:00–15:30)">Weekday Midday (12:00–15:30)</option>
+                                <option value="Weekday Evening (17:00–20:30)">Weekday Evening (17:00–20:30)</option>
+                                <option value="Weekend Tour (Sat/Sun 09:00–15:00)">Weekend Tour (Sat/Sun 09:00–15:00)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="inquiry-message" class="block font-bold text-editorial-ink mb-1">Goals, Questions or Tour Notes *</label>
+                        <textarea id="inquiry-message" rows="4" required placeholder="Tell us what you want to see on your club tour—barbell platforms, turf conditioning, contrast recovery, or VO2 testing—or share any membership questions."
+                            class="w-full bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3.5 py-2.5 text-editorial-ink leading-relaxed"></textarea>
+                    </div>
+
+                    <label class="flex items-start gap-2.5 p-3 rounded-xl bg-editorial-surface border border-editorial-border cursor-pointer">
+                        <input id="inquiry-consent" type="checkbox" required
+                            class="mt-0.5 h-4 w-4 rounded border-editorial-border text-editorial-blue focus:ring-editorial-blue cursor-pointer">
+                        <span class="text-[11px] text-editorial-muted leading-snug">
+                            I agree to Vanguard Athletic contacting me regarding this inquiry or club tour request and confirm my details are accurate. *
+                        </span>
+                    </label>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                        <button type="submit"
+                            class="bg-editorial-blue hover:bg-blue-700 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-xl transition cursor-pointer inline-flex items-center justify-center gap-2">
+                            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                            <span>Submit Inquiry / Tour Request</span>
+                        </button>
+                        <span class="text-[11px] text-editorial-muted">Instant confirmation receipt generated on submit</span>
+                    </div>
+                </form>
+
+                <!-- Instant Confirmation Receipt Card -->
+                <div id="inquiry-receipt-card" class="hidden bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 space-y-2 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200 pb-2">
+                        <span class="inline-flex items-center gap-1.5 font-extrabold text-editorial-emerald uppercase tracking-wider text-[11px]">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>Inquiry & Tour Request Logged</span>
+                        </span>
+                        <span id="receipt-ref-id" class="font-bold text-editorial-ink bg-white border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                            REF-VA-0000
+                        </span>
+                    </div>
+                    <p id="receipt-summary-line" class="text-editorial-ink font-semibold leading-relaxed"></p>
+                    <p id="receipt-meta-line" class="text-[11px] text-editorial-muted"></p>
+                </div>
+
+                <!-- Recent Saved Inquiries (localStorage) -->
+                <div id="saved-inquiries-box" class="hidden pt-3 border-t border-editorial-border space-y-2 text-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-editorial-muted">RECENT REQUESTS ON THIS DEVICE</span>
+                        <button type="button" onclick="clearSavedInquiries()" class="text-[11px] font-bold text-editorial-muted hover:text-editorial-coral cursor-pointer">
+                            Clear History
+                        </button>
+                    </div>
+                    <ul id="saved-inquiries-list" class="space-y-1.5"></ul>
+                </div>
+            </div>
+
+            <!-- RIGHT 5 COLS: DIRECT CLUB CHANNELS, HOURS, LOCATION & ZONE ARRIVAL SWITCHER -->
+            <div id="club-hours-access" class="lg:col-span-5 space-y-6">
+
+                <!-- Direct Contact & Hours Card -->
+                <div class="bg-editorial-card border border-editorial-border rounded-2xl p-6 space-y-5 text-xs">
+                    <div class="border-b border-editorial-border pb-3.5">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-editorial-coral">DIRECT CHANNELS & HOURS</span>
+                        <h2 class="font-display text-xl font-bold text-editorial-ink mt-0.5">
+                            Club Desk & Location Details
+                        </h2>
+                    </div>
+
+                    <!-- Address & Copy Actions -->
+                    <div class="space-y-3">
+                        <div class="bg-editorial-surface border border-editorial-border rounded-xl p-3.5 flex items-start justify-between gap-3">
+                            <div class="flex items-start gap-2.5">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-editorial-blue shrink-0 mt-0.5"></i>
+                                <div>
+                                    <div class="font-bold text-editorial-ink">410 Foundry Way, Performance District</div>
+                                    <div class="text-[11px] text-editorial-muted mt-0.5">Validated member parking deck + bike racks</div>
+                                </div>
+                            </div>
+                            <button type="button" onclick="copyToClipboard('410 Foundry Way, Performance District', 'Club address')"
+                                class="px-2.5 py-1 rounded-lg bg-editorial-card hover:bg-blue-50 border border-editorial-border text-[11px] font-bold text-editorial-blue transition cursor-pointer shrink-0 inline-flex items-center gap-1">
+                                <i data-lucide="copy" class="w-3 h-3"></i>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="bg-editorial-surface border border-editorial-border rounded-xl p-3 flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="text-[10px] font-bold uppercase text-editorial-muted">Front Desk</div>
+                                    <div class="font-bold text-editorial-ink truncate">+1 (555) 238-9400</div>
+                                </div>
+                                <button type="button" onclick="copyToClipboard('+1 (555) 238-9400', 'Front desk phone')"
+                                    class="px-2 py-1 rounded-lg bg-editorial-card hover:bg-blue-50 border border-editorial-border text-[11px] font-bold text-editorial-blue transition cursor-pointer shrink-0">
+                                    Copy
+                                </button>
+                            </div>
+
+                            <div class="bg-editorial-surface border border-editorial-border rounded-xl p-3 flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="text-[10px] font-bold uppercase text-editorial-muted">Concierge Email</div>
+                                    <div class="font-bold text-editorial-ink truncate">concierge@vanguardathletic.example</div>
+                                </div>
+                                <button type="button" onclick="copyToClipboard('concierge@vanguardathletic.example', 'Concierge email')"
+                                    class="px-2 py-1 rounded-lg bg-editorial-card hover:bg-blue-50 border border-editorial-border text-[11px] font-bold text-editorial-blue transition cursor-pointer shrink-0">
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Operating & Lab Hours Table -->
+                    <div class="bg-editorial-ground border border-editorial-border rounded-xl p-3.5 space-y-2">
+                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-editorial-muted">OPERATING & LAB SCHEDULE</div>
+                        <div class="flex items-center justify-between py-1 border-b border-editorial-border/70">
+                            <span class="font-semibold text-editorial-ink">Training Floor & Desk (Mon–Sat)</span>
+                            <span class="font-bold text-editorial-ink">05:00 – 22:30</span>
+                        </div>
+                        <div class="flex items-center justify-between py-1 border-b border-editorial-border/70">
+                            <span class="font-semibold text-editorial-ink">Training Floor & Desk (Sunday)</span>
+                            <span class="font-bold text-editorial-ink">06:30 – 20:00</span>
+                        </div>
+                        <div class="flex items-center justify-between py-1 border-b border-editorial-border/70">
+                            <span class="font-semibold text-editorial-ink">Performance Lab & VO2 Testing</span>
+                            <span class="font-bold text-editorial-blue">06:30 – 19:30 Daily</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-1">
+                            <span class="font-semibold text-editorial-ink">Contrast Sauna & Cold Plunge</span>
+                            <span class="font-bold text-editorial-emerald">05:30 – 22:00 Daily</span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Club Links -->
+                    <div class="grid grid-cols-3 gap-2 font-bold text-center">
+                        <a href="schedule.html" class="px-2.5 py-2 rounded-xl bg-editorial-surface hover:bg-blue-50 border border-editorial-border hover:border-blue-200 text-editorial-ink hover:text-editorial-blue transition">
+                            Schedule
+                        </a>
+                        <a href="membership.html" class="px-2.5 py-2 rounded-xl bg-editorial-surface hover:bg-blue-50 border border-editorial-border hover:border-blue-200 text-editorial-ink hover:text-editorial-blue transition">
+                            Membership
+                        </a>
+                        <a href="auth.html" class="px-2.5 py-2 rounded-xl bg-editorial-surface hover:bg-blue-50 border border-editorial-border hover:border-blue-200 text-editorial-ink hover:text-editorial-blue transition">
+                            Sign In
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Interactive Facility Zone & Arrival Notes Switcher -->
+                <div class="bg-editorial-card border border-editorial-border rounded-2xl p-6 space-y-4 text-xs">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-editorial-emerald">ARRIVAL & FACILITY GUIDE</span>
+                            <h3 class="font-display text-lg font-bold text-editorial-ink mt-0.5">Zone & Arrival Notes</h3>
+                        </div>
+                        <span id="arrival-live-pill" class="text-[11px] font-bold text-editorial-blue bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+                            Live: 64%
+                        </span>
+                    </div>
+
+                    <!-- 3 Facility Zone Tabs -->
+                    <div id="arrival-zone-tabs" class="grid grid-cols-3 gap-1.5 bg-editorial-surface p-1 rounded-xl border border-editorial-border">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+
+                    <!-- Active Arrival Note Detail -->
+                    <div id="arrival-zone-detail" class="bg-editorial-ground border border-editorial-border rounded-xl p-4 space-y-2">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. CLUB AMENITIES & VISIT READINESS CARDS ==================== -->
+        <section class="bg-editorial-card border border-editorial-border rounded-2xl p-6 sm:p-8 space-y-6 tabular-nums-data" aria-label="Club Amenities and Visit Readiness">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-editorial-border pb-4">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-editorial-blue">VISIT READINESS</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-editorial-ink mt-0.5">
+                        What to Expect When You Visit or Tour
+                    </h2>
+                </div>
+                <button type="button" onclick="openTrialModal()"
+                    class="self-start sm:self-auto bg-editorial-ink hover:bg-editorial-blue text-white font-bold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer inline-flex items-center gap-1.5">
+                    <i data-lucide="ticket" class="w-4 h-4"></i>
+                    <span>Book Complimentary Trial Pass</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                <article class="bg-editorial-ground border border-editorial-border rounded-2xl p-5 space-y-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-editorial-blue flex items-center justify-center">
+                        <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                    </div>
+                    <div class="font-bold text-[10px] uppercase tracking-wider text-editorial-blue">28,000 SQ. FT. FLOOR</div>
+                    <h3 class="font-display font-bold text-base text-editorial-ink">Daylight Training Space</h3>
+                    <p class="text-editorial-muted leading-relaxed">
+                        18 barbell racks, competition plates, a 40-meter conditioning turf lane, and wide aisles bathed in natural daylight.
+                    </p>
+                </article>
+
+                <article class="bg-editorial-ground border border-editorial-border rounded-2xl p-5 space-y-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 text-editorial-emerald flex items-center justify-center">
+                        <i data-lucide="user-check" class="w-4 h-4"></i>
+                    </div>
+                    <div class="font-bold text-[10px] uppercase tracking-wider text-editorial-emerald">GUIDED ORIENTATION</div>
+                    <h3 class="font-display font-bold text-base text-editorial-ink">Complimentary Trial & Tour</h3>
+                    <p class="text-editorial-muted leading-relaxed">
+                        Walk the floor with a coach or concierge, review your training goals, and try a coached session or movement check-in.
+                    </p>
+                </article>
+
+                <article class="bg-editorial-ground border border-editorial-border rounded-2xl p-5 space-y-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-orange-50 border border-orange-200 text-editorial-coral flex items-center justify-center">
+                        <i data-lucide="flame" class="w-4 h-4"></i>
+                    </div>
+                    <div class="font-bold text-[10px] uppercase tracking-wider text-editorial-coral">THERMAL RECOVERY</div>
+                    <h3 class="font-display font-bold text-base text-editorial-ink">Contrast Recovery Suite</h3>
+                    <p class="text-editorial-muted leading-relaxed">
+                        Cedar sauna, chilled plunge tubs, and compression lounge—bring swimwear, athletic attire, and a clean pair of training shoes.
+                    </p>
+                </article>
+
+                <article class="bg-editorial-ground border border-editorial-border rounded-2xl p-5 space-y-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-editorial-surface border border-editorial-border text-editorial-ink flex items-center justify-center">
+                        <i data-lucide="activity" class="w-4 h-4"></i>
+                    </div>
+                    <div class="font-bold text-[10px] uppercase tracking-wider text-editorial-muted">APPLIED DIAGNOSTICS</div>
+                    <h3 class="font-display font-bold text-base text-editorial-ink">Performance Diagnostics</h3>
+                    <p class="text-editorial-muted leading-relaxed">
+                        VO2 max threshold testing, force-plate symmetry checks, and readiness baselines scheduled directly with our lab specialists.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== 6. INTERACTIVE CONTACT & CLUB VISIT FAQ ACCORDION ==================== -->
+        <section id="contact-faq" class="bg-editorial-card border border-editorial-border rounded-2xl p-6 sm:p-8 space-y-5" aria-label="Contact and Club Visit Frequently Asked Questions">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-editorial-border pb-4">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-editorial-coral">VISIT & TOUR FAQ</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-editorial-ink mt-0.5">
+                        Frequently Asked Questions About Visiting
+                    </h2>
+                </div>
+                <span id="faq-count-badge" class="text-xs font-bold text-editorial-muted">4 questions</span>
+            </div>
+
+            <div id="contact-faq-container" class="divide-y divide-editorial-border">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 7. START FREE TRIAL MODAL ==================== -->
+    <div id="trial-modal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="trial-modal-title">
+        <div class="bg-editorial-card border border-editorial-border rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 tabular-nums-data">
+            <div class="flex items-center justify-between border-b border-editorial-border pb-3">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-editorial-blue">VANGUARD ATHLETIC</span>
+                    <h3 id="trial-modal-title" class="font-display font-bold text-lg text-editorial-ink">Start Your Free Trial Pass</h3>
+                </div>
+                <button type="button" onclick="closeTrialModal()" aria-label="Close Trial Modal"
+                    class="p-1.5 rounded-lg bg-editorial-surface hover:bg-editorial-border text-editorial-ink transition cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <p class="text-xs text-editorial-muted">
+                Reserve a complimentary trial pass including a guided floor tour, a coached session or check-in, and access to our daylight club spaces.
+            </p>
+
+            <form id="trial-form" onsubmit="handleTrialSubmit(event)" class="space-y-3.5 text-xs">
+                <div>
+                    <label for="trial-name" class="block font-bold text-editorial-ink mb-1">Full Name</label>
+                    <input id="trial-name" type="text" required placeholder="Nandini Joshi"
+                        class="w-full bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3.5 py-2 text-editorial-ink">
+                </div>
+
+                <div>
+                    <label for="trial-email" class="block font-bold text-editorial-ink mb-1">Email Address</label>
+                    <input id="trial-email" type="email" required placeholder="nandini@example.com"
+                        class="w-full bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3.5 py-2 text-editorial-ink">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="trial-focus" class="block font-bold text-editorial-ink mb-1">Primary Focus</label>
+                        <select id="trial-focus"
+                            class="w-full bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3 py-2 font-bold text-editorial-ink cursor-pointer">
+                            <option value="Strength & Barbell">Strength & Barbell</option>
+                            <option value="Conditioning & Turf">Conditioning & Turf</option>
+                            <option value="Contrast Recovery & Tour">Contrast Recovery & Tour</option>
+                            <option value="Performance Lab Screen">Performance Lab Screen</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="trial-window" class="block font-bold text-editorial-ink mb-1">Preferred Window</label>
+                        <select id="trial-window"
+                            class="w-full bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3 py-2 font-semibold text-editorial-ink cursor-pointer">
+                            <option value="Morning (05:00–11:59)">Morning (05:00–11:59)</option>
+                            <option value="Midday (12:00–16:59)">Midday (12:00–16:59)</option>
+                            <option value="Evening (17:00–22:30)">Evening (17:00–22:30)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-editorial-blue hover:bg-blue-700 text-white font-bold text-xs sm:text-sm py-3 rounded-xl transition cursor-pointer">
+                    Confirm Free Trial Pass
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 8. MULTI-COLUMN VANGUARD ATHLETIC FOOTER ==================== -->
+    <footer class="bg-editorial-card border-t border-editorial-border mt-16">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-editorial-border">
+
+                <!-- Brand & Club Info -->
+                <div class="lg:col-span-4 space-y-3.5">
+                    <a href="index.html" class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-editorial-ink flex items-center justify-center text-white">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 5l8 14 8-14"></path>
+                                <path d="M8.5 5L12 11l3.5-6"></path>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-lg text-editorial-ink">VANGUARD <span class="text-editorial-blue">ATHLETIC</span></span>
+                    </a>
+                    <p class="text-xs text-editorial-muted leading-relaxed">
+                        28,000 sq. ft. daylight performance club with barbell strength, conditioning turf, contrast recovery, and lab diagnostics.
+                    </p>
+                    <div class="text-xs text-editorial-ink space-y-1.5 pt-1 tabular-nums-data">
+                        <div class="flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-editorial-blue shrink-0 mt-0.5"></i>
+                            <span>410 Foundry Way, Performance District • Member Parking Included</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-editorial-emerald shrink-0"></i>
+                            <span>Mon–Sat: 05:00–22:30 • Sun: 06:30–20:00</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-editorial-muted shrink-0"></i>
+                            <span>concierge@vanguardathletic.example</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Club Pages -->
+                <div class="lg:col-span-2 space-y-2.5 text-xs">
+                    <h4 class="font-extrabold text-editorial-ink uppercase tracking-wider mb-3">Club Pages</h4>
+                    <ul class="space-y-2 text-editorial-muted font-medium">
+                        <li><a href="index.html" class="hover:text-editorial-blue transition">Home Front Page</a></li>
+                        <li><a href="schedule.html" class="hover:text-editorial-blue transition">Class Schedule</a></li>
+                        <li><a href="programs.html" class="hover:text-editorial-blue transition">Training Programs</a></li>
+                        <li><a href="coaches.html" class="hover:text-editorial-blue transition">Coaches & Lab</a></li>
+                        <li><a href="membership.html" class="hover:text-editorial-blue transition">Membership & Recovery</a></li>
+                        <li><a href="journal.html" class="hover:text-editorial-blue transition">Journal</a></li>
+                        <li><a href="contact.html" class="text-editorial-blue font-bold">Contact</a></li>
+                        <li><a href="auth.html" class="hover:text-editorial-blue transition">Sign In / Join</a></li>
+                    </ul>
+                </div>
+
+                <!-- Visit & Topics -->
+                <div class="lg:col-span-2 space-y-2.5 text-xs">
+                    <h4 class="font-extrabold text-editorial-ink uppercase tracking-wider mb-3">Inquiry Topics</h4>
+                    <ul class="space-y-2 text-editorial-muted font-medium">
+                        <li><button type="button" onclick="selectInquiryTopic('Private Club Tour')" class="hover:text-editorial-blue transition cursor-pointer text-left">Private Club Tour</button></li>
+                        <li><button type="button" onclick="selectInquiryTopic('Membership & Plans')" class="hover:text-editorial-blue transition cursor-pointer text-left">Membership & Plans</button></li>
+                        <li><button type="button" onclick="selectInquiryTopic('Performance Lab & Coaching')" class="hover:text-editorial-blue transition cursor-pointer text-left">Performance Lab</button></li>
+                        <li><button type="button" onclick="selectInquiryTopic('Corporate & Team Inquiries')" class="hover:text-editorial-blue transition cursor-pointer text-left">Corporate & Teams</button></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Dispatch -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="font-extrabold text-editorial-ink text-xs uppercase tracking-wider">Club Dispatch</h4>
+                    <p class="text-xs text-editorial-muted">
+                        Receive tour availability windows, training cycle updates, and recovery notes.
+                    </p>
+                    <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="space-y-2.5">
+                        <div class="flex gap-2">
+                            <input id="newsletter-email" type="email" required placeholder="Enter your email address"
+                                class="flex-1 bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3.5 py-2 text-xs text-editorial-ink">
+                            <button type="submit" class="bg-editorial-blue hover:bg-blue-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition shrink-0 cursor-pointer">
+                                Subscribe
+                            </button>
+                        </div>
+                        <p id="newsletter-feedback" class="hidden text-xs font-bold text-editorial-emerald"></p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-editorial-muted tabular-nums-data">
+                <p>© 2026 Vanguard Athletic Club. All rights reserved.</p>
+                <div class="flex gap-5 font-medium">
+                    <a href="membership.html" class="hover:text-editorial-ink">Membership Terms</a>
+                    <a href="schedule.html" class="hover:text-editorial-ink">Booking Policy</a>
+                    <a href="contact.html" class="hover:text-editorial-ink">Club Access</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-banner" role="status" aria-live="polite"
+        class="fixed bottom-5 right-5 z-50 hidden bg-editorial-ink text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 max-w-sm tabular-nums-data">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toast-text">Updated</span>
+    </div>
+
+    <!-- ==================== VANILLA JAVASCRIPT APPLICATION ==================== -->
+    <script>
+        const STORAGE_KEYS = {
+            inquiries: 'vanguard_contact_inquiries_v1',
+            trials: 'vanguard_trial_passes_v1'
+        };
+
+        const capacityZones = [
+            { id: 'strength', name: 'Strength Floor', pct: 64, status: 'Moderate' },
+            { id: 'turf', name: 'Conditioning Turf', pct: 42, status: 'Open' },
+            { id: 'recovery', name: 'Recovery & Sauna', pct: 79, status: 'Filling Fast' }
+        ];
+
+        const inquiryTopics = [
+            'Membership & Plans',
+            'Private Club Tour',
+            'Performance Lab & Coaching',
+            'Corporate & Team Inquiries',
+            'Billing & Account'
+        ];
+
+        const arrivalZoneNotes = [
+            {
+                zoneId: 'strength',
+                tabLabel: 'Main Entrance',
+                title: 'Main Entrance, Reception & Drop-Off',
+                accessNote: 'Enter via the glass daylight atrium at 410 Foundry Way. Concierge check-in sits immediately inside; validated member parking is located on Levels P1–P2.',
+                checklist: 'Bring photo ID for tour or trial check-in; arrival 10 minutes early is recommended for first-time walkthroughs.'
+            },
+            {
+                zoneId: 'turf',
+                tabLabel: 'Strength & Turf',
+                title: 'Strength Floor & 40m Conditioning Turf',
+                accessNote: 'Located on the main daylight floor directly past the member lounge. Open-floor lifters and small-group athletes share clearly marked racks and turf lanes.',
+                checklist: 'Wear clean, supportive training footwear and athletic attire; chalk is available at the platform stations.'
+            },
+            {
+                zoneId: 'recovery',
+                tabLabel: 'Contrast Suite',
+                title: 'Contrast Recovery Suite & Locker Rooms',
+                accessNote: 'Adjacent to the east wing featuring the cedar sauna, cold plunge tubs, compression lounge, and private shower suites with fresh daily towels.',
+                checklist: 'Bring swimwear or moisture-wicking athletic wear for contrast circuits and allow 20–30 minutes for recovery rounds.'
+            }
+        ];
+
+        const contactFaqs = [
+            {
+                q: 'Can I book a private club tour before choosing a membership tier or trial?',
+                a: 'Yes. Select "Private Club Tour" in the inquiry form above with your preferred day and time window, and our team will schedule a guided walkthrough of the barbell floor, conditioning turf, recovery suite, and Performance Lab.'
+            },
+            {
+                q: 'Do I need an appointment for a Performance Lab assessment or 1-on-1 coaching inquiry?',
+                a: 'Yes. VO2 max/threshold testing, force-plate movement screens, and private consultations are scheduled by appointment so our specialists can prepare your diagnostic profile and coaching notes in advance.'
+            },
+            {
+                q: 'Where do visitors and members park when arriving at Vanguard Athletic?',
+                a: 'Members and tour guests can park in the Foundry Way parking structure with validation at the front desk, or use the short-term drop-off lane right outside the main entrance.'
+            },
+            {
+                q: 'How fast does the club team respond to membership or corporate inquiries?',
+                a: 'Our concierge and coaching desk responds to inquiries within 4 business hours during operating hours (Mon–Sat 05:00–22:30, Sun 06:30–20:00).'
+            }
+        ];
+
+        function loadSavedInquiries() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.inquiries);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {}
+            return [];
+        }
+
+        const state = {
+            selectedZoneId: 'ALL',
+            selectedTopic: 'Membership & Plans',
+            activeArrivalZoneId: 'strength',
+            openFaqIndex: 0,
+            searchQuery: '',
+            savedInquiries: loadSavedInquiries()
+        };
+
+        // --- 1. LIVE ZONE CAPACITY BAR ---
+        function renderCapacityBar() {
+            const container = document.getElementById('capacity-zones-container');
+            container.innerHTML = capacityZones.map(z => {
+                const isSelected = state.selectedZoneId === z.id;
+                let badgeTone = 'text-editorial-emerald bg-emerald-50 border-emerald-200';
+                if (z.pct >= 75) badgeTone = 'text-editorial-coral bg-orange-50 border-orange-200';
+                else if (z.pct >= 55) badgeTone = 'text-editorial-blue bg-blue-50 border-blue-200';
+
+                return `
+                    <button type="button" onclick="toggleZoneFocus('${z.id}')" aria-pressed="${isSelected}"
+                        class="shrink-0 inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-bold transition cursor-pointer ${isSelected ? 'bg-editorial-ink text-white border-editorial-ink' : 'bg-editorial-surface/90 hover:bg-editorial-surface text-editorial-ink border-editorial-border'}">
+                        <span>${z.name}:</span>
+                        <span class="font-bold ${isSelected ? 'text-emerald-300' : ''}">${z.pct}%</span>
+                        <span class="hidden sm:inline text-[10px] px-1.5 py-0.2 rounded ${isSelected ? 'bg-white/15 text-white' : badgeTone}">${z.status}</span>
+                    </button>`;
+            }).join('');
+            updateArrivalLiveBadge();
+        }
+
+        function toggleZoneFocus(zoneId) {
+            state.selectedZoneId = state.selectedZoneId === zoneId ? 'ALL' : zoneId;
+            state.activeArrivalZoneId = zoneId;
+            renderCapacityBar();
+            renderArrivalZoneSwitcher();
+            const z = capacityZones.find(item => item.id === zoneId);
+            if (z && state.selectedZoneId !== 'ALL') {
+                showToast(`${z.name} is at ${z.pct}% occupancy (${z.status})`);
+            }
+        }
+
+        function refreshZoneCapacity() {
+            capacityZones.forEach(z => {
+                const delta = Math.floor(Math.random() * 11) - 5;
+                z.pct = Math.max(25, Math.min(92, z.pct + delta));
+                if (z.pct >= 78) z.status = 'Filling Fast';
+                else if (z.pct >= 52) z.status = 'Moderate';
+                else z.status = 'Open';
+            });
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('capacity-last-sync').textContent = `Synced ${hh}:${mm}:${ss}`;
+            renderCapacityBar();
+            showToast('Live club occupancy refreshed');
+        }
+
+        // --- 2. TOPIC CHIPS & INQUIRY / TOUR FORM ---
+        function renderTopicChips() {
+            const container = document.getElementById('topic-chips-container');
+            container.innerHTML = inquiryTopics.map(topic => {
+                const active = state.selectedTopic === topic;
+                return `
+                    <button type="button" onclick="selectInquiryTopic('${topic}')" aria-pressed="${active}"
+                        class="px-3 py-1 rounded-full text-[11px] font-bold transition cursor-pointer ${active ? 'bg-editorial-ink text-white' : 'bg-editorial-surface hover:bg-editorial-border/60 border border-editorial-border text-editorial-muted hover:text-editorial-ink'}">
+                        ${topic}
+                    </button>`;
+            }).join('');
+        }
+
+        function selectInquiryTopic(topic) {
+            if (!inquiryTopics.includes(topic)) return;
+            state.selectedTopic = topic;
+            const sel = document.getElementById('inquiry-topic');
+            if (sel) sel.value = topic;
+            renderTopicChips();
+        }
+
+        function syncTopicChipFromSelect(val) {
+            if (inquiryTopics.includes(val)) {
+                state.selectedTopic = val;
+                renderTopicChips();
+            }
+        }
+
+        function showInquiryError(msg) {
+            const box = document.getElementById('inquiry-error-banner');
+            document.getElementById('inquiry-error-text').textContent = msg;
+            box.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function hideInquiryError() {
+            document.getElementById('inquiry-error-banner').classList.add('hidden');
+        }
+
+        function handleInquirySubmit(e) {
+            e.preventDefault();
+            hideInquiryError();
+
+            const nameVal = document.getElementById('inquiry-name').value.trim();
+            const emailVal = document.getElementById('inquiry-email').value.trim();
+            const phoneVal = document.getElementById('inquiry-phone').value.trim();
+            const topicVal = document.getElementById('inquiry-topic').value;
+            const windowVal = document.getElementById('inquiry-window').value;
+            const msgVal = document.getElementById('inquiry-message').value.trim();
+            const consentChecked = document.getElementById('inquiry-consent').checked;
+
+            if (nameVal.length < 2) {
+                showInquiryError('Please enter your full name.');
+                return;
+            }
+            if (!emailVal || !emailVal.includes('@')) {
+                showInquiryError('Please enter a valid email address.');
+                return;
+            }
+            if (msgVal.length < 6) {
+                showInquiryError('Please enter a brief note about your inquiry or preferred tour details.');
+                return;
+            }
+            if (!consentChecked) {
+                showInquiryError('Please check the consent box so our team can respond to your request.');
+                return;
+            }
+
+            const code = String(Math.floor(1000 + Math.random() * 9000));
+            const refId = `REF-VA-${code}`;
+            const record = {
+                refId,
+                name: nameVal,
+                email: emailVal,
+                phone: phoneVal || 'Not provided',
+                topic: topicVal,
+                window: windowVal,
+                message: msgVal,
+                createdAt: new Date().toLocaleString()
+            };
+
+            state.savedInquiries.unshift(record);
+            state.savedInquiries = state.savedInquiries.slice(0, 8);
+            try {
+                localStorage.setItem(STORAGE_KEYS.inquiries, JSON.stringify(state.savedInquiries));
+            } catch (err) {}
+
+            document.getElementById('receipt-ref-id').textContent = refId;
+            document.getElementById('receipt-summary-line').textContent =
+                `${nameVal} (${emailVal}) • Topic: ${topicVal} • Preferred Window: ${windowVal}`;
+            document.getElementById('receipt-meta-line').textContent =
+                `Logged ${record.createdAt} • "${msgVal}"`;
+            document.getElementById('inquiry-receipt-card').classList.remove('hidden');
+
+            document.getElementById('contact-inquiry-form').reset();
+            selectInquiryTopic(topicVal);
+            renderSavedInquiries();
+            lucide.createIcons();
+            showToast(`Request logged (${refId}) for ${nameVal}`);
+        }
+
+        function renderSavedInquiries() {
+            const countEl = document.getElementById('hero-saved-inquiries-count');
+            countEl.textContent = `${state.savedInquiries.length} ${state.savedInquiries.length === 1 ? 'Sent' : 'Sent'}`;
+
+            const box = document.getElementById('saved-inquiries-box');
+            const list = document.getElementById('saved-inquiries-list');
+
+            if (!state.savedInquiries || state.savedInquiries.length === 0) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            box.classList.remove('hidden');
+            list.innerHTML = state.savedInquiries.slice(0, 4).map(item => `
+                <li class="bg-editorial-ground border border-editorial-border rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <span class="font-bold text-editorial-ink">${item.refId}</span>
+                        <span class="text-editorial-muted ml-1.5">${item.name} • ${item.topic}</span>
+                    </div>
+                    <span class="text-[11px] font-bold text-editorial-blue shrink-0">${item.window.split(' (')[0]}</span>
+                </li>
+            `).join('');
+        }
+
+        function clearSavedInquiries() {
+            state.savedInquiries = [];
+            try {
+                localStorage.removeItem(STORAGE_KEYS.inquiries);
+            } catch (err) {}
+            renderSavedInquiries();
+            showToast('Cleared saved inquiry history');
+        }
+
+        // --- 3. FACILITY ZONE & ARRIVAL SWITCHER ---
+        function updateArrivalLiveBadge() {
+            const pill = document.getElementById('arrival-live-pill');
+            const zone = capacityZones.find(z => z.id === state.activeArrivalZoneId) || capacityZones[0];
+            if (pill && zone) {
+                pill.textContent = `${zone.name}: ${zone.pct}%`;
+            }
+        }
+
+        function renderArrivalZoneSwitcher() {
+            const tabs = document.getElementById('arrival-zone-tabs');
+            const detail = document.getElementById('arrival-zone-detail');
+
+            tabs.innerHTML = arrivalZoneNotes.map(item => {
+                const active = state.activeArrivalZoneId === item.zoneId;
+                return `
+                    <button type="button" onclick="selectArrivalZone('${item.zoneId}')" aria-pressed="${active}"
+                        class="px-2.5 py-2 rounded-lg text-[11px] font-bold transition cursor-pointer ${active ? 'bg-editorial-ink text-white shadow-2xs' : 'text-editorial-muted hover:text-editorial-ink'}">
+                        ${item.tabLabel}
+                    </button>`;
+            }).join('');
+
+            const current = arrivalZoneNotes.find(i => i.zoneId === state.activeArrivalZoneId) || arrivalZoneNotes[0];
+            const liveZone = capacityZones.find(z => z.id === current.zoneId) || capacityZones[0];
+
+            detail.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <h4 class="font-display font-bold text-sm text-editorial-ink">${current.title}</h4>
+                    <span class="text-[11px] font-bold text-editorial-emerald">${liveZone.pct}% (${liveZone.status})</span>
+                </div>
+                <p class="text-editorial-muted leading-relaxed">${current.accessNote}</p>
+                <div class="bg-editorial-card border border-editorial-border rounded-lg px-3 py-2 text-[11px] font-semibold text-editorial-ink">
+                    ${current.checklist}
+                </div>`;
+
+            updateArrivalLiveBadge();
+        }
+
+        function selectArrivalZone(zoneId) {
+            state.activeArrivalZoneId = zoneId;
+            renderArrivalZoneSwitcher();
+        }
+
+        // --- 4. FAQ ACCORDION ---
+        function renderContactFaqs() {
+            const container = document.getElementById('contact-faq-container');
+            const q = state.searchQuery.trim().toLowerCase();
+
+            const filtered = contactFaqs.filter(item => {
+                if (!q) return true;
+                return item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q);
+            });
+
+            document.getElementById('faq-count-badge').textContent =
+                `${filtered.length} ${filtered.length === 1 ? 'question' : 'questions'}`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="py-6 text-center text-xs text-editorial-muted">
+                        No FAQ matches "<strong>${state.searchQuery}</strong>". Clear the filter to view all visit questions.
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map((item, idx) => {
+                const isOpen = state.openFaqIndex === idx || (q && filtered.length <= 2);
+                return `
+                    <div class="py-3.5">
+                        <button type="button" onclick="toggleFaq(${idx})" aria-expanded="${Boolean(isOpen)}"
+                            class="w-full flex items-center justify-between gap-4 text-left cursor-pointer group">
+                            <span class="font-display font-bold text-sm sm:text-base text-editorial-ink group-hover:text-editorial-blue transition">
+                                ${item.q}
+                            </span>
+                            <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4 text-editorial-muted shrink-0"></i>
+                        </button>
+                        <div class="${isOpen ? 'mt-2.5 block' : 'hidden'} text-xs sm:text-sm text-editorial-muted leading-relaxed pr-6">
+                            ${item.a}
+                        </div>
+                    </div>`;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function toggleFaq(idx) {
+            state.openFaqIndex = state.openFaqIndex === idx ? -1 : idx;
+            renderContactFaqs();
+        }
+
+        // --- 5. CLIPBOARD, TRIAL MODAL, NEWSLETTER & TOAST ---
+        function copyToClipboard(text, label) {
+            if (!text) return;
+            try {
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                temp.setAttribute('readonly', '');
+                temp.style.position = 'absolute';
+                temp.style.left = '-9999px';
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+            } catch (e) {}
+            showToast(`Copied ${label}: ${text}`);
+        }
+
+        function openTrialModal() {
+            document.getElementById('trial-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeTrialModal() {
+            document.getElementById('trial-modal').classList.add('hidden');
+        }
+
+        function handleTrialSubmit(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('trial-name').value.trim() || 'Guest';
+            const emailVal = document.getElementById('trial-email').value.trim();
+            const focusVal = document.getElementById('trial-focus').value;
+            const winVal = document.getElementById('trial-window').value;
+
+            let trials = [];
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.trials);
+                if (raw) trials = JSON.parse(raw) || [];
+            } catch (err) {}
+
+            trials.unshift({
+                name: nameVal,
+                email: emailVal,
+                focus: focusVal,
+                window: winVal,
+                createdAt: new Date().toISOString()
+            });
+
+            try {
+                localStorage.setItem(STORAGE_KEYS.trials, JSON.stringify(trials.slice(0, 6)));
+            } catch (err) {}
+
+            document.getElementById('trial-form').reset();
+            closeTrialModal();
+            showToast(`Trial pass confirmed for ${nameVal} (${focusVal})`);
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('newsletter-email');
+            const fb = document.getElementById('newsletter-feedback');
+            fb.textContent = `✓ Subscribed ${input.value.trim()} to Vanguard Club Dispatch.`;
+            fb.classList.remove('hidden');
+            input.value = '';
+            showToast('Subscribed to Vanguard Club Dispatch');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-nav').classList.add('hidden');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-banner');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window._vgContactToast);
+            window._vgContactToast = setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        function handleLiveSearch(val) {
+            state.searchQuery = val;
+            ['global-search-input', 'mobile-search-input'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.value !== val) el.value = val;
+            });
+
+            const q = val.trim().toLowerCase();
+            if (q) {
+                const matchedTopic = inquiryTopics.find(t => t.toLowerCase().includes(q));
+                if (matchedTopic) selectInquiryTopic(matchedTopic);
+
+                const matchedZone = arrivalZoneNotes.find(z =>
+                    z.tabLabel.toLowerCase().includes(q) || z.title.toLowerCase().includes(q)
+                );
+                if (matchedZone) selectArrivalZone(matchedZone.zoneId);
+            }
+
+            renderContactFaqs();
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderCapacityBar();
+            renderTopicChips();
+            renderArrivalZoneSwitcher();
+            renderSavedInquiries();
+            renderContactFaqs();
+
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-nav').classList.toggle('hidden');
+            });
+
+            ['global-search-input', 'mobile-search-input'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', (e) => handleLiveSearch(e.target.value));
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeTrialModal();
+            });
+
+            document.getElementById('trial-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'trial-modal') closeTrialModal();
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VANGUARD ATHLETIC | Coaches & Performance Lab</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        editorial: {
+                            canvas: '#f8f8f6',
+                            stone: '#f2f2ef',
+                            surface: '#ffffff',
+                            border: '#e4e4df',
+                            ink: '#111211',
+                            muted: '#525552',
+                            blue: '#0b5cff',
+                            orange: '#ff5a1f',
+                            green: '#108a43',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tabular figures & monospace precision for telemetry, credentials, and metrics */
+        .tabular-nums-data {
+            font-variant-numeric: tabular-nums;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-editorial-canvas text-editorial-ink font-sans antialiased selection:bg-editorial-blue selection:text-white">
+
+    <!-- ==================== 1. TOP UTILITY & LIVE ZONE CAPACITY BAR ==================== -->
+    <div class="bg-editorial-surface border-b border-editorial-border text-xs tabular-nums-data">
+        <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+            <!-- Zone Capacity Pills & Live Refresh -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 xl:pb-0">
+                <span class="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-editorial-green bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-editorial-green animate-pulse"></span>
+                    LIVE ZONE CAPACITY
+                </span>
+
+                <div id="capacity-zones-container" class="flex items-center gap-2 shrink-0">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <button type="button" onclick="refreshZoneCapacity()" title="Refresh Live Zone Telemetry"
+                    class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-editorial-stone hover:bg-blue-50 border border-editorial-border hover:border-blue-200 font-mono text-[11px] font-semibold text-editorial-muted hover:text-editorial-blue transition cursor-pointer">
+                    <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                    <span id="capacity-last-sync">Synced just now</span>
+                </button>
+            </div>
+
+            <!-- Club Hours & Trial Trigger -->
+            <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3 text-[11px] text-editorial-muted">
+                <span class="inline-flex items-center gap-1.5 font-mono font-medium">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-editorial-blue"></i>
+                    <span>Mon–Sat 05:00–22:30 • Sun 06:30–20:00</span>
+                </span>
+                <button type="button" onclick="openTrialModal()"
+                    class="inline-flex items-center gap-1 font-bold text-editorial-blue hover:underline cursor-pointer">
+                    <span>Start Free Trial</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. STICKY MULTI-PAGE NAVIGATION HEADER ==================== -->
+    <header class="bg-editorial-surface/95 backdrop-blur-md border-b border-editorial-border sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+            <!-- Brand Emblem & Wordmark -->
+            <div class="flex items-center gap-6 lg:gap-7 shrink-0">
+                <a href="index.html" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-editorial-ink flex items-center justify-center shadow-xs group-hover:bg-editorial-blue transition" aria-hidden="true">
+                        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 5l8 14 8-14"></path>
+                            <path d="M8.5 5L12 11l3.5-6"></path>
+                        </svg>
+                    </div>
+                    <div class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-editorial-ink leading-none">
+                        VANGUARD <span class="text-editorial-blue">ATHLETIC</span>
+                    </div>
+                </a>
+
+                <!-- Primary Multi-Page Navigation -->
+                <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+                    <a href="index.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-stone transition">Home</a>
+                    <a href="schedule.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-stone transition">Schedule</a>
+                    <a href="programs.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-stone transition">Programs</a>
+                    <a href="coaches.html" aria-current="page" class="px-3 py-2 rounded-lg text-sm font-bold text-editorial-blue bg-blue-50 transition">Coaches</a>
+                    <a href="membership.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-stone transition">Membership</a>
+                    <a href="auth.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-stone transition">Member Portal</a>
+                </nav>
+            </div>
+
+            <!-- Right Controls: Live Search, Start Free Trial CTA, Mobile Menu -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="relative hidden sm:block">
+                    <i data-lucide="search" class="w-4 h-4 text-editorial-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input id="global-search-input" type="search" placeholder="Search coach, CSCS, focus..."
+                        class="bg-editorial-stone border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-full pl-9 pr-4 py-1.5 text-xs text-editorial-ink placeholder:text-editorial-muted w-44 md:w-56 xl:w-64 transition">
+                </div>
+
+                <button type="button" onclick="openTrialModal()"
+                    class="bg-editorial-blue hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-full shadow-2xs transition cursor-pointer shrink-0">
+                    Start Free Trial
+                </button>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu"
+                    class="lg:hidden p-2 rounded-lg bg-editorial-stone border border-editorial-border text-editorial-ink hover:bg-editorial-border/50 cursor-pointer">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-nav" class="hidden lg:hidden bg-editorial-surface border-t border-editorial-border px-4 py-3 space-y-3 shadow-lg">
+            <input id="mobile-search-input" type="search" placeholder="Search coach, CSCS, focus..."
+                class="w-full bg-editorial-stone border border-editorial-border rounded-xl px-3.5 py-2 text-xs text-editorial-ink">
+            <div class="grid grid-cols-3 gap-2 text-center text-xs font-semibold">
+                <a href="index.html" onclick="closeMobileMenu()" class="bg-editorial-stone text-editorial-ink py-2 rounded-lg">Home</a>
+                <a href="schedule.html" onclick="closeMobileMenu()" class="bg-editorial-stone text-editorial-ink py-2 rounded-lg">Schedule</a>
+                <a href="programs.html" onclick="closeMobileMenu()" class="bg-editorial-stone text-editorial-ink py-2 rounded-lg">Programs</a>
+                <a href="coaches.html" onclick="closeMobileMenu()" class="bg-blue-50 border border-blue-200 text-editorial-blue font-bold py-2 rounded-lg">Coaches</a>
+                <a href="membership.html" onclick="closeMobileMenu()" class="bg-editorial-stone text-editorial-ink py-2 rounded-lg">Membership</a>
+                <a href="auth.html" onclick="closeMobileMenu()" class="bg-editorial-stone text-editorial-ink py-2 rounded-lg">Member Portal</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <main class="max-w-7xl mx-auto px-4 py-7 space-y-10">
+
+        <!-- ==================== 3. PAGE HEADER & COACHING PHILOSOPHY BANNER ==================== -->
+        <section class="bg-editorial-surface border border-editorial-border rounded-2xl p-6 sm:p-8 space-y-6 tabular-nums-data" aria-label="Coaching Philosophy and Overview">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center border-b border-editorial-border pb-6">
+                <div class="lg:col-span-8 space-y-2.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-editorial-blue bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+                            <i data-lucide="award" class="w-3 h-3"></i>
+                            COACHING STAFF & LAB
+                        </span>
+                        <span class="font-mono text-xs font-semibold text-editorial-orange">1:8 Max Small-Group Ratio</span>
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-editorial-ink tracking-tight leading-tight">
+                        Precision Coaching Backed by Applied Sports Science
+                    </h1>
+                    <p class="text-xs sm:text-sm text-editorial-muted max-w-2xl leading-relaxed">
+                        Every session at Vanguard Athletic is coached on the floor by strength specialists, energy-system physiologists, and mobility practitioners—guided by objective lab baselines rather than guesswork.
+                    </p>
+                </div>
+
+                <!-- Hero Actions -->
+                <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-2.5">
+                    <button type="button" onclick="openCoachProfileModal('tariq-al-mansoor', true)"
+                        class="bg-editorial-blue hover:bg-blue-700 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition cursor-pointer inline-flex items-center justify-center gap-2">
+                        <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                        <span>Book Coach Consultation</span>
+                    </button>
+                    <a href="#performance-lab"
+                        class="bg-editorial-stone hover:bg-editorial-border/60 border border-editorial-border text-editorial-ink font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition inline-flex items-center justify-center gap-2">
+                        <i data-lucide="activity" class="w-4 h-4 text-editorial-green"></i>
+                        <span>Explore Performance Lab</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Coaching & Lab Metrics -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-editorial-stone/70 border border-editorial-border rounded-xl p-4">
+                    <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-muted">Avg Coaching Tenure</div>
+                    <div class="font-mono font-bold text-xl sm:text-2xl text-editorial-ink mt-1">8.5 YRS</div>
+                    <div class="text-[11px] text-editorial-muted mt-0.5">Barbell, turf & rehab floor</div>
+                </div>
+
+                <div class="bg-editorial-stone/70 border border-editorial-border rounded-xl p-4">
+                    <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-muted">Active Credentials</div>
+                    <div class="font-mono font-bold text-xl sm:text-2xl text-editorial-blue mt-1">18 CERTS</div>
+                    <div class="text-[11px] text-editorial-muted mt-0.5">CSCS, USAW, FRCms & CISSN</div>
+                </div>
+
+                <div class="bg-editorial-stone/70 border border-editorial-border rounded-xl p-4">
+                    <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-muted">Coaching Floor Ratio</div>
+                    <div class="font-mono font-bold text-xl sm:text-2xl text-editorial-green mt-1">1 : 8 MAX</div>
+                    <div class="text-[11px] text-editorial-muted mt-0.5">Individualized form & load cues</div>
+                </div>
+
+                <div class="bg-editorial-stone/70 border border-editorial-border rounded-xl p-4">
+                    <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-muted">Lab Protocols</div>
+                    <div class="font-mono font-bold text-xl sm:text-2xl text-editorial-orange mt-1">3 LAB SUITES</div>
+                    <div class="text-[11px] text-editorial-muted mt-0.5">VO2, force plates & readiness</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. FILTERABLE & SORTABLE COACHING DIRECTORY ==================== -->
+        <section class="space-y-5 tabular-nums-data" aria-label="Coaching Directory">
+            <div class="bg-editorial-surface border border-editorial-border rounded-2xl p-5 sm:p-6 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-editorial-border pb-4">
+                    <div>
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-blue">COACHING ROSTER</span>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-editorial-ink mt-0.5">
+                            Meet Your Coaching Team
+                        </h2>
+                    </div>
+                    <span id="coaches-count-label" class="font-mono text-xs font-bold text-editorial-ink bg-editorial-stone border border-editorial-border px-3 py-1 rounded-full self-start md:self-auto">
+                        6 coaches shown
+                    </span>
+                </div>
+
+                <!-- Specialty Filter Pills -->
+                <div id="specialty-pills-container" class="flex items-center gap-2 overflow-x-auto pb-1">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <!-- Search & Sort Controls -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                    <div class="relative flex-1 max-w-md">
+                        <i data-lucide="filter" class="w-4 h-4 text-editorial-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input id="roster-filter-input" type="search" placeholder="Filter by coach name, CSCS, barbell, VO2, mobility..."
+                            class="w-full bg-editorial-stone border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl pl-9 pr-3.5 py-2 text-xs text-editorial-ink placeholder:text-editorial-muted transition">
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <label for="coach-sort-select" class="font-mono text-[11px] font-bold uppercase text-editorial-muted shrink-0">Sort:</label>
+                        <select id="coach-sort-select" onchange="setCoachSort(this.value)"
+                            class="bg-editorial-stone border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3 py-2 text-xs font-bold text-editorial-ink cursor-pointer">
+                            <option value="FEATURED">Featured Order</option>
+                            <option value="EXPERIENCE_DESC">Most Experienced (Yrs)</option>
+                            <option value="NAME_ASC">Alphabetical (A–Z)</option>
+                        </select>
+                        <button type="button" onclick="resetCoachFilters()"
+                            class="px-3 py-2 rounded-xl text-xs font-bold text-editorial-muted hover:text-editorial-blue hover:bg-blue-50 transition cursor-pointer shrink-0">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coaches Cards Grid -->
+            <div id="coaches-directory-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== 5. PERFORMANCE LAB & DIAGNOSTICS SUITE ==================== -->
+        <section id="performance-lab" class="bg-editorial-surface border border-editorial-border rounded-2xl p-6 sm:p-8 space-y-6 tabular-nums-data" aria-label="Performance Lab and Diagnostics">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-editorial-border pb-5">
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-green bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                            <i data-lucide="microscope" class="w-3 h-3"></i>
+                            APPLIED DIAGNOSTICS
+                        </span>
+                        <span class="font-mono text-xs font-semibold text-editorial-muted">Baseline • Week 6 Check • Cycle Retest</span>
+                    </div>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-editorial-ink">
+                        Performance Lab & Diagnostics Suite
+                    </h2>
+                    <p class="text-xs sm:text-sm text-editorial-muted max-w-2xl">
+                        Objective physiology and biomechanics testing translates directly into heart-rate zones, barbell load progressions, and recovery guardrails.
+                    </p>
+                </div>
+
+                <button type="button" onclick="openTrialModal('Performance Lab Assessment')"
+                    class="bg-editorial-ink hover:bg-editorial-blue text-white font-bold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer inline-flex items-center gap-1.5 self-start md:self-auto shrink-0">
+                    <i data-lucide="gauge" class="w-4 h-4"></i>
+                    <span>Book Lab or Trial Assessment</span>
+                </button>
+            </div>
+
+            <div id="performance-lab-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== 6. COACHING FAQ ACCORDION ==================== -->
+        <section class="bg-editorial-surface border border-editorial-border rounded-2xl p-6 sm:p-8 space-y-5" aria-label="Coaching Frequently Asked Questions">
+            <div class="border-b border-editorial-border pb-4">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-orange">COACHING & ONBOARDING FAQ</span>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-editorial-ink mt-0.5">
+                    Frequently Asked Questions
+                </h2>
+            </div>
+
+            <div id="coaching-faq-container" class="divide-y divide-editorial-border">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 7. DAYLIGHT MULTI-PAGE FOOTER ==================== -->
+    <footer class="bg-editorial-surface border-t border-editorial-border mt-16">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-editorial-border">
+
+                <!-- Brand & Club Info -->
+                <div class="lg:col-span-4 space-y-3.5">
+                    <a href="index.html" class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-editorial-ink flex items-center justify-center text-white">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 5l8 14 8-14"></path>
+                                <path d="M8.5 5L12 11l3.5-6"></path>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-lg text-editorial-ink">VANGUARD <span class="text-editorial-blue">ATHLETIC</span></span>
+                    </a>
+                    <p class="text-xs text-editorial-muted leading-relaxed">
+                        Strength coaching, turf conditioning, applied sports diagnostics, and contrast recovery in a bright daylight training club.
+                    </p>
+                    <div class="text-xs text-editorial-ink space-y-1.5 pt-1 tabular-nums-data">
+                        <div class="flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-editorial-blue shrink-0 mt-0.5"></i>
+                            <span>410 Foundry Way, Performance District • Member Parking Included</span>
+                        </div>
+                        <div class="flex items-center gap-2 font-mono text-[11px]">
+                            <i data-lucide="clock" class="w-4 h-4 text-editorial-green shrink-0"></i>
+                            <span>Mon–Sat: 05:00–22:30 • Sun: 06:30–20:00</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-editorial-muted shrink-0"></i>
+                            <span>coaching@vanguardathletic.example</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Club Pages -->
+                <div class="lg:col-span-2 space-y-2.5 text-xs">
+                    <h4 class="font-mono font-bold text-editorial-ink uppercase tracking-wider mb-3">Club Pages</h4>
+                    <ul class="space-y-2 text-editorial-muted font-medium">
+                        <li><a href="index.html" class="hover:text-editorial-blue transition">Home Front Page</a></li>
+                        <li><a href="schedule.html" class="hover:text-editorial-blue transition">Class Schedule</a></li>
+                        <li><a href="programs.html" class="hover:text-editorial-blue transition">Training Programs</a></li>
+                        <li><a href="coaches.html" class="text-editorial-blue font-bold">Coaches & Lab</a></li>
+                        <li><a href="membership.html" class="hover:text-editorial-blue transition">Membership & Recovery</a></li>
+                        <li><a href="auth.html" class="hover:text-editorial-blue transition">Member Portal</a></li>
+                    </ul>
+                </div>
+
+                <!-- Specialties -->
+                <div class="lg:col-span-2 space-y-2.5 text-xs">
+                    <h4 class="font-mono font-bold text-editorial-ink uppercase tracking-wider mb-3">Specialties</h4>
+                    <ul class="space-y-2 text-editorial-muted font-medium">
+                        <li><button type="button" onclick="setSpecialtyFilter('STRENGTH_BARBELL')" class="hover:text-editorial-blue transition cursor-pointer text-left">Strength & Barbell</button></li>
+                        <li><button type="button" onclick="setSpecialtyFilter('CONDITIONING_TURF')" class="hover:text-editorial-blue transition cursor-pointer text-left">Conditioning & Turf</button></li>
+                        <li><button type="button" onclick="setSpecialtyFilter('MOBILITY_RECOVERY')" class="hover:text-editorial-blue transition cursor-pointer text-left">Mobility & Recovery</button></li>
+                        <li><button type="button" onclick="setSpecialtyFilter('ATHLETIC_ENGINE')" class="hover:text-editorial-blue transition cursor-pointer text-left">Athletic Engine</button></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Dispatch -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="font-mono font-bold text-editorial-ink text-xs uppercase tracking-wider">Coaching & Lab Notes</h4>
+                    <p class="text-xs text-editorial-muted">
+                        Monthly coaching notes on load progression, threshold pacing, and readiness testing.
+                    </p>
+                    <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="space-y-2.5">
+                        <div class="flex gap-2">
+                            <input id="newsletter-email" type="email" required placeholder="Enter your email address"
+                                class="flex-1 bg-editorial-stone border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3.5 py-2 text-xs text-editorial-ink">
+                            <button type="submit" class="bg-editorial-blue hover:bg-blue-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition shrink-0 cursor-pointer">
+                                Subscribe
+                            </button>
+                        </div>
+                        <p id="newsletter-feedback" class="hidden text-xs font-bold text-editorial-green"></p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-editorial-muted tabular-nums-data">
+                <p>© 2026 Vanguard Athletic Club. All rights reserved.</p>
+                <div class="flex gap-5 font-medium">
+                    <a href="membership.html" class="hover:text-editorial-ink">Membership Terms</a>
+                    <a href="schedule.html" class="hover:text-editorial-ink">Class Booking</a>
+                    <a href="auth.html" class="hover:text-editorial-ink">Member Portal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== COACH PROFILE & CONSULTATION MODAL ==================== -->
+    <div id="coach-profile-modal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="coach-modal-name">
+        <div class="bg-editorial-surface border border-editorial-border rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-5 tabular-nums-data">
+            <div class="flex items-start justify-between gap-3 border-b border-editorial-border pb-4">
+                <div class="flex items-center gap-3.5">
+                    <div id="coach-modal-avatar" class="w-12 h-12 rounded-xl bg-editorial-ink text-white font-mono font-bold text-sm flex items-center justify-center shrink-0"></div>
+                    <div>
+                        <span id="coach-modal-specialty" class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-blue">COACH PROFILE</span>
+                        <h3 id="coach-modal-name" class="font-display font-bold text-xl text-editorial-ink">Coach Name</h3>
+                        <p id="coach-modal-role" class="text-xs text-editorial-muted font-medium">Role & Experience</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeCoachProfileModal()" aria-label="Close Coach Profile Modal"
+                    class="p-1.5 rounded-lg bg-editorial-stone hover:bg-editorial-border text-editorial-ink transition cursor-pointer shrink-0">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs sm:text-sm">
+                <div>
+                    <h4 class="font-mono text-[11px] font-bold uppercase tracking-wider text-editorial-muted mb-1">Biography & Coaching Approach</h4>
+                    <p id="coach-modal-bio" class="text-editorial-ink leading-relaxed"></p>
+                </div>
+
+                <div class="bg-editorial-stone/70 border border-editorial-border rounded-xl p-3.5 space-y-1">
+                    <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-green">Floor Philosophy</div>
+                    <p id="coach-modal-philosophy" class="text-xs text-editorial-ink font-medium"></p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <div class="bg-editorial-canvas border border-editorial-border rounded-xl p-3">
+                        <div class="font-mono text-[10px] font-bold uppercase text-editorial-muted mb-1.5">Credentials</div>
+                        <div id="coach-modal-certs" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                    <div class="bg-editorial-canvas border border-editorial-border rounded-xl p-3">
+                        <div class="font-mono text-[10px] font-bold uppercase text-editorial-muted mb-1.5">Signature Weekly Sessions</div>
+                        <ul id="coach-modal-sessions" class="space-y-1 text-xs font-semibold text-editorial-ink"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Consultation & Session Booking Form -->
+            <div class="border-t border-editorial-border pt-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h4 class="font-display font-bold text-sm sm:text-base text-editorial-ink">
+                        Book 15-Min Intro Consult or Trial Session
+                    </h4>
+                    <a href="schedule.html" class="text-xs font-bold text-editorial-blue hover:underline inline-flex items-center gap-1">
+                        <span>Full Timetable</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+
+                <form id="coach-consult-form" onsubmit="handleCoachConsultSubmit(event)" class="space-y-3 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="consult-name" class="block font-bold text-editorial-ink mb-1">Your Name</label>
+                            <input id="consult-name" type="text" required placeholder="Meera Krishnan"
+                                class="w-full bg-editorial-stone border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3 py-2 text-editorial-ink">
+                        </div>
+                        <div>
+                            <label for="consult-email" class="block font-bold text-editorial-ink mb-1">Email Address</label>
+                            <input id="consult-email" type="email" required placeholder="meera@example.com"
+                                class="w-full bg-editorial-stone border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3 py-2 text-editorial-ink">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="consult-format" class="block font-bold text-editorial-ink mb-1">Session Format</label>
+                            <select id="consult-format" class="w-full bg-editorial-stone border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3 py-2 font-bold text-editorial-ink cursor-pointer">
+                                <option value="15-Min Goal & Movement Consult">15-Min Goal & Movement Consult</option>
+                                <option value="Coached Class Trial Pass">Coached Class Trial Pass</option>
+                                <option value="Performance Lab Baseline Check">Performance Lab Baseline Check</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="consult-slot" class="block font-bold text-editorial-ink mb-1">Preferred Time Block</label>
+                            <select id="consult-slot" class="w-full bg-editorial-stone border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3 py-2 font-semibold text-editorial-ink cursor-pointer">
+                                <option value="Morning (06:00–11:30)">Morning (06:00–11:30)</option>
+                                <option value="Midday (12:00–15:30)">Midday (12:00–15:30)</option>
+                                <option value="Evening (17:00–21:00)">Evening (17:00–21:00)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-editorial-blue hover:bg-blue-700 text-white font-bold text-xs sm:text-sm py-2.5 rounded-xl transition cursor-pointer">
+                        Confirm Consultation Request
+                    </button>
+                </form>
+
+                <div id="consult-confirmation-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-xs text-editorial-ink space-y-1">
+                    <div class="font-mono font-bold text-editorial-green">✓ CONSULTATION REQUEST CONFIRMED</div>
+                    <p id="consult-confirmation-detail" class="text-editorial-muted"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== START FREE TRIAL MODAL ==================== -->
+    <div id="trial-modal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="trial-modal-title">
+        <div class="bg-editorial-surface border border-editorial-border rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-editorial-border pb-3">
+                <div>
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-blue">VANGUARD ATHLETIC</span>
+                    <h3 id="trial-modal-title" class="font-display font-bold text-lg text-editorial-ink">Start Your Free Trial Pass</h3>
+                </div>
+                <button type="button" onclick="closeTrialModal()" aria-label="Close Trial Modal"
+                    class="p-1.5 rounded-lg bg-editorial-stone hover:bg-editorial-border text-editorial-ink transition cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <p class="text-xs text-editorial-muted">
+                Includes one coached session, a brief coach movement check-in, and access to our strength, turf, and recovery spaces.
+            </p>
+
+            <form id="trial-form" onsubmit="handleTrialSubmit(event)" class="space-y-3.5 text-xs">
+                <div>
+                    <label for="trial-name" class="block font-bold text-editorial-ink mb-1">Full Name</label>
+                    <input id="trial-name" type="text" required placeholder="Siddharth Rao"
+                        class="w-full bg-editorial-stone border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3.5 py-2 text-editorial-ink">
+                </div>
+
+                <div>
+                    <label for="trial-email" class="block font-bold text-editorial-ink mb-1">Email Address</label>
+                    <input id="trial-email" type="email" required placeholder="siddharth@example.com"
+                        class="w-full bg-editorial-stone border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3.5 py-2 text-editorial-ink">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="trial-focus" class="block font-bold text-editorial-ink mb-1">Primary Focus</label>
+                        <select id="trial-focus" class="w-full bg-editorial-stone border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3 py-2 font-bold text-editorial-ink cursor-pointer">
+                            <option value="Strength & Barbell">Strength & Barbell</option>
+                            <option value="Conditioning & Turf">Conditioning & Turf</option>
+                            <option value="Mobility & Recovery">Mobility & Recovery</option>
+                            <option value="Athletic Engine">Athletic Engine</option>
+                            <option value="Performance Lab Assessment">Performance Lab Assessment</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="trial-window" class="block font-bold text-editorial-ink mb-1">Preferred Window</label>
+                        <select id="trial-window" class="w-full bg-editorial-stone border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3 py-2 font-semibold text-editorial-ink cursor-pointer">
+                            <option value="Morning (05:00–11:59)">Morning (05:00–11:59)</option>
+                            <option value="Midday (12:00–16:59)">Midday (12:00–16:59)</option>
+                            <option value="Evening (17:00–22:30)">Evening (17:00–22:30)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-editorial-blue hover:bg-blue-700 text-white font-bold text-xs sm:text-sm py-3 rounded-xl transition cursor-pointer">
+                    Confirm Trial Pass
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-banner" role="status" aria-live="polite"
+        class="fixed bottom-5 right-5 z-50 hidden bg-editorial-ink text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 max-w-sm tabular-nums-data">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toast-text">Updated</span>
+    </div>
+
+    <!-- ==================== VANILLA JAVASCRIPT APPLICATION ==================== -->
+    <script>
+        const capacityZones = [
+            { id: 'strength', name: 'Strength Floor', pct: 64, status: 'Moderate' },
+            { id: 'turf', name: 'Conditioning Turf', pct: 42, status: 'Open' },
+            { id: 'recovery', name: 'Recovery & Sauna', pct: 79, status: 'Filling Fast' }
+        ];
+
+        const specialtyMeta = [
+            { key: 'ALL', label: 'All Coaches' },
+            { key: 'STRENGTH_BARBELL', label: 'Strength & Barbell' },
+            { key: 'CONDITIONING_TURF', label: 'Conditioning & Turf' },
+            { key: 'MOBILITY_RECOVERY', label: 'Mobility & Recovery' },
+            { key: 'ATHLETIC_ENGINE', label: 'Athletic Engine' }
+        ];
+
+        const coachesRoster = [
+            {
+                id: 'tariq-al-mansoor',
+                name: 'Tariq Al-Mansoor',
+                initials: 'TA',
+                accentBg: 'bg-editorial-blue',
+                featuredRank: 1,
+                yearsExp: 11,
+                specialty: 'STRENGTH_BARBELL',
+                specialtyLabel: 'Strength & Barbell',
+                role: 'Director of Strength & Barbell Systems',
+                credentials: ['CSCS', 'USAW-L2', 'B.S. Kinesiology'],
+                bioExcerpt: 'Specializes in compound barbell mechanics, wave loading, and sustainable force progression for lifters from first platform to heavy singles.',
+                fullBio: 'Over 11 years on strength platforms and collegiate athletic rooms, Tariq has coached hundreds of lifters through structured squat, press, hinge, and hypertrophy cycles. He emphasizes crisp bar path, controllable eccentric tempo, and reading daily bar speed and readiness.',
+                philosophy: 'Earn heavier weights through repeatable mechanics and planned deloads—never rush peak load at the expense of joint integrity.',
+                signatureSessions: [
+                    'Mon 06:30 & 18:00 • Barbell Strength & Power',
+                    'Wed 06:30 • Upper/Lower Hypertrophy Lab',
+                    'Thu 18:00 • Deadlift & Posterior Chain Lab'
+                ]
+            },
+            {
+                id: 'priya-nair',
+                name: 'Priya Nair',
+                initials: 'PN',
+                accentBg: 'bg-editorial-orange',
+                featuredRank: 2,
+                yearsExp: 9,
+                specialty: 'CONDITIONING_TURF',
+                specialtyLabel: 'Conditioning & Turf',
+                role: 'Lead Turf & Metabolic Conditioning Coach',
+                credentials: ['CSCS', 'EXOS-XPS', 'CISSN'],
+                bioExcerpt: 'Designs high-output sled, ergometer, and turf interval blocks that build work capacity and crisp pacing without sloppy form.',
+                fullBio: 'Priya bridges metabolic conditioning and practical sports fueling. Her turf sessions balance sled drives, ergometer repeats, and loaded carries with clear pacing targets so athletes learn to sustain output rather than redline too early.',
+                philosophy: 'Conditioning should sharpen decision-making and poise under fatigue, not turn technical lifts into scrambles.',
+                signatureSessions: [
+                    'Mon 08:00 • Sled Drive & Sprint Turf',
+                    'Tue 18:30 • VO2 Max & Shuttle Conditioning',
+                    'Fri 17:30 • Friday Turf Relay & Conditioning'
+                ]
+            },
+            {
+                id: 'claire-beaumont',
+                name: 'Claire Beaumont',
+                initials: 'CB',
+                accentBg: 'bg-editorial-green',
+                featuredRank: 3,
+                yearsExp: 10,
+                specialty: 'MOBILITY_RECOVERY',
+                specialtyLabel: 'Mobility & Recovery',
+                role: 'Head of Joint Mobility & Contrast Recovery',
+                credentials: ['FRCms', 'FRC-FRA', 'Breathwork Coach'],
+                bioExcerpt: 'Focuses on active end-range joint control, thoracic and hip resilience, and nervous-system down-regulation around hard training.',
+                fullBio: 'Claire helps lifters and endurance athletes unlock usable joint range under load while pairing thermal contrast (sauna and cold plunge) with structured breathing cadence to speed recovery between sessions.',
+                philosophy: 'Passive stretching is temporary; strength at end-range and calm autonomic recovery create lasting resilience.',
+                signatureSessions: [
+                    'Mon 12:15 • Midday Spine & Hip Decompression',
+                    'Wed 19:30 • Guided Sauna & Cold Plunge Circuit',
+                    'Sun 09:00 • Sunday Reset Mobility & Sauna'
+                ]
+            },
+            {
+                id: 'devon-brooks',
+                name: 'Devon Brooks',
+                initials: 'DB',
+                accentBg: 'bg-editorial-ink',
+                featuredRank: 4,
+                yearsExp: 8,
+                specialty: 'ATHLETIC_ENGINE',
+                specialtyLabel: 'Athletic Engine',
+                role: 'Aerobic Physiology & Speed Coach',
+                credentials: ['CSCS', 'M.S. Exercise Phys', 'Track & Field L1'],
+                bioExcerpt: 'Leads aerobic base progression, lactate threshold intervals, and multi-directional agility and deceleration mechanics.',
+                fullBio: 'With a background in applied exercise physiology and sprint/agility coaching, Devon helps hybrid athletes build an aerobic foundation that supports heavy training blocks and rapid recovery between intervals.',
+                philosophy: 'A deep aerobic base is the quiet engine behind stronger sets, cleaner late-session reps, and faster day-after recovery.',
+                signatureSessions: [
+                    'Tue 09:00 • Aerobic Base & Tempo Row',
+                    'Wed 18:00 • Athletic Agility & Plyo Power',
+                    'Thu 19:15 • Lactate Tolerance & Turf Work'
+                ]
+            },
+            {
+                id: 'hannah-kowalski',
+                name: 'Hannah Kowalski',
+                initials: 'HK',
+                accentBg: 'bg-editorial-blue',
+                featuredRank: 5,
+                yearsExp: 7,
+                specialty: 'STRENGTH_BARBELL',
+                specialtyLabel: 'Strength & Barbell',
+                role: 'Foundations & Technical Lifting Coach',
+                credentials: ['USAW-L1', 'NASM-PES', 'Pre/Postnatal Cert'],
+                bioExcerpt: 'Guides newer and returning lifters through step-by-step movement confidence, trunk stability, and balanced upper/lower strength.',
+                fullBio: 'Hannah excels at breaking down barbell and dumbbell patterns into clear, empowering progressions. She works closely with members building consistency from scratch or returning after injury or extended breaks.',
+                philosophy: 'Confidence comes from knowing why each cue matters and seeing steady, measurable wins week after week.',
+                signatureSessions: [
+                    'Mon 06:30 • Foundations Barbell Strength',
+                    'Thu 12:15 • Express Hinge, Press & Carry',
+                    'Fri 06:30 • Full-Body Barbell & Accessory'
+                ]
+            },
+            {
+                id: 'mateo-delgado',
+                name: 'Mateo Delgado',
+                initials: 'MD',
+                accentBg: 'bg-editorial-orange',
+                featuredRank: 6,
+                yearsExp: 6,
+                specialty: 'ATHLETIC_ENGINE',
+                specialtyLabel: 'Athletic Engine',
+                role: 'Performance Lab & Power Diagnostics Specialist',
+                credentials: ['CSCS', 'Force-Plate Spec', 'Lactate Testing Cert'],
+                bioExcerpt: 'Runs VO2 max, force-plate jump/asymmetry screens, and threshold profiling to calibrate individual training zones.',
+                fullBio: 'Mateo leads testing sessions in the Performance Lab, translating force-plate impulse metrics, heart-rate drift, and lactate inflection points into actionable programming adjustments with your floor coach.',
+                philosophy: 'Data is a compass, not a scoreboard—use metrics to spot asymmetries early and dial in training intensity.',
+                signatureSessions: [
+                    'Wed 12:30 • Midday Engine & Core Stability',
+                    'Sat 10:00 • Weekend Turf Engine Session',
+                    'Lab Hours • VO2, Force-Plate & Readiness Screens'
+                ]
+            }
+        ];
+
+        const labProtocols = [
+            {
+                code: 'LAB-01 • METABOLIC',
+                title: 'VO2 Max & Metabolic Threshold Testing',
+                duration: '45 min',
+                metricBadge: 'HR Zones 1–5 + VT1/VT2',
+                accentText: 'text-editorial-blue',
+                badgeClass: 'bg-blue-50 text-editorial-blue border-blue-200',
+                protocol: 'Graded ramp protocol on bike or rower with breath-by-breath gas/heart-rate tracking to map aerobic base (Zone 2) and ventilatory/lactate thresholds.',
+                takeaway: 'Exact heart-rate and split-pace zones for conditioning classes and solo engine work so easy days stay easy and hard days hit target stimulus.'
+            },
+            {
+                code: 'LAB-02 • BIOMECHANICS',
+                title: 'Force-Plate & Movement Screening',
+                duration: '40 min',
+                metricBadge: 'Symmetry % + Impulse',
+                accentText: 'text-editorial-orange',
+                badgeClass: 'bg-orange-50 text-editorial-orange border-orange-200',
+                protocol: 'Dual force-plate countermovement jumps, isometric mid-thigh pulls, and joint range/stability checks across ankles, hips, and shoulders.',
+                takeaway: 'Identifies left/right force imbalances, landing stiffness, and mobility bottlenecks before they limit barbell loads or turf sprint speed.'
+            },
+            {
+                code: 'LAB-03 • READINESS',
+                title: 'Body Composition & Readiness Profiling',
+                duration: '30 min',
+                metricBadge: 'Lean Mass + HRV/Sleep',
+                accentText: 'text-editorial-green',
+                badgeClass: 'bg-emerald-50 text-editorial-green border-emerald-200',
+                protocol: 'Multi-frequency segmental composition check paired with a structured training load, sleep, and recovery readiness review.',
+                takeaway: 'Tracks lean mass vs. fat mass trends across 12-week cycles and guides weekly volume or contrast-recovery adjustments.'
+            }
+        ];
+
+        const coachingFaqs = [
+            {
+                q: 'Should I start in small-group classes or book a 1-on-1 consultation first?',
+                a: 'Both work well. Our 1:8 small-group classes already include individual load and form coaching from the floor coach. If you have specific goals, past injuries, or want a custom lab baseline first, book a 15-minute consultation or Performance Lab screen.'
+            },
+            {
+                q: 'How do coaches adjust workouts if I am new or managing a tight joint?',
+                a: 'Coaches provide tiered progressions and regressions for every movement block and check in before class starts. Whether you need a tempo variation, modified range, or load adjustment, your coach adapts the session on the spot.'
+            },
+            {
+                q: 'Can I work with different coaches across the week?',
+                a: 'Yes. All Vanguard Athletic coaches follow the same periodized programming architecture and shared member notes, so your strength, turf, engine, and mobility coaches stay aligned on your progression.'
+            },
+            {
+                q: 'How often should I re-test in the Performance Lab?',
+                a: 'Most members complete a baseline screen at onboarding and re-test every 8 to 12 weeks—right between training cycles—to verify aerobic ceiling gains, force symmetry, and readiness trends.'
+            }
+        ];
+
+        const state = {
+            selectedZoneId: 'ALL',
+            specialty: 'ALL',
+            searchQuery: '',
+            sortBy: 'FEATURED',
+            activeCoachId: 'tariq-al-mansoor',
+            openFaqIndex: 0
+        };
+
+        function getCoachById(id) {
+            return coachesRoster.find(c => c.id === id) || coachesRoster[0];
+        }
+
+        function getSpecialtyBadgeClass(specialty) {
+            switch (specialty) {
+                case 'STRENGTH_BARBELL':
+                    return 'bg-blue-50 text-editorial-blue border-blue-200';
+                case 'CONDITIONING_TURF':
+                    return 'bg-orange-50 text-editorial-orange border-orange-200';
+                case 'MOBILITY_RECOVERY':
+                    return 'bg-emerald-50 text-editorial-green border-emerald-200';
+                case 'ATHLETIC_ENGINE':
+                    return 'bg-slate-100 text-editorial-ink border-slate-300';
+                default:
+                    return 'bg-editorial-stone text-editorial-ink border-editorial-border';
+            }
+        }
+
+        // --- 1. LIVE ZONE CAPACITY BAR ---
+        function renderCapacityBar() {
+            const container = document.getElementById('capacity-zones-container');
+            container.innerHTML = capacityZones.map(z => {
+                const isSelected = state.selectedZoneId === z.id;
+                let badgeTone = 'text-editorial-green bg-emerald-50 border-emerald-200';
+                if (z.pct >= 75) badgeTone = 'text-editorial-orange bg-orange-50 border-orange-200';
+                else if (z.pct >= 55) badgeTone = 'text-editorial-blue bg-blue-50 border-blue-200';
+
+                return `
+                    <button type="button" onclick="toggleZoneFocus('${z.id}')" aria-pressed="${isSelected}"
+                        class="shrink-0 inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-bold transition cursor-pointer ${isSelected ? 'bg-editorial-ink text-white border-editorial-ink' : 'bg-editorial-stone/80 hover:bg-editorial-stone text-editorial-ink border-editorial-border'}">
+                        <span>${z.name}:</span>
+                        <span class="font-mono font-bold ${isSelected ? 'text-emerald-300' : ''}">${z.pct}%</span>
+                        <span class="hidden sm:inline font-mono text-[10px] px-1.5 py-0.2 rounded ${isSelected ? 'bg-white/15 text-white' : badgeTone}">${z.status}</span>
+                    </button>`;
+            }).join('');
+        }
+
+        function toggleZoneFocus(zoneId) {
+            state.selectedZoneId = state.selectedZoneId === zoneId ? 'ALL' : zoneId;
+            renderCapacityBar();
+            if (state.selectedZoneId !== 'ALL') {
+                const z = capacityZones.find(item => item.id === zoneId);
+                if (z) showToast(`${z.name} is at ${z.pct}% capacity (${z.status})`);
+            }
+        }
+
+        function refreshZoneCapacity() {
+            capacityZones.forEach(z => {
+                const delta = Math.floor(Math.random() * 11) - 5;
+                z.pct = Math.max(25, Math.min(92, z.pct + delta));
+                if (z.pct >= 78) z.status = 'Filling Fast';
+                else if (z.pct >= 52) z.status = 'Moderate';
+                else z.status = 'Open';
+            });
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('capacity-last-sync').textContent = `Synced ${hh}:${mm}:${ss}`;
+            renderCapacityBar();
+            showToast('Live zone capacity telemetry refreshed');
+        }
+
+        // --- 2. SPECIALTY FILTERS, SEARCH & SORT ---
+        function renderSpecialtyPills() {
+            const container = document.getElementById('specialty-pills-container');
+            container.innerHTML = specialtyMeta.map(spec => {
+                const active = state.specialty === spec.key;
+                return `
+                    <button type="button" onclick="setSpecialtyFilter('${spec.key}')" aria-pressed="${active}"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer shrink-0 ${active ? 'bg-editorial-ink text-white' : 'bg-editorial-stone border border-editorial-border hover:bg-editorial-border/60 text-editorial-muted hover:text-editorial-ink'}">
+                        ${spec.label}
+                    </button>`;
+            }).join('');
+        }
+
+        function setSpecialtyFilter(specKey) {
+            state.specialty = specKey;
+            renderSpecialtyPills();
+            renderCoachesDirectory();
+        }
+
+        function setCoachSort(sortKey) {
+            state.sortBy = sortKey;
+            renderCoachesDirectory();
+        }
+
+        function resetCoachFilters() {
+            state.specialty = 'ALL';
+            state.searchQuery = '';
+            state.sortBy = 'FEATURED';
+            document.getElementById('coach-sort-select').value = 'FEATURED';
+            const rosterInput = document.getElementById('roster-filter-input');
+            const globalInput = document.getElementById('global-search-input');
+            const mobileInput = document.getElementById('mobile-search-input');
+            if (rosterInput) rosterInput.value = '';
+            if (globalInput) globalInput.value = '';
+            if (mobileInput) mobileInput.value = '';
+            renderSpecialtyPills();
+            renderCoachesDirectory();
+            showToast('Coach filters reset');
+        }
+
+        function getFilteredAndSortedCoaches() {
+            const q = state.searchQuery.trim().toLowerCase();
+            const filtered = coachesRoster.filter(coach => {
+                if (state.specialty !== 'ALL' && coach.specialty !== state.specialty) return false;
+                if (q) {
+                    const haystack = `${coach.name} ${coach.role} ${coach.specialtyLabel} ${coach.credentials.join(' ')} ${coach.bioExcerpt} ${coach.signatureSessions.join(' ')}`.toLowerCase();
+                    if (!haystack.includes(q)) return false;
+                }
+                return true;
+            });
+
+            return filtered.sort((a, b) => {
+                if (state.sortBy === 'EXPERIENCE_DESC') return b.yearsExp - a.yearsExp;
+                if (state.sortBy === 'NAME_ASC') return a.name.localeCompare(b.name);
+                return a.featuredRank - b.featuredRank;
+            });
+        }
+
+        function renderCoachesDirectory() {
+            const grid = document.getElementById('coaches-directory-grid');
+            const countLabel = document.getElementById('coaches-count-label');
+            const list = getFilteredAndSortedCoaches();
+
+            countLabel.textContent = `${list.length} ${list.length === 1 ? 'coach' : 'coaches'} shown`;
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-editorial-surface border border-editorial-border rounded-2xl p-8 text-center space-y-3">
+                        <p class="text-sm font-bold text-editorial-ink">No coaches match your current filter.</p>
+                        <p class="text-xs text-editorial-muted">Try another specialty or clear your search term.</p>
+                        <button type="button" onclick="resetCoachFilters()" class="px-4 py-2 rounded-xl bg-editorial-blue text-white text-xs font-bold cursor-pointer">
+                            Reset Filters
+                        </button>
+                    </div>`;
+                lucide.createIcons();
+                return;
+            }
+
+            grid.innerHTML = list.map(coach => {
+                const badgeClass = getSpecialtyBadgeClass(coach.specialty);
+                const certsHtml = coach.credentials.map(cert =>
+                    `<span class="font-mono text-[10px] font-semibold bg-editorial-stone border border-editorial-border text-editorial-ink px-2 py-0.5 rounded">${cert}</span>`
+                ).join('');
+
+                const sessionsPreview = coach.signatureSessions.slice(0, 2).map(line =>
+                    `<li class="truncate text-[11px] text-editorial-ink font-medium">• ${line}</li>`
+                ).join('');
+
+                return `
+                    <article class="bg-editorial-surface border border-editorial-border hover:border-editorial-blue/50 rounded-2xl p-5 flex flex-col justify-between gap-4 transition">
+                        <div class="space-y-3.5">
+                            <!-- Avatar, Specialty & Experience -->
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-xl ${coach.accentBg} text-white font-mono font-bold text-sm flex items-center justify-center shrink-0">
+                                        ${coach.initials}
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-lg text-editorial-ink leading-tight">${coach.name}</h3>
+                                        <p class="text-xs text-editorial-muted font-medium">${coach.role}</p>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-[11px] font-bold text-editorial-ink bg-editorial-stone border border-editorial-border px-2.5 py-1 rounded-lg shrink-0">
+                                    ${coach.yearsExp} YRS
+                                </span>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${badgeClass}">
+                                    ${coach.specialtyLabel}
+                                </span>
+                                ${certsHtml}
+                            </div>
+
+                            <p class="text-xs text-editorial-muted leading-relaxed">
+                                ${coach.bioExcerpt}
+                            </p>
+
+                            <div class="bg-editorial-canvas border border-editorial-border rounded-xl p-3 space-y-1">
+                                <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-muted">Signature Sessions</div>
+                                <ul class="space-y-0.5">${sessionsPreview}</ul>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="pt-3 border-t border-editorial-border grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <button type="button" onclick="openCoachProfileModal('${coach.id}', false)"
+                                class="px-3 py-2 rounded-xl bg-editorial-blue hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer inline-flex items-center justify-center gap-1.5">
+                                <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+                                <span>Profile & Consult</span>
+                            </button>
+                            <a href="schedule.html"
+                                class="px-3 py-2 rounded-xl bg-editorial-stone hover:bg-editorial-border/60 border border-editorial-border text-editorial-ink text-xs font-bold transition inline-flex items-center justify-center gap-1.5">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5 text-editorial-blue"></i>
+                                <span>Jump to Schedule</span>
+                            </a>
+                        </div>
+                    </article>`;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // --- 3. COACH PROFILE & CONSULTATION MODAL ---
+        function openCoachProfileModal(coachId, focusForm = false) {
+            const coach = getCoachById(coachId);
+            state.activeCoachId = coach.id;
+
+            const avatar = document.getElementById('coach-modal-avatar');
+            avatar.className = `w-12 h-12 rounded-xl ${coach.accentBg} text-white font-mono font-bold text-sm flex items-center justify-center shrink-0`;
+            avatar.textContent = coach.initials;
+
+            document.getElementById('coach-modal-specialty').textContent = `${coach.specialtyLabel} • ${coach.yearsExp} Years Experience`;
+            document.getElementById('coach-modal-name').textContent = coach.name;
+            document.getElementById('coach-modal-role').textContent = coach.role;
+            document.getElementById('coach-modal-bio').textContent = coach.fullBio;
+            document.getElementById('coach-modal-philosophy').textContent = coach.philosophy;
+
+            document.getElementById('coach-modal-certs').innerHTML = coach.credentials.map(cert =>
+                `<span class="font-mono text-[10px] font-bold bg-editorial-stone border border-editorial-border text-editorial-ink px-2 py-0.5 rounded">${cert}</span>`
+            ).join('');
+
+            document.getElementById('coach-modal-sessions').innerHTML = coach.signatureSessions.map(item =>
+                `<li>• ${item}</li>`
+            ).join('');
+
+            document.getElementById('consult-confirmation-box').classList.add('hidden');
+            document.getElementById('coach-profile-modal').classList.remove('hidden');
+            lucide.createIcons();
+
+            if (focusForm) {
+                setTimeout(() => document.getElementById('consult-name')?.focus(), 50);
+            }
+        }
+
+        function closeCoachProfileModal() {
+            document.getElementById('coach-profile-modal').classList.add('hidden');
+        }
+
+        function handleCoachConsultSubmit(e) {
+            e.preventDefault();
+            const coach = getCoachById(state.activeCoachId);
+            const nameVal = document.getElementById('consult-name').value.trim();
+            const formatVal = document.getElementById('consult-format').value;
+            const slotVal = document.getElementById('consult-slot').value;
+
+            const confBox = document.getElementById('consult-confirmation-box');
+            const confDetail = document.getElementById('consult-confirmation-detail');
+            confDetail.textContent = `${nameVal} requested "${formatVal}" with Coach ${coach.name} during ${slotVal}.`;
+            confBox.classList.remove('hidden');
+            showToast(`Consultation requested with Coach ${coach.name}`);
+        }
+
+        // --- 4. PERFORMANCE LAB SUITE ---
+        function renderPerformanceLab() {
+            const container = document.getElementById('performance-lab-grid');
+            container.innerHTML = labProtocols.map(item => `
+                <article class="bg-editorial-canvas border border-editorial-border rounded-2xl p-5 flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${item.badgeClass}">
+                                ${item.code}
+                            </span>
+                            <span class="font-mono text-[11px] font-bold text-editorial-muted">${item.duration}</span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-lg text-editorial-ink">${item.title}</h3>
+
+                        <div class="font-mono text-[11px] font-semibold ${item.accentText}">
+                            Output: ${item.metricBadge}
+                        </div>
+
+                        <p class="text-xs text-editorial-muted leading-relaxed">
+                            <strong class="text-editorial-ink">Protocol:</strong> ${item.protocol}
+                        </p>
+
+                        <div class="bg-editorial-surface border border-editorial-border rounded-xl p-3 text-xs text-editorial-ink">
+                            <span class="font-bold text-editorial-green">Training Takeaway:</span> ${item.takeaway}
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="openTrialModal('Performance Lab Assessment')"
+                        class="w-full px-4 py-2 rounded-xl bg-editorial-surface hover:bg-blue-50 border border-editorial-border hover:border-blue-200 text-xs font-bold text-editorial-ink hover:text-editorial-blue transition cursor-pointer inline-flex items-center justify-center gap-1.5">
+                        <span>Request This Assessment</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // --- 5. FAQ ACCORDION ---
+        function renderCoachingFaqs() {
+            const container = document.getElementById('coaching-faq-container');
+            container.innerHTML = coachingFaqs.map((item, idx) => {
+                const isOpen = state.openFaqIndex === idx;
+                return `
+                    <div class="py-3.5">
+                        <button type="button" onclick="toggleFaq(${idx})" aria-expanded="${isOpen}"
+                            class="w-full flex items-center justify-between gap-4 text-left cursor-pointer group">
+                            <span class="font-display font-bold text-sm sm:text-base text-editorial-ink group-hover:text-editorial-blue transition">
+                                ${item.q}
+                            </span>
+                            <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4 text-editorial-muted shrink-0"></i>
+                        </button>
+                        <div class="${isOpen ? 'mt-2.5 block' : 'hidden'} text-xs sm:text-sm text-editorial-muted leading-relaxed pr-6">
+                            ${item.a}
+                        </div>
+                    </div>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function toggleFaq(idx) {
+            state.openFaqIndex = state.openFaqIndex === idx ? -1 : idx;
+            renderCoachingFaqs();
+        }
+
+        // --- 6. TRIAL MODAL, NEWSLETTER & TOAST ---
+        function openTrialModal(preferredFocus) {
+            const select = document.getElementById('trial-focus');
+            if (preferredFocus && select) {
+                const opt = Array.from(select.options).find(o => o.value === preferredFocus);
+                if (opt) select.value = preferredFocus;
+            }
+            document.getElementById('trial-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeTrialModal() {
+            document.getElementById('trial-modal').classList.add('hidden');
+        }
+
+        function handleTrialSubmit(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('trial-name').value.trim() || 'Guest';
+            const focusVal = document.getElementById('trial-focus').value;
+            const winVal = document.getElementById('trial-window').value;
+            closeTrialModal();
+            document.getElementById('trial-form').reset();
+            showToast(`Trial pass confirmed for ${nameVal} (${focusVal} • ${winVal})`);
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('newsletter-email');
+            const fb = document.getElementById('newsletter-feedback');
+            fb.textContent = `✓ Subscribed ${input.value.trim()} to Vanguard Coaching & Lab Notes.`;
+            fb.classList.remove('hidden');
+            input.value = '';
+            showToast('Subscribed to Coaching & Lab Notes');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-nav').classList.add('hidden');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-banner');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window._vgCoachesToast);
+            window._vgCoachesToast = setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        function syncSearchInputs(val) {
+            state.searchQuery = val;
+            ['global-search-input', 'mobile-search-input', 'roster-filter-input'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.value !== val) el.value = val;
+            });
+            renderCoachesDirectory();
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderCapacityBar();
+            renderSpecialtyPills();
+            renderCoachesDirectory();
+            renderPerformanceLab();
+            renderCoachingFaqs();
+
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-nav').classList.toggle('hidden');
+            });
+
+            ['global-search-input', 'mobile-search-input', 'roster-filter-input'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', (e) => syncSearchInputs(e.target.value));
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeCoachProfileModal();
+                    closeTrialModal();
+                }
+            });
+
+            document.getElementById('coach-profile-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'coach-profile-modal') closeCoachProfileModal();
+            });
+
+            document.getElementById('trial-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'trial-modal') closeTrialModal();
+            });
+        });
+    </script>
+</body>
+</html>

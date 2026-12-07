@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VANGUARD ATHLETIC | Member Login & Session Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        editorial: {
+                            ground: '#f8f8f6',
+                            surface: '#f2f2ef',
+                            card: '#ffffff',
+                            border: '#e4e4df',
+                            ink: '#111211',
+                            muted: '#525552',
+                            blue: '#0b5cff',
+                            coral: '#ff5a1f',
+                            emerald: '#108a43',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tabular numerals & monospace telemetry helper */
+        .tabular-nums-data {
+            font-variant-numeric: tabular-nums;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-editorial-ground text-editorial-ink font-sans antialiased selection:bg-editorial-blue selection:text-white">
+
+    <!-- ==================== 1. TOP LIVE CLUB CAPACITY BAR ==================== -->
+    <div class="bg-editorial-card border-b border-editorial-border text-xs tabular-nums-data">
+        <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+            <!-- Zone Capacity Pills & Manual Refresh -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 xl:pb-0">
+                <span class="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-editorial-emerald bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-editorial-emerald animate-pulse"></span>
+                    LIVE ZONE CAPACITY
+                </span>
+
+                <div id="capacity-zones-container" class="flex items-center gap-2 shrink-0">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <button type="button" onclick="refreshZoneCapacity()" title="Refresh Live Zone Occupancy"
+                    class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-editorial-surface hover:bg-blue-50 border border-editorial-border hover:border-blue-200 text-[11px] font-bold text-editorial-muted hover:text-editorial-blue transition cursor-pointer">
+                    <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                    <span id="capacity-last-sync" class="font-mono text-[10px]">Synced just now</span>
+                </button>
+            </div>
+
+            <!-- Club Hours & Trial Trigger -->
+            <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3 text-[11px] text-editorial-muted">
+                <span class="inline-flex items-center gap-1.5 font-semibold">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-editorial-blue"></i>
+                    <span>Mon–Fri 5:30 AM – 10:00 PM • Sat–Sun 7:00 AM – 8:00 PM</span>
+                </span>
+                <button type="button" onclick="openTrialModal()"
+                    class="inline-flex items-center gap-1 font-extrabold text-editorial-blue hover:underline cursor-pointer">
+                    <span>Start Free Trial</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. STICKY NAVIGATION HEADER ==================== -->
+    <header class="bg-editorial-card/95 backdrop-blur-md border-b border-editorial-border sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+            <!-- Geometric Brand Emblem + VANGUARD ATHLETIC Wordmark -->
+            <div class="flex items-center gap-4 xl:gap-5 shrink-0">
+                <a href="index.html" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-editorial-ink flex items-center justify-center group-hover:bg-editorial-blue transition" aria-hidden="true">
+                        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 5l8 14 8-14"></path>
+                            <path d="M8.5 5L12 11l3.5-6"></path>
+                        </svg>
+                    </div>
+                    <div class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-editorial-ink leading-none">
+                        VANGUARD <span class="text-editorial-blue">ATHLETIC</span>
+                    </div>
+                </a>
+
+                <!-- Primary Multi-Page Navigation -->
+                <nav class="hidden lg:flex items-center gap-0.5" aria-label="Primary Navigation">
+                    <a href="index.html" class="px-2 py-2 rounded-lg text-xs font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-surface transition">Home</a>
+                    <a href="schedule.html" class="px-2 py-2 rounded-lg text-xs font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-surface transition">Schedule</a>
+                    <a href="programs.html" class="px-2 py-2 rounded-lg text-xs font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-surface transition">Programs</a>
+                    <a href="coaches.html" class="px-2 py-2 rounded-lg text-xs font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-surface transition">Coaches</a>
+                    <a href="membership.html" class="px-2 py-2 rounded-lg text-xs font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-surface transition">Membership</a>
+                    <a href="journal.html" class="px-2 py-2 rounded-lg text-xs font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-surface transition">Journal</a>
+                    <a href="contact.html" class="px-2 py-2 rounded-lg text-xs font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-surface transition">Contact</a>
+                    <a href="policies.html" class="px-2 py-2 rounded-lg text-xs font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-surface transition">Policies</a>
+                    <a href="auth.html" class="px-2 py-2 rounded-lg text-xs font-semibold text-editorial-muted hover:text-editorial-ink hover:bg-editorial-surface transition">Auth</a>
+                    <a href="login.html" aria-current="page" class="px-2.5 py-2 rounded-lg text-xs font-bold text-editorial-blue bg-blue-50 transition">Login</a>
+                </nav>
+            </div>
+
+            <!-- Right Controls: Live Search / Quick-Jump, Start Free Trial CTA, Mobile Menu -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="relative hidden sm:block">
+                    <i data-lucide="search" class="w-4 h-4 text-editorial-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input id="global-search-input" type="search" placeholder="Jump to page or demo account..."
+                        class="bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-full pl-9 pr-4 py-1.5 text-xs text-editorial-ink placeholder:text-editorial-muted w-44 md:w-52 xl:w-56 transition">
+                </div>
+
+                <button type="button" onclick="openTrialModal()"
+                    class="bg-editorial-blue hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-full transition cursor-pointer shrink-0">
+                    Start Free Trial
+                </button>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu"
+                    class="lg:hidden p-2 rounded-lg bg-editorial-surface border border-editorial-border text-editorial-ink hover:bg-editorial-border/50 cursor-pointer">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-nav" class="hidden lg:hidden bg-editorial-card border-t border-editorial-border px-4 py-3 space-y-3">
+            <input id="mobile-search-input" type="search" placeholder="Jump to page or demo account..."
+                class="w-full bg-editorial-surface border border-editorial-border rounded-xl px-3.5 py-2 text-xs text-editorial-ink">
+            <div class="grid grid-cols-3 gap-2 text-center text-xs font-semibold">
+                <a href="index.html" onclick="closeMobileMenu()" class="bg-editorial-surface text-editorial-ink py-2 rounded-lg">Home</a>
+                <a href="schedule.html" onclick="closeMobileMenu()" class="bg-editorial-surface text-editorial-ink py-2 rounded-lg">Schedule</a>
+                <a href="programs.html" onclick="closeMobileMenu()" class="bg-editorial-surface text-editorial-ink py-2 rounded-lg">Programs</a>
+                <a href="coaches.html" onclick="closeMobileMenu()" class="bg-editorial-surface text-editorial-ink py-2 rounded-lg">Coaches</a>
+                <a href="membership.html" onclick="closeMobileMenu()" class="bg-editorial-surface text-editorial-ink py-2 rounded-lg">Membership</a>
+                <a href="journal.html" onclick="closeMobileMenu()" class="bg-editorial-surface text-editorial-ink py-2 rounded-lg">Journal</a>
+                <a href="contact.html" onclick="closeMobileMenu()" class="bg-editorial-surface text-editorial-ink py-2 rounded-lg">Contact</a>
+                <a href="policies.html" onclick="closeMobileMenu()" class="bg-editorial-surface text-editorial-ink py-2 rounded-lg">Policies</a>
+                <a href="auth.html" onclick="closeMobileMenu()" class="bg-editorial-surface text-editorial-ink py-2 rounded-lg">Auth</a>
+                <a href="login.html" onclick="closeMobileMenu()" class="bg-blue-50 border border-blue-200 text-editorial-blue font-bold py-2 rounded-lg">Login</a>
+                <button type="button" onclick="closeMobileMenu(); openTrialModal();" class="col-span-2 bg-editorial-blue text-white font-bold py-2 rounded-lg cursor-pointer">Start Free Trial</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN LOGIN WORKSPACE ==================== -->
+    <main class="max-w-7xl mx-auto px-4 py-7 space-y-8">
+
+        <!-- ==================== 3. BREADCRUMB & SESSION STATUS HEADER ==================== -->
+        <section class="bg-editorial-card border border-editorial-border rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 tabular-nums-data" aria-label="Breadcrumb and Session Status">
+            <div class="space-y-1.5">
+                <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-[11px] font-semibold text-editorial-muted">
+                    <a href="index.html" class="hover:text-editorial-blue transition">Home</a>
+                    <span>/</span>
+                    <a href="auth.html" class="hover:text-editorial-blue transition">Member Auth</a>
+                    <span>/</span>
+                    <span class="text-editorial-ink font-bold">Login</span>
+                </nav>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-editorial-ink tracking-tight">
+                        Member Sign-In & Session Hub
+                    </h1>
+                    <span id="header-session-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-editorial-surface text-editorial-muted border border-editorial-border">
+                        <span class="w-2 h-2 rounded-full bg-editorial-muted"></span>
+                        Signed Out
+                    </span>
+                </div>
+                <p id="header-session-subtitle" class="text-xs sm:text-sm text-editorial-muted">
+                    Sign in with your member email or Member ID to access your club session state, bookings, tier selections, and saved notes.
+                </p>
+            </div>
+
+            <!-- Quick Header Actions -->
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" onclick="loginDemoMember()"
+                    class="px-3.5 py-2 rounded-xl bg-editorial-surface hover:bg-blue-50 border border-editorial-border hover:border-blue-200 text-xs font-bold text-editorial-ink hover:text-editorial-blue transition cursor-pointer inline-flex items-center gap-1.5">
+                    <i data-lucide="zap" class="w-3.5 h-3.5 text-editorial-blue"></i>
+                    <span>One-Click Demo Member</span>
+                </button>
+                <a href="auth.html"
+                    class="px-3.5 py-2 rounded-xl bg-editorial-ink hover:bg-editorial-blue text-white text-xs font-bold transition inline-flex items-center gap-1.5">
+                    <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                    <span>Create Account / Auth</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ==================== 4. MAIN TWO-COLUMN SIGN-IN & SESSION INSPECTOR ==================== -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start tabular-nums-data" aria-label="Member Sign-In Form and Persisted State Inspector">
+
+            <!-- LEFT 6 COLS: MEMBER SIGN-IN & RESET LINK CARD -->
+            <div class="lg:col-span-6 bg-editorial-card border border-editorial-border rounded-2xl p-6 sm:p-7 space-y-5">
+                <div class="flex items-start justify-between gap-3 border-b border-editorial-border pb-4">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-editorial-blue">MEMBER CREDENTIALS</span>
+                        <h2 id="auth-card-heading" class="font-display text-xl sm:text-2xl font-bold text-editorial-ink mt-0.5">
+                            Sign In to Vanguard Athletic
+                        </h2>
+                    </div>
+                    <span class="font-mono text-[11px] font-semibold text-editorial-muted bg-editorial-surface border border-editorial-border px-2.5 py-1 rounded-full">
+                        PORTAL v2.6
+                    </span>
+                </div>
+
+                <!-- Helpful Feedback Banner -->
+                <div id="login-feedback-banner" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-semibold flex items-start gap-2" role="alert">
+                    <i id="login-feedback-icon" data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                    <span id="login-feedback-text"></span>
+                </div>
+
+                <!-- STANDARD SIGN-IN FORM -->
+                <form id="member-login-form" onsubmit="handleLoginSubmit(event)" novalidate class="space-y-4 text-xs">
+                    <div>
+                        <label for="login-identifier" class="block font-bold text-editorial-ink mb-1">
+                            Email Address or Member ID *
+                        </label>
+                        <div class="relative">
+                            <input id="login-identifier" type="text" required placeholder="arjun@vanguardathletic.example or VA-482910"
+                                class="w-full bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3.5 py-2.5 text-editorial-ink placeholder:text-editorial-muted">
+                        </div>
+                        <p class="text-[11px] text-editorial-muted mt-1">
+                            Enter a registered email (e.g. <span class="font-mono text-editorial-ink">arjun@vanguardathletic.example</span>) or Member ID (<span class="font-mono text-editorial-ink">VA-482910</span>).
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label for="login-password" class="font-bold text-editorial-ink">Password *</label>
+                            <button type="button" onclick="toggleResetView(true)"
+                                class="text-[11px] font-bold text-editorial-blue hover:underline cursor-pointer">
+                                Forgot Password?
+                            </button>
+                        </div>
+                        <div class="relative flex items-center">
+                            <input id="login-password" type="password" required placeholder="Enter your password (min. 6 chars)"
+                                class="w-full bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl pl-3.5 pr-11 py-2.5 text-editorial-ink placeholder:text-editorial-muted">
+                            <button type="button" id="toggle-password-btn" onclick="togglePasswordVisibility()" aria-label="Show or hide password"
+                                class="absolute right-2.5 p-1.5 rounded-lg text-editorial-muted hover:text-editorial-ink hover:bg-editorial-border/50 transition cursor-pointer">
+                                <i id="password-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                            <input id="login-remember-me" type="checkbox" checked
+                                class="h-4 w-4 rounded border-editorial-border text-editorial-blue focus:ring-editorial-blue cursor-pointer">
+                            <span class="font-semibold text-editorial-ink">Remember Me on this device</span>
+                        </label>
+                        <span class="font-mono text-[11px] text-editorial-muted">Demo pass: <span class="text-editorial-ink font-semibold">Vanguard2026</span></span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                        <button type="submit"
+                            class="bg-editorial-blue hover:bg-blue-700 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition cursor-pointer inline-flex items-center justify-center gap-2">
+                            <i data-lucide="log-in" class="w-4 h-4"></i>
+                            <span>Sign In</span>
+                        </button>
+
+                        <button type="button" onclick="loginDemoMember()"
+                            class="bg-editorial-surface hover:bg-editorial-border/60 border border-editorial-border text-editorial-ink font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition cursor-pointer inline-flex items-center justify-center gap-2">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-editorial-emerald"></i>
+                            <span>One-Click Demo Member</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- INLINE FORGOT PASSWORD / RESET LINK VIEW -->
+                <div id="reset-password-panel" class="hidden space-y-4 text-xs bg-editorial-ground border border-editorial-border rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2 border-b border-editorial-border pb-3">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-editorial-coral">ACCOUNT RECOVERY</span>
+                            <h3 class="font-display font-bold text-base text-editorial-ink">Request a Password Reset Link</h3>
+                        </div>
+                        <button type="button" onclick="toggleResetView(false)"
+                            class="text-[11px] font-bold text-editorial-blue hover:underline cursor-pointer inline-flex items-center gap-1">
+                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                            <span>Back to Sign In</span>
+                        </button>
+                    </div>
+
+                    <p class="text-editorial-muted leading-relaxed">
+                        Enter your account email or Member ID and we will generate a reset link confirmation for your session.
+                    </p>
+
+                    <form id="reset-link-form" onsubmit="handleResetLinkSubmit(event)" class="space-y-3">
+                        <div>
+                            <label for="reset-identifier" class="block font-bold text-editorial-ink mb-1">Email or Member ID *</label>
+                            <input id="reset-identifier" type="text" required placeholder="arjun@vanguardathletic.example or VA-482910"
+                                class="w-full bg-white border border-editorial-border focus:border-editorial-blue focus:outline-none rounded-xl px-3.5 py-2.5 text-editorial-ink">
+                        </div>
+                        <button type="submit"
+                            class="bg-editorial-ink hover:bg-editorial-blue text-white font-bold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer inline-flex items-center gap-1.5">
+                            <i data-lucide="mail-check" class="w-4 h-4"></i>
+                            <span>Send Reset Link</span>
+                        </button>
+                    </form>
+
+                    <div id="reset-confirmation-box" class="hidden bg-emerald-50 border border-emerald-200 text-editorial-emerald rounded-xl p-3 text-xs font-semibold space-y-1">
+                        <div id="reset-confirmation-title" class="font-extrabold">Reset Link Prepared</div>
+                        <div id="reset-confirmation-detail" class="text-[11px] text-editorial-ink"></div>
+                    </div>
+                </div>
+
+                <!-- Bottom Helper Bar -->
+                <div class="pt-3 border-t border-editorial-border flex flex-wrap items-center justify-between gap-2 text-xs text-editorial-muted">
+                    <span>New to Vanguard Athletic? <a href="auth.html" class="font-bold text-editorial-blue hover:underline">Create an account or edit profile</a></span>
+                    <button type="button" onclick="openTrialModal()" class="font-bold text-editorial-ink hover:text-editorial-blue cursor-pointer">
+                        Need a trial pass? →
+                    </button>
+                </div>
+            </div>
+
+            <!-- RIGHT 6 COLS: LIVE MEMBER SESSION & PERSISTED STATE INSPECTOR -->
+            <div class="lg:col-span-6 bg-editorial-card border border-editorial-border rounded-2xl p-6 sm:p-7 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-editorial-border pb-4">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-editorial-emerald">LOCALSTORAGE STATE INSPECTOR</span>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-editorial-ink mt-0.5">
+                            Member Session & Saved Club Data
+                        </h2>
+                    </div>
+                    <button type="button" onclick="refreshInspectorState()"
+                        class="px-3 py-1.5 rounded-xl bg-editorial-surface hover:bg-blue-50 border border-editorial-border hover:border-blue-200 text-[11px] font-bold text-editorial-ink hover:text-editorial-blue transition cursor-pointer inline-flex items-center gap-1.5">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span>Sync State</span>
+                    </button>
+                </div>
+
+                <!-- Active Session Summary Box -->
+                <div id="session-status-card" class="bg-editorial-ground border border-editorial-border rounded-2xl p-4 space-y-3 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span id="inspector-dot" class="w-2.5 h-2.5 rounded-full bg-editorial-muted"></span>
+                            <span id="inspector-member-name" class="font-display font-bold text-sm text-editorial-ink">No Active Member Session</span>
+                        </div>
+                        <span id="inspector-member-id" class="font-mono text-[11px] font-semibold text-editorial-muted bg-editorial-card border border-editorial-border px-2.5 py-0.5 rounded-full">
+                            ID: NONE
+                        </span>
+                    </div>
+                    <p id="inspector-session-meta" class="text-[11px] text-editorial-muted leading-relaxed">
+                        Sign in on the left or click <strong>One-Click Demo Member</strong> to attach a live member session to your persisted club data.
+                    </p>
+                </div>
+
+                <!-- 4 Persisted LocalStorage State Tiles -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+
+                    <!-- 1. Membership Tier & Add-ons -->
+                    <div class="bg-editorial-ground border border-editorial-border rounded-xl p-4 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-editorial-blue">MEMBERSHIP TIER & ADD-ONS</span>
+                            <a href="membership.html" class="text-[11px] font-bold text-editorial-blue hover:underline">Edit</a>
+                        </div>
+                        <div id="inspector-tier-title" class="font-display font-bold text-sm text-editorial-ink">Not Selected Yet</div>
+                        <div id="inspector-tier-detail" class="text-[11px] text-editorial-muted leading-relaxed">
+                            No saved plan in localStorage.
+                        </div>
+                    </div>
+
+                    <!-- 2. Booked Schedule Classes -->
+                    <div class="bg-editorial-ground border border-editorial-border rounded-xl p-4 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-editorial-coral">BOOKED SCHEDULE CLASSES</span>
+                            <a href="schedule.html" class="text-[11px] font-bold text-editorial-blue hover:underline">Schedule</a>
+                        </div>
+                        <div id="inspector-bookings-count" class="font-display font-bold text-sm text-editorial-ink font-mono">0 Reservations</div>
+                        <div id="inspector-bookings-list" class="text-[11px] text-editorial-muted leading-relaxed">
+                            No reserved classes found.
+                        </div>
+                    </div>
+
+                    <!-- 3. Saved Journal Articles -->
+                    <div class="bg-editorial-ground border border-editorial-border rounded-xl p-4 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-editorial-emerald">SAVED JOURNAL ARTICLES</span>
+                            <a href="journal.html" class="text-[11px] font-bold text-editorial-blue hover:underline">Journal</a>
+                        </div>
+                        <div id="inspector-bookmarks-count" class="font-display font-bold text-sm text-editorial-ink font-mono">0 Saved</div>
+                        <div id="inspector-bookmarks-list" class="text-[11px] text-editorial-muted leading-relaxed">
+                            No bookmarked training notes.
+                        </div>
+                    </div>
+
+                    <!-- 4. Saved Trial Passes -->
+                    <div class="bg-editorial-ground border border-editorial-border rounded-xl p-4 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-editorial-ink">SAVED TRIAL PASSES</span>
+                            <button type="button" onclick="openTrialModal()" class="text-[11px] font-bold text-editorial-blue hover:underline cursor-pointer">+ Pass</button>
+                        </div>
+                        <div id="inspector-trials-count" class="font-display font-bold text-sm text-editorial-ink font-mono">0 Trial Passes</div>
+                        <div id="inspector-trials-list" class="text-[11px] text-editorial-muted leading-relaxed">
+                            No trial passes stored on device.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Session & Cross-Page Action Row -->
+                <div class="pt-3 border-t border-editorial-border flex flex-wrap items-center justify-between gap-2.5 text-xs">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="sign-out-btn" onclick="signOutMember()"
+                            class="px-3.5 py-2 rounded-xl bg-editorial-surface hover:bg-red-50 border border-editorial-border hover:border-red-200 font-bold text-editorial-ink hover:text-red-700 transition cursor-pointer inline-flex items-center gap-1.5">
+                            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                            <span>Sign Out</span>
+                        </button>
+
+                        <a href="auth.html"
+                            class="px-3.5 py-2 rounded-xl bg-editorial-surface hover:bg-blue-50 border border-editorial-border hover:border-blue-200 font-bold text-editorial-ink hover:text-editorial-blue transition inline-flex items-center gap-1.5">
+                            <i data-lucide="user-cog" class="w-3.5 h-3.5"></i>
+                            <span>Auth & Preferences</span>
+                        </a>
+                    </div>
+
+                    <button type="button" onclick="openTrialModal()"
+                        class="px-3.5 py-2 rounded-xl bg-editorial-blue hover:bg-blue-700 text-white font-bold transition cursor-pointer inline-flex items-center gap-1.5">
+                        <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
+                        <span>Start Free Trial Modal</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 5. START FREE TRIAL MODAL ==================== -->
+    <div id="trial-modal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="trial-modal-title">
+        <div class="bg-editorial-card border border-editorial-border rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 tabular-nums-data">
+            <div class="flex items-center justify-between border-b border-editorial-border pb-3">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-editorial-blue">VANGUARD ATHLETIC</span>
+                    <h3 id="trial-modal-title" class="font-display font-bold text-lg text-editorial-ink">Start Your Free Trial Pass</h3>
+                </div>
+                <button type="button" onclick="closeTrialModal()" aria-label="Close Trial Modal"
+                    class="p-1.5 rounded-lg bg-editorial-surface hover:bg-editorial-border text-editorial-ink transition cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <p class="text-xs text-editorial-muted">
+                Claim a complimentary trial pass with guided club access, a coached floor session, and contrast thermal recovery orientation.
+            </p>
+
+            <form id="trial-form" onsubmit="handleTrialSubmit(event)" class="space-y-3.5 text-xs">
+                <div>
+                    <label for="trial-name" class="block font-bold text-editorial-ink mb-1">Full Name</label>
+                    <input id="trial-name" type="text" required placeholder="Ananya Deshmukh"
+                        class="w-full bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3.5 py-2 text-editorial-ink">
+                </div>
+
+                <div>
+                    <label for="trial-email" class="block font-bold text-editorial-ink mb-1">Email Address</label>
+                    <input id="trial-email" type="email" required placeholder="ananya@example.com"
+                        class="w-full bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3.5 py-2 text-editorial-ink">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="trial-focus" class="block font-bold text-editorial-ink mb-1">Primary Focus</label>
+                        <select id="trial-focus"
+                            class="w-full bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3 py-2 font-bold text-editorial-ink cursor-pointer">
+                            <option value="Strength & Barbell">Strength & Barbell</option>
+                            <option value="Conditioning & Turf">Conditioning & Turf</option>
+                            <option value="Contrast Recovery">Contrast Recovery</option>
+                            <option value="Performance Lab">Performance Lab</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="trial-window" class="block font-bold text-editorial-ink mb-1">Preferred Window</label>
+                        <select id="trial-window"
+                            class="w-full bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3 py-2 font-semibold text-editorial-ink cursor-pointer">
+                            <option value="Morning (5:30 AM – 11:30 AM)">Morning (5:30 AM – 11:30 AM)</option>
+                            <option value="Midday (12:00 PM – 4:00 PM)">Midday (12:00 PM – 4:00 PM)</option>
+                            <option value="Evening (5:00 PM – 9:30 PM)">Evening (5:00 PM – 9:30 PM)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-editorial-blue hover:bg-blue-700 text-white font-bold text-xs sm:text-sm py-3 rounded-xl transition cursor-pointer">
+                    Confirm Free Trial Pass
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 6. MULTI-COLUMN VANGUARD ATHLETIC FOOTER ==================== -->
+    <footer class="bg-editorial-card border-t border-editorial-border mt-16">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-editorial-border">
+
+                <!-- Brand & Club Info -->
+                <div class="lg:col-span-4 space-y-3.5">
+                    <a href="index.html" class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-editorial-ink flex items-center justify-center text-white">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 5l8 14 8-14"></path>
+                                <path d="M8.5 5L12 11l3.5-6"></path>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-lg text-editorial-ink">VANGUARD <span class="text-editorial-blue">ATHLETIC</span></span>
+                    </a>
+                    <p class="text-xs text-editorial-muted leading-relaxed">
+                        28,000 sq. ft. daylight athletic club with barbell strength platforms, conditioning turf, contrast thermal recovery, and applied diagnostics.
+                    </p>
+                    <div class="text-xs text-editorial-ink space-y-1.5 pt-1 tabular-nums-data">
+                        <div class="flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-editorial-blue shrink-0 mt-0.5"></i>
+                            <span>410 Foundry Way, Performance District • Member Parking Included</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-editorial-emerald shrink-0"></i>
+                            <span>Mon–Fri 5:30 AM – 10:00 PM • Sat–Sun 7:00 AM – 8:00 PM</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-editorial-muted shrink-0"></i>
+                            <span>members@vanguardathletic.example</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Club Pages -->
+                <div class="lg:col-span-2 space-y-2.5 text-xs">
+                    <h4 class="font-extrabold text-editorial-ink uppercase tracking-wider mb-3">Club Pages</h4>
+                    <ul class="space-y-2 text-editorial-muted font-medium">
+                        <li><a href="index.html" class="hover:text-editorial-blue transition">Home Front Page</a></li>
+                        <li><a href="schedule.html" class="hover:text-editorial-blue transition">Class Schedule</a></li>
+                        <li><a href="programs.html" class="hover:text-editorial-blue transition">Training Programs</a></li>
+                        <li><a href="coaches.html" class="hover:text-editorial-blue transition">Coaches & Lab</a></li>
+                        <li><a href="membership.html" class="hover:text-editorial-blue transition">Membership & Recovery</a></li>
+                        <li><a href="journal.html" class="hover:text-editorial-blue transition">Journal</a></li>
+                        <li><a href="contact.html" class="hover:text-editorial-blue transition">Contact</a></li>
+                        <li><a href="policies.html" class="hover:text-editorial-blue transition">Policies</a></li>
+                        <li><a href="auth.html" class="hover:text-editorial-blue transition">Auth & Account</a></li>
+                        <li><a href="login.html" class="text-editorial-blue font-bold">Member Login</a></li>
+                    </ul>
+                </div>
+
+                <!-- Account Shortcuts -->
+                <div class="lg:col-span-2 space-y-2.5 text-xs">
+                    <h4 class="font-extrabold text-editorial-ink uppercase tracking-wider mb-3">Member Actions</h4>
+                    <ul class="space-y-2 text-editorial-muted font-medium">
+                        <li><button type="button" onclick="loginDemoMember()" class="hover:text-editorial-blue transition cursor-pointer text-left">Demo Member Sign-In</button></li>
+                        <li><button type="button" onclick="toggleResetView(true)" class="hover:text-editorial-blue transition cursor-pointer text-left">Reset Password Link</button></li>
+                        <li><button type="button" onclick="openTrialModal()" class="hover:text-editorial-blue transition cursor-pointer text-left">Start Free Trial</button></li>
+                        <li><button type="button" onclick="signOutMember()" class="hover:text-editorial-blue transition cursor-pointer text-left">Sign Out Session</button></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Dispatch -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="font-extrabold text-editorial-ink text-xs uppercase tracking-wider">Member Dispatch</h4>
+                    <p class="text-xs text-editorial-muted">
+                        Receive block release notes, schedule updates, and recovery lab windows.
+                    </p>
+                    <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="space-y-2.5">
+                        <div class="flex gap-2">
+                            <input id="newsletter-email" type="email" required placeholder="Enter your email address"
+                                class="flex-1 bg-editorial-surface border border-editorial-border focus:bg-white focus:border-editorial-blue focus:outline-none rounded-xl px-3.5 py-2 text-xs text-editorial-ink">
+                            <button type="submit" class="bg-editorial-blue hover:bg-blue-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition shrink-0 cursor-pointer">
+                                Subscribe
+                            </button>
+                        </div>
+                        <p id="newsletter-feedback" class="hidden text-xs font-bold text-editorial-emerald"></p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-editorial-muted tabular-nums-data">
+                <p>© 2026 Vanguard Athletic Club. All rights reserved.</p>
+                <div class="flex gap-5 font-medium">
+                    <a href="policies.html" class="hover:text-editorial-ink">Club Policies</a>
+                    <a href="contact.html" class="hover:text-editorial-ink">Contact Desk</a>
+                    <a href="login.html" class="hover:text-editorial-ink">Member Login</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-banner" role="status" aria-live="polite"
+        class="fixed bottom-5 right-5 z-50 hidden bg-editorial-ink text-white text-xs font-bold px-4 py-3 rounded-xl flex items-center gap-2.5 max-w-sm tabular-nums-data">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toast-text">Updated</span>
+    </div>
+
+    <!-- ==================== VANILLA JAVASCRIPT APPLICATION ==================== -->
+    <script>
+        const STORAGE_KEYS = {
+            session: 'vanguard_member_session_v1',
+            authProfile: 'vanguard_auth_profile_v1',
+            membership: 'vanguard_membership_selection_v1',
+            bookings: 'vanguard_schedule_bookings_v1',
+            bookmarks: 'vanguard_journal_bookmarks_v1',
+            trials: 'vanguard_trial_passes_v1'
+        };
+
+        const capacityZones = [
+            { id: 'strength', name: 'Strength Floor', pct: 64, status: 'Moderate' },
+            { id: 'turf', name: 'Conditioning Turf', pct: 42, status: 'Open' },
+            { id: 'recovery', name: 'Recovery & Sauna', pct: 79, status: 'Filling Fast' }
+        ];
+
+        const DEMO_MEMBER = {
+            name: 'Arjun Nair',
+            email: 'arjun@vanguardathletic.example',
+            memberId: 'VA-482910',
+            tierLabel: 'Performance Club',
+            rememberMe: true
+        };
+
+        const state = {
+            selectedZoneId: 'ALL',
+            session: loadSessionState()
+        };
+
+        function safeParseStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return fallback;
+                return JSON.parse(raw);
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function loadSessionState() {
+            const saved = safeParseStorage(STORAGE_KEYS.session, null);
+            if (saved && typeof saved === 'object' && saved.signedIn) {
+                return saved;
+            }
+            return null;
+        }
+
+        function saveSessionState(sessionObj) {
+            try {
+                if (sessionObj && sessionObj.signedIn) {
+                    localStorage.setItem(STORAGE_KEYS.session, JSON.stringify(sessionObj));
+                } else {
+                    localStorage.removeItem(STORAGE_KEYS.session);
+                }
+            } catch (e) {}
+        }
+
+        // --- 1. LIVE CLUB CAPACITY BAR ---
+        function renderCapacityBar() {
+            const container = document.getElementById('capacity-zones-container');
+            container.innerHTML = capacityZones.map(z => {
+                const isSelected = state.selectedZoneId === z.id;
+                let badgeTone = 'text-editorial-emerald bg-emerald-50 border-emerald-200';
+                if (z.pct >= 75) badgeTone = 'text-editorial-coral bg-orange-50 border-orange-200';
+                else if (z.pct >= 55) badgeTone = 'text-editorial-blue bg-blue-50 border-blue-200';
+
+                return `
+                    <button type="button" onclick="toggleZoneFocus('${z.id}')" aria-pressed="${isSelected}"
+                        class="shrink-0 inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-bold transition cursor-pointer ${isSelected ? 'bg-editorial-ink text-white border-editorial-ink' : 'bg-editorial-surface/90 hover:bg-editorial-surface text-editorial-ink border-editorial-border'}">
+                        <span>${z.name}:</span>
+                        <span class="font-mono font-bold ${isSelected ? 'text-emerald-300' : ''}">${z.pct}%</span>
+                        <span class="hidden sm:inline text-[10px] px-1.5 py-0.2 rounded ${isSelected ? 'bg-white/15 text-white' : badgeTone}">${z.status}</span>
+                    </button>`;
+            }).join('');
+        }
+
+        function toggleZoneFocus(zoneId) {
+            state.selectedZoneId = state.selectedZoneId === zoneId ? 'ALL' : zoneId;
+            renderCapacityBar();
+            const z = capacityZones.find(item => item.id === zoneId);
+            if (z && state.selectedZoneId !== 'ALL') {
+                showToast(`${z.name} at ${z.pct}% (${z.status})`);
+            }
+        }
+
+        function refreshZoneCapacity() {
+            capacityZones.forEach(z => {
+                const delta = Math.floor(Math.random() * 11) - 5;
+                z.pct = Math.max(25, Math.min(92, z.pct + delta));
+                if (z.pct >= 78) z.status = 'Filling Fast';
+                else if (z.pct >= 52) z.status = 'Moderate';
+                else z.status = 'Open';
+            });
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('capacity-last-sync').textContent = `Synced ${hh}:${mm}:${ss}`;
+            renderCapacityBar();
+            showToast('Live club occupancy refreshed');
+        }
+
+        // --- 2. LOGIN FORM, PASSWORD TOGGLE, DEMO LOGIN & FORGOT PASSWORD ---
+        function showLoginFeedback(message, tone) {
+            const banner = document.getElementById('login-feedback-banner');
+            const textEl = document.getElementById('login-feedback-text');
+            const iconEl = document.getElementById('login-feedback-icon');
+
+            banner.classList.remove('hidden', 'bg-red-50', 'border', 'border-red-200', 'text-red-700', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'bg-blue-50', 'border-blue-200', 'text-editorial-blue');
+
+            if (tone === 'error') {
+                banner.classList.add('bg-red-50', 'border', 'border-red-200', 'text-red-700');
+                iconEl.setAttribute('data-lucide', 'alert-circle');
+            } else if (tone === 'success') {
+                banner.classList.add('bg-emerald-50', 'border', 'border-emerald-200', 'text-emerald-800');
+                iconEl.setAttribute('data-lucide', 'check-circle-2');
+            } else {
+                banner.classList.add('bg-blue-50', 'border', 'border-blue-200', 'text-editorial-blue');
+                iconEl.setAttribute('data-lucide', 'info');
+            }
+
+            textEl.textContent = message;
+            lucide.createIcons();
+        }
+
+        function hideLoginFeedback() {
+            document.getElementById('login-feedback-banner').classList.add('hidden');
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('login-password');
+            const icon = document.getElementById('password-eye-icon');
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            icon.setAttribute('data-lucide', isHidden ? 'eye-off' : 'eye');
+            lucide.createIcons();
+        }
+
+        function toggleResetView(showReset) {
+            const loginForm = document.getElementById('member-login-form');
+            const resetPanel = document.getElementById('reset-password-panel');
+            const heading = document.getElementById('auth-card-heading');
+            const currentId = document.getElementById('login-identifier').value.trim();
+
+            if (showReset) {
+                loginForm.classList.add('hidden');
+                resetPanel.classList.remove('hidden');
+                heading.textContent = 'Reset Member Password';
+                if (currentId) {
+                    document.getElementById('reset-identifier').value = currentId;
+                }
+                document.getElementById('reset-confirmation-box').classList.add('hidden');
+            } else {
+                resetPanel.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+                heading.textContent = 'Sign In to Vanguard Athletic';
+            }
+            lucide.createIcons();
+        }
+
+        function handleResetLinkSubmit(e) {
+            e.preventDefault();
+            const target = document.getElementById('reset-identifier').value.trim();
+            if (target.length < 3) {
+                showLoginFeedback('Please enter a valid email address or Member ID to request a reset link.', 'error');
+                return;
+            }
+            const tokenCode = String(Math.floor(100000 + Math.random() * 900000));
+            const box = document.getElementById('reset-confirmation-box');
+            document.getElementById('reset-confirmation-title').textContent = `Reset Link Issued (${tokenCode})`;
+            document.getElementById('reset-confirmation-detail').textContent =
+                `A password reset link for "${target}" has been dispatched at ${new Date().toLocaleTimeString()}.`;
+            box.classList.remove('hidden');
+            hideLoginFeedback();
+            showToast(`Password reset link prepared for ${target}`);
+        }
+
+        function applyMemberSession(memberData, toastMsg) {
+            const sessionRecord = {
+                signedIn: true,
+                name: memberData.name,
+                email: memberData.email,
+                memberId: memberData.memberId,
+                tierLabel: memberData.tierLabel || 'Performance Club',
+                rememberMe: Boolean(memberData.rememberMe),
+                signedInAt: new Date().toLocaleString()
+            };
+            state.session = sessionRecord;
+            saveSessionState(sessionRecord);
+            renderSessionAndInspector();
+            showLoginFeedback(`Signed in as ${sessionRecord.name} (${sessionRecord.memberId}).`, 'success');
+            if (toastMsg) showToast(toastMsg);
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const identifier = document.getElementById('login-identifier').value.trim();
+            const password = document.getElementById('login-password').value;
+            const rememberMe = document.getElementById('login-remember-me').checked;
+
+            if (!identifier || identifier.length < 3) {
+                showLoginFeedback('Please enter your registered email address or Member ID (e.g., VA-482910).', 'error');
+                document.getElementById('login-identifier').focus();
+                return;
+            }
+
+            if (!password || password.length < 6) {
+                showLoginFeedback('Please enter your password (at least 6 characters). Try demo password Vanguard2026.', 'error');
+                document.getElementById('login-password').focus();
+                return;
+            }
+
+            const profile = safeParseStorage(STORAGE_KEYS.authProfile, null);
+            const normalized = identifier.toLowerCase();
+
+            let matchedName = 'Member Athlete';
+            let matchedEmail = identifier.includes('@') ? identifier : 'member@vanguardathletic.example';
+            let matchedId = /^va-\d+$/i.test(identifier) ? identifier.toUpperCase() : `VA-${Math.floor(100000 + Math.random() * 900000)}`;
+            let matchedTier = 'Performance Club';
+
+            if (normalized === DEMO_MEMBER.email.toLowerCase() || normalized === DEMO_MEMBER.memberId.toLowerCase() || normalized === 'arjun') {
+                matchedName = DEMO_MEMBER.name;
+                matchedEmail = DEMO_MEMBER.email;
+                matchedId = DEMO_MEMBER.memberId;
+                matchedTier = DEMO_MEMBER.tierLabel;
+            } else if (profile && typeof profile === 'object') {
+                const pEmail = (profile.email || '').toLowerCase();
+                const pId = (profile.memberId || '').toLowerCase();
+                if (normalized === pEmail || normalized === pId) {
+                    matchedName = profile.name || profile.fullName || 'Vanguard Member';
+                    matchedEmail = profile.email || matchedEmail;
+                    matchedId = profile.memberId || matchedId;
+                    matchedTier = profile.tier || profile.membershipTier || matchedTier;
+                }
+            } else if (!identifier.includes('@') && !/^va-/i.test(identifier)) {
+                matchedName = identifier;
+            }
+
+            applyMemberSession({
+                name: matchedName,
+                email: matchedEmail,
+                memberId: matchedId,
+                tierLabel: matchedTier,
+                rememberMe
+            }, `Welcome back, ${matchedName}`);
+        }
+
+        function loginDemoMember() {
+            toggleResetView(false);
+            document.getElementById('login-identifier').value = DEMO_MEMBER.email;
+            document.getElementById('login-password').value = 'Vanguard2026';
+            document.getElementById('login-remember-me').checked = true;
+            applyMemberSession(DEMO_MEMBER, 'Signed in as Demo Member (Arjun Nair)');
+        }
+
+        function signOutMember() {
+            state.session = null;
+            saveSessionState(null);
+            renderSessionAndInspector();
+            showLoginFeedback('You have signed out of the active member session on this device.', 'info');
+            showToast('Signed out of member session');
+        }
+
+        // --- 3. LOCALSTORAGE SESSION & STATE INSPECTOR ---
+        function refreshInspectorState() {
+            renderSessionAndInspector();
+            showToast('Synced localStorage club state');
+        }
+
+        function renderSessionAndInspector() {
+            const badge = document.getElementById('header-session-badge');
+            const subtitle = document.getElementById('header-session-subtitle');
+            const dot = document.getElementById('inspector-dot');
+            const memberNameEl = document.getElementById('inspector-member-name');
+            const memberIdEl = document.getElementById('inspector-member-id');
+            const metaEl = document.getElementById('inspector-session-meta');
+
+            if (state.session && state.session.signedIn) {
+                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-editorial-emerald border border-emerald-200';
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-editorial-emerald"></span>Active: ${state.session.name}`;
+                subtitle.textContent = `Signed in as ${state.session.name} (${state.session.email}) • Member ID ${state.session.memberId}`;
+
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-editorial-emerald';
+                memberNameEl.textContent = state.session.name;
+                memberIdEl.textContent = `ID: ${state.session.memberId}`;
+                metaEl.textContent = `${state.session.email} • Signed in ${state.session.signedInAt} • Remember Me: ${state.session.rememberMe ? 'Enabled' : 'Session'}`;
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-editorial-surface text-editorial-muted border border-editorial-border';
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-editorial-muted"></span>Signed Out`;
+                subtitle.textContent = 'Sign in with your member email or Member ID to access your club session state, bookings, tier selections, and saved notes.';
+
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-editorial-muted';
+                memberNameEl.textContent = 'No Active Member Session';
+                memberIdEl.textContent = 'ID: NONE';
+                metaEl.innerHTML = 'Sign in on the left or click <strong>One-Click Demo Member</strong> to attach a live member session to your persisted club data.';
+            }
+
+            // 1. Membership tier & add-ons
+            const memSel = safeParseStorage(STORAGE_KEYS.membership, null);
+            const tierTitleEl = document.getElementById('inspector-tier-title');
+            const tierDetailEl = document.getElementById('inspector-tier-detail');
+
+            if (memSel && typeof memSel === 'object' && (memSel.tierName || memSel.tier || memSel.plan)) {
+                const name = memSel.tierName || memSel.tier || memSel.plan;
+                const cycle = memSel.billingCycle || memSel.cycle || 'Monthly';
+                const addOns = Array.isArray(memSel.addOns) && memSel.addOns.length > 0
+                    ? `Add-ons: ${memSel.addOns.join(', ')}`
+                    : 'No extra add-ons selected';
+                tierTitleEl.textContent = `${name} (${cycle})`;
+                tierDetailEl.textContent = addOns;
+            } else {
+                tierTitleEl.textContent = state.session ? `${state.session.tierLabel} (Default)` : 'Not Selected Yet';
+                tierDetailEl.textContent = 'Choose a plan on membership.html to save tier & add-on choices.';
+            }
+
+            // 2. Booked schedule classes
+            const bookingsRaw = safeParseStorage(STORAGE_KEYS.bookings, []);
+            const bookingsArr = Array.isArray(bookingsRaw)
+                ? bookingsRaw
+                : (bookingsRaw && Array.isArray(bookingsRaw.items) ? bookingsRaw.items : []);
+            const bookingsCountEl = document.getElementById('inspector-bookings-count');
+            const bookingsListEl = document.getElementById('inspector-bookings-list');
+
+            bookingsCountEl.textContent = `${bookingsArr.length} ${bookingsArr.length === 1 ? 'Reservation' : 'Reservations'}`;
+            if (bookingsArr.length > 0) {
+                const previews = bookingsArr.slice(0, 2).map(b =>
+                    typeof b === 'string' ? b : (b.title || b.className || b.name || 'Coached Session')
+                );
+                bookingsListEl.textContent = previews.join(' • ') + (bookingsArr.length > 2 ? ` (+${bookingsArr.length - 2} more)` : '');
+            } else {
+                bookingsListEl.textContent = 'No booked classes in localStorage yet.';
+            }
+
+            // 3. Saved journal articles
+            const bookmarksRaw = safeParseStorage(STORAGE_KEYS.bookmarks, []);
+            const bookmarksArr = Array.isArray(bookmarksRaw) ? bookmarksRaw : [];
+            const bookmarksCountEl = document.getElementById('inspector-bookmarks-count');
+            const bookmarksListEl = document.getElementById('inspector-bookmarks-list');
+
+            bookmarksCountEl.textContent = `${bookmarksArr.length} ${bookmarksArr.length === 1 ? 'Saved' : 'Saved'}`;
+            if (bookmarksArr.length > 0) {
+                const titles = bookmarksArr.slice(0, 2).map(item =>
+                    typeof item === 'string' ? item : (item.title || item.id || 'Article')
+                );
+                bookmarksListEl.textContent = titles.join(' • ') + (bookmarksArr.length > 2 ? ` (+${bookmarksArr.length - 2} more)` : '');
+            } else {
+                bookmarksListEl.textContent = 'No bookmarked articles in localStorage yet.';
+            }
+
+            // 4. Saved trial passes
+            const trialsRaw = safeParseStorage(STORAGE_KEYS.trials, []);
+            const trialsArr = Array.isArray(trialsRaw) ? trialsRaw : [];
+            const trialsCountEl = document.getElementById('inspector-trials-count');
+            const trialsListEl = document.getElementById('inspector-trials-list');
+
+            trialsCountEl.textContent = `${trialsArr.length} Trial ${trialsArr.length === 1 ? 'Pass' : 'Passes'}`;
+            if (trialsArr.length > 0) {
+                const latest = trialsArr[0];
+                const who = latest && latest.name ? latest.name : 'Guest';
+                const focus = latest && latest.focus ? latest.focus : 'Club Pass';
+                trialsListEl.textContent = `Latest: ${who} (${focus})`;
+            } else {
+                trialsListEl.textContent = 'No trial passes stored on device yet.';
+            }
+        }
+
+        // --- 4. TRIAL MODAL, NEWSLETTER & TOAST ---
+        function openTrialModal() {
+            document.getElementById('trial-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeTrialModal() {
+            document.getElementById('trial-modal').classList.add('hidden');
+        }
+
+        function handleTrialSubmit(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('trial-name').value.trim() || 'Guest';
+            const emailVal = document.getElementById('trial-email').value.trim();
+            const focusVal = document.getElementById('trial-focus').value;
+            const winVal = document.getElementById('trial-window').value;
+
+            const existing = safeParseStorage(STORAGE_KEYS.trials, []);
+            const list = Array.isArray(existing) ? existing : [];
+            list.unshift({
+                name: nameVal,
+                email: emailVal,
+                focus: focusVal,
+                window: winVal,
+                createdAt: new Date().toISOString()
+            });
+
+            try {
+                localStorage.setItem(STORAGE_KEYS.trials, JSON.stringify(list.slice(0, 8)));
+            } catch (err) {}
+
+            document.getElementById('trial-form').reset();
+            closeTrialModal();
+            renderSessionAndInspector();
+            showToast(`Free trial pass saved for ${nameVal} (${focusVal})`);
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('newsletter-email');
+            const fb = document.getElementById('newsletter-feedback');
+            fb.textContent = `✓ Subscribed ${input.value.trim()} to Vanguard Member Dispatch.`;
+            fb.classList.remove('hidden');
+            input.value = '';
+            showToast('Subscribed to Vanguard Member Dispatch');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-nav').classList.add('hidden');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-banner');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window._vgLoginToast);
+            window._vgLoginToast = setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        function handleLiveSearch(val) {
+            ['global-search-input', 'mobile-search-input'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.value !== val) el.value = val;
+            });
+
+            const q = val.trim().toLowerCase();
+            if (!q) return;
+
+            if (q === 'demo' || q.includes('arjun')) {
+                loginDemoMember();
+            } else if (q.includes('reset') || q.includes('forgot')) {
+                toggleResetView(true);
+            } else if (q.includes('trial')) {
+                openTrialModal();
+            }
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderCapacityBar();
+            renderSessionAndInspector();
+
+            if (state.session && state.session.rememberMe && state.session.email) {
+                document.getElementById('login-identifier').value = state.session.email;
+                document.getElementById('login-remember-me').checked = true;
+            }
+
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-nav').classList.toggle('hidden');
+            });
+
+            ['global-search-input', 'mobile-search-input'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', (e) => handleLiveSearch(e.target.value));
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeTrialModal();
+            });
+
+            document.getElementById('trial-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'trial-modal') closeTrialModal();
+            });
+        });
+    </script>
+</body>
+</html>

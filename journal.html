@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VANGUARD ATHLETIC | Editorial Journal & Training Notes</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        editorial: {
+                            ground: '#f8f8f6',
+                            surfaceAlt: '#f2f2ef',
+                            surface: '#ffffff',
+                            border: '#e4e4df',
+                            ink: '#111211',
+                            inkMuted: '#525552',
+                            accent: '#0b5cff',
+                            accentWarm: '#ff5a1f',
+                            statusLive: '#108a43',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tabular figures & monospace telemetry precision */
+        .tabular-nums-data {
+            font-variant-numeric: tabular-nums;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-editorial-ground text-editorial-ink font-sans antialiased selection:bg-editorial-accent selection:text-white">
+
+    <!-- ==================== 1. TOP LIVE ZONE CAPACITY BAR ==================== -->
+    <div class="bg-editorial-surface border-b border-editorial-border text-xs tabular-nums-data">
+        <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+            <!-- Zone Capacity Pills & Live Telemetry Refresh -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 xl:pb-0">
+                <span class="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-editorial-statusLive bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-editorial-statusLive animate-pulse"></span>
+                    LIVE ZONE CAPACITY
+                </span>
+
+                <div id="capacity-zones-container" class="flex items-center gap-2 shrink-0">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <button type="button" onclick="refreshZoneCapacity()" title="Refresh Live Zone Occupancy"
+                    class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-editorial-surfaceAlt hover:bg-blue-50 border border-editorial-border hover:border-blue-200 font-mono text-[11px] font-semibold text-editorial-inkMuted hover:text-editorial-accent transition cursor-pointer">
+                    <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                    <span id="capacity-last-sync">Synced just now</span>
+                </button>
+            </div>
+
+            <!-- Club Hours & Trial Modal Trigger -->
+            <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3 text-[11px] text-editorial-inkMuted">
+                <span class="inline-flex items-center gap-1.5 font-mono font-medium">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-editorial-accent"></i>
+                    <span>Mon–Sat 05:00–22:30 • Sun 06:30–20:00</span>
+                </span>
+                <button type="button" onclick="openTrialModal()"
+                    class="inline-flex items-center gap-1 font-bold text-editorial-accent hover:underline cursor-pointer">
+                    <span>Start Free Trial</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. STICKY NAVIGATION HEADER ==================== -->
+    <header class="bg-editorial-surface/95 backdrop-blur-md border-b border-editorial-border sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+            <!-- Geometric Brand Emblem + VANGUARD ATHLETIC Wordmark -->
+            <div class="flex items-center gap-5 lg:gap-6 shrink-0">
+                <a href="index.html" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-editorial-ink flex items-center justify-center shadow-2xs group-hover:bg-editorial-accent transition" aria-hidden="true">
+                        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 5l8 14 8-14"></path>
+                            <path d="M8.5 5L12 11l3.5-6"></path>
+                        </svg>
+                    </div>
+                    <div class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-editorial-ink leading-none">
+                        VANGUARD <span class="text-editorial-accent">ATHLETIC</span>
+                    </div>
+                </a>
+
+                <!-- Primary Multi-Page Navigation -->
+                <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+                    <a href="index.html" class="px-2.5 py-2 rounded-lg text-sm font-semibold text-editorial-inkMuted hover:text-editorial-ink hover:bg-editorial-surfaceAlt transition">Home</a>
+                    <a href="schedule.html" class="px-2.5 py-2 rounded-lg text-sm font-semibold text-editorial-inkMuted hover:text-editorial-ink hover:bg-editorial-surfaceAlt transition">Schedule</a>
+                    <a href="programs.html" class="px-2.5 py-2 rounded-lg text-sm font-semibold text-editorial-inkMuted hover:text-editorial-ink hover:bg-editorial-surfaceAlt transition">Programs</a>
+                    <a href="coaches.html" class="px-2.5 py-2 rounded-lg text-sm font-semibold text-editorial-inkMuted hover:text-editorial-ink hover:bg-editorial-surfaceAlt transition">Coaches</a>
+                    <a href="membership.html" class="px-2.5 py-2 rounded-lg text-sm font-semibold text-editorial-inkMuted hover:text-editorial-ink hover:bg-editorial-surfaceAlt transition">Membership</a>
+                    <a href="journal.html" aria-current="page" class="px-2.5 py-2 rounded-lg text-sm font-bold text-editorial-accent bg-blue-50 transition">Journal</a>
+                    <a href="auth.html" class="px-2.5 py-2 rounded-lg text-sm font-semibold text-editorial-inkMuted hover:text-editorial-ink hover:bg-editorial-surfaceAlt transition">Sign In / Join</a>
+                </nav>
+            </div>
+
+            <!-- Right Controls: Live Search, Start Free Trial CTA, Mobile Menu -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="relative hidden sm:block">
+                    <i data-lucide="search" class="w-4 h-4 text-editorial-inkMuted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input id="global-search-input" type="search" placeholder="Search articles, coaches, VO2..."
+                        class="bg-editorial-surfaceAlt border border-editorial-border focus:bg-white focus:border-editorial-accent focus:outline-none rounded-full pl-9 pr-4 py-1.5 text-xs text-editorial-ink placeholder:text-editorial-inkMuted w-44 md:w-52 xl:w-60 transition">
+                </div>
+
+                <button type="button" onclick="openTrialModal()"
+                    class="bg-editorial-accent hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-full shadow-2xs transition cursor-pointer shrink-0">
+                    Start Free Trial
+                </button>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu"
+                    class="lg:hidden p-2 rounded-lg bg-editorial-surfaceAlt border border-editorial-border text-editorial-ink hover:bg-editorial-border/50 cursor-pointer">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-nav" class="hidden lg:hidden bg-editorial-surface border-t border-editorial-border px-4 py-3 space-y-3 shadow-lg">
+            <input id="mobile-search-input" type="search" placeholder="Search articles, coaches, VO2..."
+                class="w-full bg-editorial-surfaceAlt border border-editorial-border rounded-xl px-3.5 py-2 text-xs text-editorial-ink">
+            <div class="grid grid-cols-3 gap-2 text-center text-xs font-semibold">
+                <a href="index.html" onclick="closeMobileMenu()" class="bg-editorial-surfaceAlt text-editorial-ink py-2 rounded-lg">Home</a>
+                <a href="schedule.html" onclick="closeMobileMenu()" class="bg-editorial-surfaceAlt text-editorial-ink py-2 rounded-lg">Schedule</a>
+                <a href="programs.html" onclick="closeMobileMenu()" class="bg-editorial-surfaceAlt text-editorial-ink py-2 rounded-lg">Programs</a>
+                <a href="coaches.html" onclick="closeMobileMenu()" class="bg-editorial-surfaceAlt text-editorial-ink py-2 rounded-lg">Coaches</a>
+                <a href="membership.html" onclick="closeMobileMenu()" class="bg-editorial-surfaceAlt text-editorial-ink py-2 rounded-lg">Membership</a>
+                <a href="journal.html" onclick="closeMobileMenu()" class="bg-blue-50 border border-blue-200 text-editorial-accent font-bold py-2 rounded-lg">Journal</a>
+                <a href="auth.html" onclick="closeMobileMenu()" class="col-span-3 bg-editorial-surfaceAlt text-editorial-ink py-2 rounded-lg">Sign In / Join</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <main class="max-w-7xl mx-auto px-4 py-7 space-y-9">
+
+        <!-- ==================== 3. EDITORIAL HERO, FEATURED SPOTLIGHT & QUICK STATS ==================== -->
+        <section class="bg-editorial-surface border border-editorial-border rounded-2xl p-6 sm:p-8 space-y-6 tabular-nums-data" aria-label="Editorial Journal Hero and Featured Article">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-editorial-border pb-5">
+                <div class="space-y-2">
+                    <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-mono text-[11px] font-medium text-editorial-inkMuted">
+                        <a href="index.html" class="hover:text-editorial-accent transition">HOME</a>
+                        <span>/</span>
+                        <span class="text-editorial-ink font-bold">JOURNAL & TRAINING NOTES</span>
+                    </nav>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-editorial-accent bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+                            <i data-lucide="book-open" class="w-3 h-3"></i>
+                            VANGUARD JOURNAL
+                        </span>
+                        <span class="font-mono text-xs font-semibold text-editorial-accentWarm">Cycle 04 Field Notes</span>
+                    </div>
+
+                    <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-editorial-ink tracking-tight leading-tight">
+                        Editorial Journal & Training Notes
+                    </h1>
+                    <p class="text-xs sm:text-sm text-editorial-inkMuted max-w-2xl leading-relaxed">
+                        Practical coaching notes on strength periodization, metabolic pacing, thermal recovery, force-plate testing, and real training stories from the Vanguard floor.
+                    </p>
+                </div>
+
+                <!-- Quick Stats Strip -->
+                <div class="grid grid-cols-3 gap-3 shrink-0">
+                    <div class="bg-editorial-surfaceAlt border border-editorial-border rounded-xl px-3.5 py-2.5">
+                        <div class="font-mono text-[10px] font-bold uppercase text-editorial-inkMuted">Published</div>
+                        <div id="stat-total-articles" class="font-mono font-bold text-lg sm:text-xl text-editorial-ink mt-0.5">6 NOTES</div>
+                    </div>
+                    <div class="bg-editorial-surfaceAlt border border-editorial-border rounded-xl px-3.5 py-2.5">
+                        <div class="font-mono text-[10px] font-bold uppercase text-editorial-inkMuted">Saved</div>
+                        <div id="stat-saved-articles" class="font-mono font-bold text-lg sm:text-xl text-editorial-accent mt-0.5">0 SAVED</div>
+                    </div>
+                    <div class="bg-editorial-surfaceAlt border border-editorial-border rounded-xl px-3.5 py-2.5">
+                        <div class="font-mono text-[10px] font-bold uppercase text-editorial-inkMuted">Avg Read</div>
+                        <div class="font-mono font-bold text-lg sm:text-xl text-editorial-statusLive mt-0.5">5 MIN</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Spotlight Article Banner -->
+            <div id="featured-spotlight-container">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== 4. CATEGORY, LENGTH & BOOKMARK FILTER BAR ==================== -->
+        <section id="articles-hub" class="space-y-5 tabular-nums-data" aria-label="Journal Filter Controls and Articles Grid">
+            <div class="bg-editorial-surface border border-editorial-border rounded-2xl p-5 sm:p-6 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-editorial-border pb-4">
+                    <div>
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-accent">TRAINING DISPATCHES</span>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-editorial-ink mt-0.5">
+                            Explore Articles & Field Notes
+                        </h2>
+                    </div>
+                    <span id="articles-count-badge" class="font-mono text-xs font-bold text-editorial-ink bg-editorial-surfaceAlt border border-editorial-border px-3 py-1 rounded-full self-start md:self-auto">
+                        6 articles shown
+                    </span>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div id="category-pills-container" class="flex items-center gap-2 overflow-x-auto pb-1">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <!-- Secondary Filters: Reading Time, Saved Only, Search & Reset -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-mono text-[11px] font-bold uppercase text-editorial-inkMuted mr-1">Read Time:</span>
+                        <button type="button" onclick="setLengthFilter('ALL')" id="len-btn-ALL"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-editorial-ink text-white transition cursor-pointer">
+                            All Lengths
+                        </button>
+                        <button type="button" onclick="setLengthFilter('QUICK')" id="len-btn-QUICK"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-editorial-surfaceAlt hover:bg-editorial-border/60 border border-editorial-border text-editorial-ink transition cursor-pointer">
+                            Quick (&le; 4 min)
+                        </button>
+                        <button type="button" onclick="setLengthFilter('DEEP')" id="len-btn-DEEP"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-editorial-surfaceAlt hover:bg-editorial-border/60 border border-editorial-border text-editorial-ink transition cursor-pointer">
+                            Deep Dive (5+ min)
+                        </button>
+
+                        <button type="button" onclick="toggleSavedOnlyFilter()" id="saved-only-btn" aria-pressed="false"
+                            class="ml-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-editorial-surfaceAlt hover:bg-blue-50 border border-editorial-border text-editorial-ink transition cursor-pointer inline-flex items-center gap-1.5">
+                            <i data-lucide="bookmark" class="w-3.5 h-3.5 text-editorial-accent"></i>
+                            <span>Saved Only (<span id="saved-only-count">0</span>)</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <div class="relative flex-1 sm:w-64">
+                            <i data-lucide="filter" class="w-4 h-4 text-editorial-inkMuted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input id="journal-filter-input" type="search" placeholder="Filter by keyword or coach..."
+                                class="w-full bg-editorial-surfaceAlt border border-editorial-border focus:bg-white focus:border-editorial-accent focus:outline-none rounded-xl pl-9 pr-3 py-1.5 text-xs text-editorial-ink">
+                        </div>
+                        <button type="button" onclick="resetJournalFilters()"
+                            class="px-3 py-1.5 rounded-xl text-xs font-bold text-editorial-inkMuted hover:text-editorial-accent hover:bg-blue-50 transition cursor-pointer shrink-0">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Article Cards Grid -->
+            <div id="journal-articles-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== 5. TRAINING NOTES / NEWSLETTER SIGNUP BANNER ==================== -->
+        <section id="training-notes-signup" class="bg-editorial-surface border border-editorial-border rounded-2xl p-6 sm:p-8 tabular-nums-data" aria-label="Training Notes Newsletter Signup">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-2">
+                    <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-accentWarm bg-orange-50 border border-orange-200 px-2.5 py-0.5 rounded-full">
+                        <i data-lucide="send" class="w-3 h-3"></i>
+                        WEEKLY FLOOR & LAB DISPATCH
+                    </span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-editorial-ink">
+                        Get Sunday Training Notes Before the Week Starts
+                    </h2>
+                    <p class="text-xs sm:text-sm text-editorial-inkMuted max-w-2xl leading-relaxed">
+                        Every Sunday evening we send a concise breakdown of the upcoming week's barbell and turf focus, pacing targets, and recovery takeaways from our coaching staff.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <form id="journal-notes-form" onsubmit="handleJournalNotesSubmit(event)" class="bg-editorial-surfaceAlt border border-editorial-border rounded-2xl p-4 space-y-3 text-xs">
+                        <div>
+                            <label for="notes-email" class="block font-bold text-editorial-ink mb-1">Email for Weekly Training Notes</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input id="notes-email" type="email" required placeholder="you@vanguardathletic.example"
+                                    class="flex-1 bg-white border border-editorial-border focus:border-editorial-accent focus:outline-none rounded-xl px-3.5 py-2 text-xs text-editorial-ink">
+                                <button type="submit" class="bg-editorial-accent hover:bg-blue-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition cursor-pointer shrink-0">
+                                    Join Notes
+                                </button>
+                            </div>
+                        </div>
+                        <p id="notes-signup-feedback" class="hidden text-xs font-bold text-editorial-statusLive"></p>
+                        <p class="text-[11px] text-editorial-inkMuted">
+                            One Sunday note per week. Unsubscribe anytime.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 6. FULL-ARTICLE READER MODAL ==================== -->
+    <div id="article-reader-modal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-2xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="reader-modal-title">
+        <div class="bg-editorial-surface border border-editorial-border rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden tabular-nums-data">
+            <!-- Top Reading Progress Bar -->
+            <div class="w-full h-1.5 bg-editorial-surfaceAlt">
+                <div id="reader-progress-bar" class="h-full bg-editorial-accent transition-all duration-150" style="width: 0%;"></div>
+            </div>
+
+            <!-- Reader Modal Header Controls -->
+            <div class="px-5 sm:px-7 py-4 border-b border-editorial-border bg-editorial-surface flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span id="reader-category-pill" class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border bg-blue-50 text-editorial-accent border-blue-200">
+                        CATEGORY
+                    </span>
+                    <span id="reader-read-progress-label" class="font-mono text-[11px] font-semibold text-editorial-inkMuted">
+                        0% read
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <!-- Font Size Toggle -->
+                    <button type="button" onclick="toggleReaderFontSize()" id="reader-font-toggle-btn"
+                        class="px-3 py-1.5 rounded-lg bg-editorial-surfaceAlt hover:bg-editorial-border/60 border border-editorial-border font-mono text-[11px] font-bold text-editorial-ink transition cursor-pointer inline-flex items-center gap-1.5"
+                        title="Toggle Article Font Size">
+                        <i data-lucide="type" class="w-3.5 h-3.5 text-editorial-accent"></i>
+                        <span id="reader-font-label">Font: Standard</span>
+                    </button>
+
+                    <!-- Bookmark Toggle inside Modal -->
+                    <button type="button" onclick="toggleBookmark(state.activeArticleId)" id="reader-bookmark-btn"
+                        class="px-3 py-1.5 rounded-lg bg-editorial-surfaceAlt hover:bg-blue-50 border border-editorial-border text-xs font-bold text-editorial-ink transition cursor-pointer inline-flex items-center gap-1.5">
+                        <i id="reader-bookmark-icon" data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+                        <span id="reader-bookmark-label">Save Article</span>
+                    </button>
+
+                    <button type="button" onclick="closeArticleReader()" aria-label="Close Article Reader"
+                        class="p-1.5 rounded-lg bg-editorial-surfaceAlt hover:bg-editorial-border text-editorial-ink transition cursor-pointer">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scrollable Article Body -->
+            <div id="reader-scroll-body" onscroll="updateReaderScrollProgress()" class="p-5 sm:p-8 overflow-y-auto space-y-6 bg-editorial-surface">
+                <div class="space-y-2.5 border-b border-editorial-border pb-5">
+                    <h2 id="reader-modal-title" class="font-display text-2xl sm:text-3xl font-extrabold text-editorial-ink tracking-tight leading-snug">
+                        Article Title
+                    </h2>
+                    <div class="flex flex-wrap items-center gap-3 text-xs text-editorial-inkMuted font-medium">
+                        <span id="reader-author-meta" class="font-bold text-editorial-ink">By Coach Name</span>
+                        <span>•</span>
+                        <span id="reader-date-meta" class="font-mono text-[11px]">Dec 2026</span>
+                        <span>•</span>
+                        <span id="reader-time-meta" class="font-mono text-[11px] text-editorial-accent font-bold">5 min read</span>
+                    </div>
+                </div>
+
+                <!-- Key Takeaway Callout -->
+                <div class="bg-editorial-ground border border-editorial-border rounded-xl p-4 space-y-1">
+                    <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-statusLive">KEY FLOOR TAKEAWAY</div>
+                    <p id="reader-takeaway-text" class="text-xs sm:text-sm font-semibold text-editorial-ink"></p>
+                </div>
+
+                <!-- Article Paragraphs -->
+                <div id="reader-body-paragraphs" class="space-y-4 text-sm sm:text-base text-editorial-ink leading-relaxed">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <!-- Related Articles Section inside Reader -->
+                <div class="border-t border-editorial-border pt-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-display font-bold text-sm sm:text-base text-editorial-ink">Related Journal Notes</h3>
+                        <a href="programs.html" class="text-xs font-bold text-editorial-accent hover:underline">View Training Tracks →</a>
+                    </div>
+                    <div id="reader-related-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 7. START FREE TRIAL MODAL ==================== -->
+    <div id="trial-modal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="trial-modal-title">
+        <div class="bg-editorial-surface border border-editorial-border rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 tabular-nums-data">
+            <div class="flex items-center justify-between border-b border-editorial-border pb-3">
+                <div>
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-accent">VANGUARD ATHLETIC</span>
+                    <h3 id="trial-modal-title" class="font-display font-bold text-lg text-editorial-ink">Start Your Free Trial Pass</h3>
+                </div>
+                <button type="button" onclick="closeTrialModal()" aria-label="Close Trial Modal"
+                    class="p-1.5 rounded-lg bg-editorial-surfaceAlt hover:bg-editorial-border text-editorial-ink transition cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <p class="text-xs text-editorial-inkMuted">
+                Includes one coached session, a brief coach movement check-in, and access to our strength floor, turf, and recovery lounge.
+            </p>
+
+            <form id="trial-form" onsubmit="handleTrialSubmit(event)" class="space-y-3.5 text-xs">
+                <div>
+                    <label for="trial-name" class="block font-bold text-editorial-ink mb-1">Full Name</label>
+                    <input id="trial-name" type="text" required placeholder="Rohan Deshmukh"
+                        class="w-full bg-editorial-surfaceAlt border border-editorial-border focus:bg-white focus:border-editorial-accent focus:outline-none rounded-xl px-3.5 py-2 text-editorial-ink">
+                </div>
+
+                <div>
+                    <label for="trial-email" class="block font-bold text-editorial-ink mb-1">Email Address</label>
+                    <input id="trial-email" type="email" required placeholder="rohan@example.com"
+                        class="w-full bg-editorial-surfaceAlt border border-editorial-border focus:bg-white focus:border-editorial-accent focus:outline-none rounded-xl px-3.5 py-2 text-editorial-ink">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="trial-focus" class="block font-bold text-editorial-ink mb-1">Primary Focus</label>
+                        <select id="trial-focus"
+                            class="w-full bg-editorial-surfaceAlt border border-editorial-border focus:bg-white focus:border-editorial-accent focus:outline-none rounded-xl px-3 py-2 font-bold text-editorial-ink cursor-pointer">
+                            <option value="Strength & Barbell">Strength & Barbell</option>
+                            <option value="Conditioning & Engine">Conditioning & Engine</option>
+                            <option value="Recovery & Longevity">Recovery & Longevity</option>
+                            <option value="Performance Lab">Performance Lab</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="trial-window" class="block font-bold text-editorial-ink mb-1">Preferred Window</label>
+                        <select id="trial-window"
+                            class="w-full bg-editorial-surfaceAlt border border-editorial-border focus:bg-white focus:border-editorial-accent focus:outline-none rounded-xl px-3 py-2 font-semibold text-editorial-ink cursor-pointer">
+                            <option value="Morning (05:00–11:59)">Morning (05:00–11:59)</option>
+                            <option value="Midday (12:00–16:59)">Midday (12:00–16:59)</option>
+                            <option value="Evening (17:00–22:30)">Evening (17:00–22:30)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-editorial-accent hover:bg-blue-700 text-white font-bold text-xs sm:text-sm py-3 rounded-xl transition cursor-pointer">
+                    Confirm Free Trial Pass
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 8. MULTI-COLUMN VANGUARD ATHLETIC FOOTER ==================== -->
+    <footer class="bg-editorial-surface border-t border-editorial-border mt-16">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-editorial-border">
+
+                <!-- Brand & Club Info -->
+                <div class="lg:col-span-4 space-y-3.5">
+                    <a href="index.html" class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-editorial-ink flex items-center justify-center text-white">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 5l8 14 8-14"></path>
+                                <path d="M8.5 5L12 11l3.5-6"></path>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-lg text-editorial-ink">VANGUARD <span class="text-editorial-accent">ATHLETIC</span></span>
+                    </a>
+                    <p class="text-xs text-editorial-inkMuted leading-relaxed">
+                        Daylight performance club for strength training, conditioning turf, contrast thermal recovery, and applied diagnostics.
+                    </p>
+                    <div class="text-xs text-editorial-ink space-y-1.5 pt-1 tabular-nums-data">
+                        <div class="flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-editorial-accent shrink-0 mt-0.5"></i>
+                            <span>410 Foundry Way, Performance District • Member Parking Included</span>
+                        </div>
+                        <div class="flex items-center gap-2 font-mono text-[11px]">
+                            <i data-lucide="clock" class="w-4 h-4 text-editorial-statusLive shrink-0"></i>
+                            <span>Mon–Sat: 05:00–22:30 • Sun: 06:30–20:00</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-editorial-inkMuted shrink-0"></i>
+                            <span>journal@vanguardathletic.example</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Club Pages -->
+                <div class="lg:col-span-2 space-y-2.5 text-xs">
+                    <h4 class="font-mono font-bold text-editorial-ink uppercase tracking-wider mb-3">Club Pages</h4>
+                    <ul class="space-y-2 text-editorial-inkMuted font-medium">
+                        <li><a href="index.html" class="hover:text-editorial-accent transition">Home Front Page</a></li>
+                        <li><a href="schedule.html" class="hover:text-editorial-accent transition">Class Schedule</a></li>
+                        <li><a href="programs.html" class="hover:text-editorial-accent transition">Training Programs</a></li>
+                        <li><a href="coaches.html" class="hover:text-editorial-accent transition">Coaches & Lab</a></li>
+                        <li><a href="membership.html" class="hover:text-editorial-accent transition">Membership & Recovery</a></li>
+                        <li><a href="journal.html" class="text-editorial-accent font-bold">Journal</a></li>
+                        <li><a href="auth.html" class="hover:text-editorial-accent transition">Sign In / Join</a></li>
+                    </ul>
+                </div>
+
+                <!-- Journal Topics -->
+                <div class="lg:col-span-2 space-y-2.5 text-xs">
+                    <h4 class="font-mono font-bold text-editorial-ink uppercase tracking-wider mb-3">Journal Topics</h4>
+                    <ul class="space-y-2 text-editorial-inkMuted font-medium">
+                        <li><button type="button" onclick="setCategoryFilter('STRENGTH_BARBELL')" class="hover:text-editorial-accent transition cursor-pointer text-left">Strength & Barbell</button></li>
+                        <li><button type="button" onclick="setCategoryFilter('CONDITIONING_ENGINE')" class="hover:text-editorial-accent transition cursor-pointer text-left">Conditioning & Engine</button></li>
+                        <li><button type="button" onclick="setCategoryFilter('RECOVERY_LONGEVITY')" class="hover:text-editorial-accent transition cursor-pointer text-left">Recovery & Longevity</button></li>
+                        <li><button type="button" onclick="setCategoryFilter('PERFORMANCE_LAB')" class="hover:text-editorial-accent transition cursor-pointer text-left">Performance Lab</button></li>
+                        <li><button type="button" onclick="setCategoryFilter('MEMBER_STORIES')" class="hover:text-editorial-accent transition cursor-pointer text-left">Member Stories</button></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Dispatch -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="font-mono font-bold text-editorial-ink text-xs uppercase tracking-wider">Journal Dispatch</h4>
+                    <p class="text-xs text-editorial-inkMuted">
+                        Receive new articles, lab testing guides, and coaching cycle notes.
+                    </p>
+                    <form id="footer-newsletter-form" onsubmit="handleFooterNewsletterSubmit(event)" class="space-y-2.5">
+                        <div class="flex gap-2">
+                            <input id="footer-newsletter-email" type="email" required placeholder="Enter your email address"
+                                class="flex-1 bg-editorial-surfaceAlt border border-editorial-border focus:bg-white focus:border-editorial-accent focus:outline-none rounded-xl px-3.5 py-2 text-xs text-editorial-ink">
+                            <button type="submit" class="bg-editorial-accent hover:bg-blue-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition shrink-0 cursor-pointer">
+                                Subscribe
+                            </button>
+                        </div>
+                        <p id="footer-newsletter-feedback" class="hidden text-xs font-bold text-editorial-statusLive"></p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-editorial-inkMuted tabular-nums-data">
+                <p>© 2026 Vanguard Athletic Club. All rights reserved.</p>
+                <div class="flex gap-5 font-medium">
+                    <a href="programs.html" class="hover:text-editorial-ink">Training Cycles</a>
+                    <a href="coaches.html" class="hover:text-editorial-ink">Coaching Staff</a>
+                    <a href="auth.html" class="hover:text-editorial-ink">Member Hub</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-banner" role="status" aria-live="polite"
+        class="fixed bottom-5 right-5 z-50 hidden bg-editorial-ink text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 max-w-sm tabular-nums-data">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toast-text">Updated</span>
+    </div>
+
+    <!-- ==================== VANILLA JAVASCRIPT APPLICATION ==================== -->
+    <script>
+        const STORAGE_KEYS = {
+            savedArticles: 'vanguard_journal_saved_v1',
+            trials: 'vanguard_trial_passes_v1'
+        };
+
+        const capacityZones = [
+            { id: 'strength', name: 'Strength Floor', pct: 64, status: 'Moderate' },
+            { id: 'turf', name: 'Conditioning Turf', pct: 42, status: 'Open' },
+            { id: 'recovery', name: 'Recovery & Sauna', pct: 79, status: 'Filling Fast' }
+        ];
+
+        const categoryMeta = [
+            { key: 'ALL', label: 'All Articles' },
+            { key: 'STRENGTH_BARBELL', label: 'Strength & Barbell' },
+            { key: 'CONDITIONING_ENGINE', label: 'Conditioning & Engine' },
+            { key: 'RECOVERY_LONGEVITY', label: 'Recovery & Longevity' },
+            { key: 'PERFORMANCE_LAB', label: 'Performance Lab' },
+            { key: 'MEMBER_STORIES', label: 'Member Stories' }
+        ];
+
+        const journalArticles = [
+            {
+                id: 'wave-loading-without-burnout',
+                featured: true,
+                category: 'STRENGTH_BARBELL',
+                categoryLabel: 'Strength & Barbell',
+                title: 'Wave Loading Without Burnout: How We Structure 12-Week Barbell Blocks',
+                excerpt: 'Why alternating high-output lift weeks with controlled volume waves and scheduled deloads builds steadier strength than maxing out every Friday.',
+                author: 'Tariq Al-Mansoor, CSCS',
+                date: 'Dec 03, 2026',
+                readMinutes: 6,
+                takeaway: 'Keep 1–2 reps in reserve on primary compound waves during Weeks 1–3, then test crisp top sets in Week 4 before a structured deload.',
+                paragraphs: [
+                    'A common trap on any strength floor is treating every training week like a test day. Adding 2.5 kg or 5 kg blindly while bar speed slows down and joint stiffness rises usually produces fatigue rather than durable adaptation.',
+                    'In our 12-week Barbell & Force cycles at Vanguard Athletic, we group work into 4-week waves. Early waves prioritize crisp bar path, deliberate eccentric control, and consistent weekly volume across squat, press, and hinge patterns.',
+                    'As the wave progresses into heavier percentages, accessory volume is trimmed slightly so your central nervous system and connective tissues absorb the load. Every fourth week includes a planned deload or reset so you enter the next block fresher and stronger.'
+                ]
+            },
+            {
+                id: 'zone-2-pacing-on-the-turf',
+                featured: false,
+                category: 'CONDITIONING_ENGINE',
+                categoryLabel: 'Conditioning & Engine',
+                title: 'Pacing the Turf: Why Easy Aerobic Sessions Make Hard Intervals Stronger',
+                excerpt: 'How conversational threshold pacing on sleds, rowers, and bikes expands your engine without turning conditioning into a daily grind.',
+                author: 'Devon Brooks, M.S.',
+                date: 'Nov 28, 2026',
+                readMinutes: 5,
+                takeaway: 'If you cannot speak a short sentence during aerobic base blocks, slow your split or sled pace down—aerobic capacity is built by repeatability, not exhaustion.',
+                paragraphs: [
+                    'When athletes step onto a turf lane or rower, instinct often pushes them straight into a sprint. That feels productive in the moment, but doing every conditioning block at near-maximal effort blurs energy systems and slows recovery for your next heavy lift.',
+                    'Aerobic base work builds mitochondrial density and capillarization in the working muscles. Those adaptations allow you to clear metabolic byproducts faster between high-output intervals and hold cleaner mechanics late in a session.',
+                    'Pair one or two controlled aerobic engine blocks each week with one targeted threshold or shuttle session, and watch your heart rate stay calmer at the same turf speed.'
+                ]
+            },
+            {
+                id: 'sauna-and-cold-plunge-cadence',
+                featured: false,
+                category: 'RECOVERY_LONGEVITY',
+                categoryLabel: 'Recovery & Longevity',
+                title: 'Contrast Therapy Cadence: Pairing Cedar Sauna & Cold Plunge Around Training',
+                excerpt: 'Practical timing rules for heat and cold exposure so recovery supports adaptation rather than blunting strength or adding stress.',
+                author: 'Claire Beaumont, FRCms',
+                date: 'Nov 22, 2026',
+                readMinutes: 4,
+                takeaway: 'Use 10–15 minutes of cedar sauna followed by 2–3 minutes of cold plunge for post-session down-regulation, and leave a few hours after maximal strength work when chasing peak hypertrophy.',
+                paragraphs: [
+                    'Our Recovery & Sauna suite is designed to help members transition out of high-output training days and reset nervous-system tone before work or evening rest.',
+                    'A steady contrast circuit—10 to 15 minutes in warm cedar heat followed by 2 to 3 minutes in cold water, repeated two to three times—encourages smooth breathing and a calm post-session state.',
+                    'Pay attention to timing: after heavy conditioning or high-stress workdays, contrast feels refreshing; after dedicated hypertrophy or heavy eccentric lifting, spacing long cold plunges apart or keeping them brief helps keep your training signal clean.'
+                ]
+            },
+            {
+                id: 'reading-force-plate-symmetry',
+                featured: false,
+                category: 'PERFORMANCE_LAB',
+                categoryLabel: 'Performance Lab',
+                title: 'What Force Plates & VO2 Screens Actually Tell Your Weekly Program',
+                excerpt: 'Turning jump impulse symmetry, landing stiffness, and ventilatory thresholds into straightforward floor adjustments.',
+                author: 'Mateo Delgado, CSCS',
+                date: 'Nov 16, 2026',
+                readMinutes: 7,
+                takeaway: 'Metrics only matter when they change a cue or dosage: a 10%+ jump asymmetry points to unilateral stability work; a clear VT1 pace sets your aerobic guardrails.',
+                paragraphs: [
+                    'Testing in the Performance Lab is most useful when every number connects directly to a decision on the floor. Rather than chasing complex charts, we look for actionable signals like left-to-right concentric impulse balance and heart-rate drift.',
+                    'If a force-plate screen shows a noticeable asymmetry on single-leg deceleration or landing stiffness, your coach can weave targeted unilateral stability, tempo split squats, or landing mechanics into your warm-up and accessory work.',
+                    'Retesting every 8 to 12 weeks shows whether your aerobic threshold shifted upward and whether asymmetries are trending toward balance—giving objective proof of how your body responds to training.'
+                ]
+            },
+            {
+                id: 'from-desk-stiff-to-first-100kg-deadlift',
+                featured: false,
+                category: 'MEMBER_STORIES',
+                categoryLabel: 'Member Stories',
+                title: 'Member Story: Three Mornings a Week From Desk Stiffness to a 100 kg Deadlift',
+                excerpt: 'How consistent 06:30 sessions, hip mobility prep, and patient load progression helped member Siddharth build lasting back and grip confidence.',
+                author: 'Hannah Kowalski, USAW-L1',
+                date: 'Nov 10, 2026',
+                readMinutes: 4,
+                takeaway: 'Three coached sessions a week beat five sporadic weeks every time—especially when paired with a 5-minute pre-session hip and thoracic warm-up.',
+                paragraphs: [
+                    'When Siddharth first joined Vanguard Athletic, long hours at a desk left his lower back tight and his confidence around barbells low. Rather than overhauling his schedule overnight, we locked in three consistent 06:30 sessions per week.',
+                    'We started with trap-bar pulls, goblet squats, and trunk bracing drills—focusing on bracing before the pull, keeping the bar close, and adding modest, repeatable weight increments.',
+                    'Sixteen weeks later, he pulled a clean 100 kg deadlift with zero lower-back flare-ups and carries that same steadiness into his workday energy and posture.'
+                ]
+            },
+            {
+                id: 'warm-up-that-actually-prepares-you',
+                featured: false,
+                category: 'STRENGTH_BARBELL',
+                categoryLabel: 'Strength & Barbell',
+                title: 'The 8-Minute Floor Warm-Up: Ramp Sets Over Endless Foam Rolling',
+                excerpt: 'Why targeted joint prep plus progressive barbell ramp sets prepares your movement patterns far better than 25 minutes of passive rolling.',
+                author: 'Priya Nair, CSCS',
+                date: 'Nov 03, 2026',
+                readMinutes: 3,
+                takeaway: 'Spend 4–5 minutes on specific joint prep and breathing, then use progressive empty-bar and light ramp sets to rehearse exact working-set mechanics.',
+                paragraphs: [
+                    'Too many lifters burn half their session rolling every muscle before touching a barbell or sled. Light mobility work is helpful for stiff joints, but your body also needs progressive exposure to the actual movement pattern at submaximal loads.',
+                    'A sharp 8-minute warm-up opens key joints for your session, activates stabilizers, and steps up load gradually—for example, empty bar, 40%, 60%, and 75%—so your first working set feels smooth and coordinated.',
+                    'Showing up 10 minutes before class lets you complete this ramp calmly so your coached hour starts with quality work.'
+                ]
+            }
+        ];
+
+        function loadSavedArticleIds() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.savedArticles);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        return new Set(parsed.filter(id => journalArticles.some(a => a.id === id)));
+                    }
+                }
+            } catch (e) {}
+            return new Set();
+        }
+
+        function persistSavedArticleIds() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.savedArticles, JSON.stringify(Array.from(state.savedIds)));
+            } catch (e) {}
+        }
+
+        const state = {
+            selectedZoneId: 'ALL',
+            category: 'ALL',
+            lengthFilter: 'ALL',
+            savedOnly: false,
+            searchQuery: '',
+            savedIds: loadSavedArticleIds(),
+            activeArticleId: journalArticles[0].id,
+            readerLargeFont: false
+        };
+
+        function getArticleById(id) {
+            return journalArticles.find(a => a.id === id) || journalArticles[0];
+        }
+
+        function getCategoryBadgeStyle(catKey) {
+            switch (catKey) {
+                case 'STRENGTH_BARBELL':
+                    return 'bg-blue-50 text-editorial-accent border-blue-200';
+                case 'CONDITIONING_ENGINE':
+                    return 'bg-orange-50 text-editorial-accentWarm border-orange-200';
+                case 'RECOVERY_LONGEVITY':
+                    return 'bg-emerald-50 text-editorial-statusLive border-emerald-200';
+                case 'PERFORMANCE_LAB':
+                    return 'bg-slate-100 text-editorial-ink border-slate-300';
+                case 'MEMBER_STORIES':
+                    return 'bg-amber-50 text-amber-800 border-amber-200';
+                default:
+                    return 'bg-editorial-surfaceAlt text-editorial-ink border-editorial-border';
+            }
+        }
+
+        // --- 1. LIVE ZONE CAPACITY BAR ---
+        function renderCapacityBar() {
+            const container = document.getElementById('capacity-zones-container');
+            container.innerHTML = capacityZones.map(z => {
+                const isSelected = state.selectedZoneId === z.id;
+                let badgeTone = 'text-editorial-statusLive bg-emerald-50 border-emerald-200';
+                if (z.pct >= 75) badgeTone = 'text-editorial-accentWarm bg-orange-50 border-orange-200';
+                else if (z.pct >= 55) badgeTone = 'text-editorial-accent bg-blue-50 border-blue-200';
+
+                return `
+                    <button type="button" onclick="toggleZoneFocus('${z.id}')" aria-pressed="${isSelected}"
+                        class="shrink-0 inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-bold transition cursor-pointer ${isSelected ? 'bg-editorial-ink text-white border-editorial-ink' : 'bg-editorial-surfaceAlt/90 hover:bg-editorial-surfaceAlt text-editorial-ink border-editorial-border'}">
+                        <span>${z.name}:</span>
+                        <span class="font-mono font-bold ${isSelected ? 'text-emerald-300' : ''}">${z.pct}%</span>
+                        <span class="hidden sm:inline font-mono text-[10px] px-1.5 py-0.2 rounded ${isSelected ? 'bg-white/15 text-white' : badgeTone}">${z.status}</span>
+                    </button>`;
+            }).join('');
+        }
+
+        function toggleZoneFocus(zoneId) {
+            state.selectedZoneId = state.selectedZoneId === zoneId ? 'ALL' : zoneId;
+            renderCapacityBar();
+            const z = capacityZones.find(item => item.id === zoneId);
+            if (z && state.selectedZoneId !== 'ALL') {
+                showToast(`${z.name} is at ${z.pct}% occupancy (${z.status})`);
+            }
+        }
+
+        function refreshZoneCapacity() {
+            capacityZones.forEach(z => {
+                const delta = Math.floor(Math.random() * 11) - 5;
+                z.pct = Math.max(25, Math.min(92, z.pct + delta));
+                if (z.pct >= 78) z.status = 'Filling Fast';
+                else if (z.pct >= 52) z.status = 'Moderate';
+                else z.status = 'Open';
+            });
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('capacity-last-sync').textContent = `Synced ${hh}:${mm}:${ss}`;
+            renderCapacityBar();
+            showToast('Live zone occupancy refreshed');
+        }
+
+        // --- 2. FEATURED SPOTLIGHT & QUICK STATS ---
+        function renderFeaturedSpotlight() {
+            const featured = journalArticles.find(a => a.featured) || journalArticles[0];
+            const isSaved = state.savedIds.has(featured.id);
+            const container = document.getElementById('featured-spotlight-container');
+
+            container.innerHTML = `
+                <article class="bg-editorial-ground border border-editorial-border rounded-2xl p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                    <div class="lg:col-span-8 space-y-2.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-editorial-ink text-white">
+                                FEATURED SPOTLIGHT
+                            </span>
+                            <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${getCategoryBadgeStyle(featured.category)}">
+                                ${featured.categoryLabel}
+                            </span>
+                            <span class="font-mono text-[11px] font-semibold text-editorial-inkMuted">${featured.readMinutes} min read • ${featured.date}</span>
+                        </div>
+
+                        <h2 class="font-display text-xl sm:text-2xl font-extrabold text-editorial-ink leading-snug">
+                            ${featured.title}
+                        </h2>
+                        <p class="text-xs sm:text-sm text-editorial-inkMuted leading-relaxed">
+                            ${featured.excerpt}
+                        </p>
+                        <div class="font-mono text-[11px] font-semibold text-editorial-ink pt-0.5">
+                            By ${featured.author}
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-2.5 lg:items-stretch">
+                        <button type="button" onclick="openArticleReader('${featured.id}')"
+                            class="bg-editorial-accent hover:bg-blue-700 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition cursor-pointer inline-flex items-center justify-center gap-2">
+                            <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                            <span>Read Featured Note</span>
+                        </button>
+                        <button type="button" onclick="toggleBookmark('${featured.id}')"
+                            class="bg-editorial-surface hover:bg-editorial-surfaceAlt border border-editorial-border text-editorial-ink font-bold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer inline-flex items-center justify-center gap-1.5">
+                            <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isSaved ? 'text-editorial-accent' : 'text-editorial-inkMuted'}"></i>
+                            <span>${isSaved ? 'Bookmarked ✓' : 'Bookmark Article'}</span>
+                        </button>
+                    </div>
+                </article>`;
+
+            updateSavedCounters();
+            lucide.createIcons();
+        }
+
+        function updateSavedCounters() {
+            const count = state.savedIds.size;
+            document.getElementById('stat-total-articles').textContent = `${journalArticles.length} NOTES`;
+            document.getElementById('stat-saved-articles').textContent = `${count} SAVED`;
+            document.getElementById('saved-only-count').textContent = String(count);
+        }
+
+        // --- 3. CATEGORY, LENGTH & BOOKMARK FILTERS ---
+        function renderCategoryPills() {
+            const container = document.getElementById('category-pills-container');
+            container.innerHTML = categoryMeta.map(cat => {
+                const active = state.category === cat.key;
+                return `
+                    <button type="button" onclick="setCategoryFilter('${cat.key}')" aria-pressed="${active}"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer shrink-0 ${active ? 'bg-editorial-ink text-white' : 'bg-editorial-surfaceAlt border border-editorial-border hover:bg-editorial-border/60 text-editorial-inkMuted hover:text-editorial-ink'}">
+                        ${cat.label}
+                    </button>`;
+            }).join('');
+        }
+
+        function setCategoryFilter(catKey) {
+            state.category = catKey;
+            renderCategoryPills();
+            renderArticlesGrid();
+        }
+
+        function setLengthFilter(lenKey) {
+            state.lengthFilter = lenKey;
+            ['ALL', 'QUICK', 'DEEP'].forEach(key => {
+                const btn = document.getElementById(`len-btn-${key}`);
+                if (!btn) return;
+                if (key === lenKey) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-editorial-ink text-white transition cursor-pointer';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-editorial-surfaceAlt hover:bg-editorial-border/60 border border-editorial-border text-editorial-ink transition cursor-pointer';
+                }
+            });
+            renderArticlesGrid();
+        }
+
+        function toggleSavedOnlyFilter() {
+            state.savedOnly = !state.savedOnly;
+            const btn = document.getElementById('saved-only-btn');
+            btn.setAttribute('aria-pressed', String(state.savedOnly));
+            if (state.savedOnly) {
+                btn.className = 'ml-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 border border-editorial-accent text-editorial-accent transition cursor-pointer inline-flex items-center gap-1.5';
+            } else {
+                btn.className = 'ml-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-editorial-surfaceAlt hover:bg-blue-50 border border-editorial-border text-editorial-ink transition cursor-pointer inline-flex items-center gap-1.5';
+            }
+            renderArticlesGrid();
+        }
+
+        function resetJournalFilters() {
+            state.category = 'ALL';
+            state.lengthFilter = 'ALL';
+            state.savedOnly = false;
+            state.searchQuery = '';
+
+            ['global-search-input', 'mobile-search-input', 'journal-filter-input'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+
+            setLengthFilter('ALL');
+            const savedBtn = document.getElementById('saved-only-btn');
+            savedBtn.setAttribute('aria-pressed', 'false');
+            savedBtn.className = 'ml-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-editorial-surfaceAlt hover:bg-blue-50 border border-editorial-border text-editorial-ink transition cursor-pointer inline-flex items-center gap-1.5';
+
+            renderCategoryPills();
+            renderArticlesGrid();
+            showToast('Journal filters reset');
+        }
+
+        function getFilteredArticles() {
+            const q = state.searchQuery.trim().toLowerCase();
+            return journalArticles.filter(art => {
+                if (state.category !== 'ALL' && art.category !== state.category) return false;
+                if (state.lengthFilter === 'QUICK' && art.readMinutes > 4) return false;
+                if (state.lengthFilter === 'DEEP' && art.readMinutes < 5) return false;
+                if (state.savedOnly && !state.savedIds.has(art.id)) return false;
+                if (q) {
+                    const hay = `${art.title} ${art.excerpt} ${art.author} ${art.categoryLabel} ${art.takeaway} ${art.paragraphs.join(' ')}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+        }
+
+        function renderArticlesGrid() {
+            const grid = document.getElementById('journal-articles-grid');
+            const badge = document.getElementById('articles-count-badge');
+            const list = getFilteredArticles();
+
+            badge.textContent = `${list.length} ${list.length === 1 ? 'article' : 'articles'} shown`;
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-editorial-surface border border-editorial-border rounded-2xl p-8 text-center space-y-3">
+                        <p class="text-sm font-bold text-editorial-ink">No journal articles match these filters.</p>
+                        <p class="text-xs text-editorial-inkMuted">Try clearing your saved-only filter or searching another topic.</p>
+                        <button type="button" onclick="resetJournalFilters()" class="px-4 py-2 rounded-xl bg-editorial-accent text-white text-xs font-bold cursor-pointer">
+                            Reset Filters
+                        </button>
+                    </div>`;
+                lucide.createIcons();
+                return;
+            }
+
+            grid.innerHTML = list.map(art => {
+                const isSaved = state.savedIds.has(art.id);
+                return `
+                    <article class="bg-editorial-surface border border-editorial-border hover:border-editorial-accent/50 rounded-2xl p-5 flex flex-col justify-between gap-4 transition">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${getCategoryBadgeStyle(art.category)}">
+                                    ${art.categoryLabel}
+                                </span>
+                                <span class="font-mono text-[11px] font-semibold text-editorial-inkMuted">${art.readMinutes} min read</span>
+                            </div>
+
+                            <h3 class="font-display font-bold text-lg text-editorial-ink leading-snug">
+                                ${art.title}
+                            </h3>
+
+                            <p class="text-xs text-editorial-inkMuted leading-relaxed">
+                                ${art.excerpt}
+                            </p>
+
+                            <div class="flex items-center justify-between text-[11px] text-editorial-inkMuted pt-1">
+                                <span class="font-semibold text-editorial-ink">${art.author}</span>
+                                <span class="font-mono">${art.date}</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-editorial-border flex items-center justify-between gap-2">
+                            <button type="button" onclick="openArticleReader('${art.id}')"
+                                class="flex-1 px-3.5 py-2 rounded-xl bg-editorial-accent hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer inline-flex items-center justify-center gap-1.5">
+                                <span>Read Article</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </button>
+
+                            <button type="button" onclick="toggleBookmark('${art.id}')" aria-pressed="${isSaved}"
+                                title="${isSaved ? 'Remove Bookmark' : 'Bookmark Article'}"
+                                class="px-3 py-2 rounded-xl border text-xs font-bold transition cursor-pointer inline-flex items-center gap-1 ${isSaved ? 'bg-blue-50 border-editorial-accent text-editorial-accent' : 'bg-editorial-surfaceAlt hover:bg-editorial-border/60 border-editorial-border text-editorial-ink'}">
+                                <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+                                <span>${isSaved ? 'Saved' : 'Save'}</span>
+                            </button>
+                        </div>
+                    </article>`;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // --- 4. BOOKMARKING TO LOCALSTORAGE ---
+        function toggleBookmark(articleId) {
+            if (!articleId) return;
+            const art = getArticleById(articleId);
+            if (state.savedIds.has(articleId)) {
+                state.savedIds.delete(articleId);
+                showToast(`Removed "${art.title.slice(0, 28)}..." from saved`);
+            } else {
+                state.savedIds.add(articleId);
+                showToast(`Bookmarked "${art.title.slice(0, 28)}..."`);
+            }
+            persistSavedArticleIds();
+            updateSavedCounters();
+            renderFeaturedSpotlight();
+            renderArticlesGrid();
+            syncReaderBookmarkButton();
+        }
+
+        // --- 5. FULL-ARTICLE READER MODAL (PROGRESS, FONT SIZE, RELATED) ---
+        function openArticleReader(articleId) {
+            const art = getArticleById(articleId);
+            state.activeArticleId = art.id;
+
+            const pill = document.getElementById('reader-category-pill');
+            pill.className = `font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${getCategoryBadgeStyle(art.category)}`;
+            pill.textContent = art.categoryLabel;
+
+            document.getElementById('reader-modal-title').textContent = art.title;
+            document.getElementById('reader-author-meta').textContent = `By ${art.author}`;
+            document.getElementById('reader-date-meta').textContent = art.date;
+            document.getElementById('reader-time-meta').textContent = `${art.readMinutes} min read`;
+            document.getElementById('reader-takeaway-text').textContent = art.takeaway;
+
+            applyReaderFontStyle();
+            renderReaderParagraphs(art);
+            renderRelatedArticles(art);
+            syncReaderBookmarkButton();
+
+            const scrollBody = document.getElementById('reader-scroll-body');
+            scrollBody.scrollTop = 0;
+            updateReaderScrollProgress();
+
+            document.getElementById('article-reader-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeArticleReader() {
+            document.getElementById('article-reader-modal').classList.add('hidden');
+        }
+
+        function applyReaderFontStyle() {
+            const pContainer = document.getElementById('reader-body-paragraphs');
+            const label = document.getElementById('reader-font-label');
+            if (state.readerLargeFont) {
+                pContainer.className = 'space-y-4 text-base sm:text-lg text-editorial-ink leading-relaxed';
+                label.textContent = 'Font: Large';
+            } else {
+                pContainer.className = 'space-y-4 text-sm sm:text-base text-editorial-ink leading-relaxed';
+                label.textContent = 'Font: Standard';
+            }
+        }
+
+        function toggleReaderFontSize() {
+            state.readerLargeFont = !state.readerLargeFont;
+            applyReaderFontStyle();
+            showToast(state.readerLargeFont ? 'Reader font set to Large' : 'Reader font set to Standard');
+        }
+
+        function renderReaderParagraphs(art) {
+            const container = document.getElementById('reader-body-paragraphs');
+            container.innerHTML = art.paragraphs.map(para => `<p>${para}</p>`).join('');
+        }
+
+        function renderRelatedArticles(currentArt) {
+            const relatedContainer = document.getElementById('reader-related-grid');
+            const sameCat = journalArticles.filter(a => a.id !== currentArt.id && a.category === currentArt.category);
+            const others = journalArticles.filter(a => a.id !== currentArt.id && a.category !== currentArt.category);
+            const picks = [...sameCat, ...others].slice(0, 2);
+
+            relatedContainer.innerHTML = picks.map(rel => `
+                <button type="button" onclick="openArticleReader('${rel.id}')"
+                    class="p-3.5 rounded-xl bg-editorial-ground hover:bg-blue-50/60 border border-editorial-border hover:border-editorial-accent text-left transition cursor-pointer space-y-1">
+                    <div class="font-mono text-[10px] font-bold uppercase text-editorial-accent">${rel.categoryLabel} • ${rel.readMinutes} min</div>
+                    <div class="font-display font-bold text-xs sm:text-sm text-editorial-ink leading-snug">${rel.title}</div>
+                </button>
+            `).join('');
+        }
+
+        function syncReaderBookmarkButton() {
+            const isSaved = state.savedIds.has(state.activeArticleId);
+            const label = document.getElementById('reader-bookmark-label');
+            const btn = document.getElementById('reader-bookmark-btn');
+            if (!label || !btn) return;
+            label.textContent = isSaved ? 'Bookmarked ✓' : 'Save Article';
+            btn.className = isSaved
+                ? 'px-3 py-1.5 rounded-lg bg-blue-50 border border-editorial-accent text-xs font-bold text-editorial-accent transition cursor-pointer inline-flex items-center gap-1.5'
+                : 'px-3 py-1.5 rounded-lg bg-editorial-surfaceAlt hover:bg-blue-50 border border-editorial-border text-xs font-bold text-editorial-ink transition cursor-pointer inline-flex items-center gap-1.5';
+        }
+
+        function updateReaderScrollProgress() {
+            const scrollEl = document.getElementById('reader-scroll-body');
+            const bar = document.getElementById('reader-progress-bar');
+            const label = document.getElementById('reader-read-progress-label');
+            if (!scrollEl || !bar || !label) return;
+
+            const maxScroll = scrollEl.scrollHeight - scrollEl.clientHeight;
+            let pct = 100;
+            if (maxScroll > 4) {
+                pct = Math.max(0, Math.min(100, Math.round((scrollEl.scrollTop / maxScroll) * 100)));
+            }
+            bar.style.width = `${pct}%`;
+            label.textContent = `${pct}% read`;
+        }
+
+        // --- 6. TRIAL MODAL, NEWSLETTER FORMS & TOAST ---
+        function openTrialModal() {
+            document.getElementById('trial-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeTrialModal() {
+            document.getElementById('trial-modal').classList.add('hidden');
+        }
+
+        function handleTrialSubmit(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('trial-name').value.trim() || 'Guest';
+            const emailVal = document.getElementById('trial-email').value.trim();
+            const focusVal = document.getElementById('trial-focus').value;
+            const winVal = document.getElementById('trial-window').value;
+
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.trials);
+                const list = raw ? JSON.parse(raw) : [];
+                const safeList = Array.isArray(list) ? list : [];
+                safeList.unshift({
+                    name: nameVal,
+                    email: emailVal,
+                    focus: focusVal,
+                    window: winVal,
+                    createdAt: new Date().toISOString()
+                });
+                localStorage.setItem(STORAGE_KEYS.trials, JSON.stringify(safeList.slice(0, 6)));
+            } catch (err) {}
+
+            document.getElementById('trial-form').reset();
+            closeTrialModal();
+            showToast(`Free trial pass confirmed for ${nameVal} (${focusVal})`);
+        }
+
+        function handleJournalNotesSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('notes-email');
+            const fb = document.getElementById('notes-signup-feedback');
+            fb.textContent = `✓ Added ${input.value.trim()} to Sunday Training Notes.`;
+            fb.classList.remove('hidden');
+            input.value = '';
+            showToast('Subscribed to Sunday Training Notes');
+        }
+
+        function handleFooterNewsletterSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('footer-newsletter-email');
+            const fb = document.getElementById('footer-newsletter-feedback');
+            fb.textContent = `✓ Subscribed ${input.value.trim()} to Vanguard Journal Dispatch.`;
+            fb.classList.remove('hidden');
+            input.value = '';
+            showToast('Subscribed to Vanguard Journal Dispatch');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-nav').classList.add('hidden');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-banner');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window._vgJournalToast);
+            window._vgJournalToast = setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        function syncSearchInputs(val) {
+            state.searchQuery = val;
+            ['global-search-input', 'mobile-search-input', 'journal-filter-input'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.value !== val) el.value = val;
+            });
+            renderArticlesGrid();
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderCapacityBar();
+            renderFeaturedSpotlight();
+            renderCategoryPills();
+            renderArticlesGrid();
+
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-nav').classList.toggle('hidden');
+            });
+
+            ['global-search-input', 'mobile-search-input', 'journal-filter-input'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', (e) => syncSearchInputs(e.target.value));
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeArticleReader();
+                    closeTrialModal();
+                }
+            });
+
+            document.getElementById('article-reader-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'article-reader-modal') closeArticleReader();
+            });
+
+            document.getElementById('trial-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'trial-modal') closeTrialModal();
+            });
+        });
+    </script>
+</body>
+</html>

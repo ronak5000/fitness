@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VANGUARD ATHLETIC | Programs & Training Tracks</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            canvas: '#F8FAFC',
+                            surface: '#FFFFFF',
+                            subtle: '#F1F5F9',
+                            border: '#E2E8F0',
+                            ink: '#0F172A',
+                            secondary: '#475569',
+                            muted: '#64748B',
+                            royal: '#1D4ED8',
+                            teal: '#0F766E',
+                            emerald: '#059669',
+                            urgent: '#DC2626',
+                            amber: '#D97706',
+                            coral: '#EA580C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Enforce tabular figures for metrics, weekly frequencies, durations, and timestamps */
+        .tabular-nums-data {
+            font-variant-numeric: tabular-nums;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-brand-canvas text-brand-ink font-sans antialiased selection:bg-brand-royal selection:text-white">
+
+    <!-- ==================== 1. TOP UTILITY & LIVE CLUB CAPACITY BAR ==================== -->
+    <div class="bg-brand-surface border-b border-brand-border text-xs tabular-nums-data">
+        <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+            <!-- Zone Capacity Pills & Live Refresh -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 xl:pb-0">
+                <span class="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-brand-teal bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-brand-teal animate-pulse"></span>
+                    LIVE FLOOR CAPACITY
+                </span>
+
+                <div id="capacity-zones-container" class="flex items-center gap-2 shrink-0">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <button type="button" onclick="refreshZoneCapacity()" title="Refresh Live Sensor Telemetry"
+                    class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-subtle hover:bg-blue-50 border border-brand-border hover:border-blue-200 text-[11px] font-bold text-brand-secondary hover:text-brand-royal transition cursor-pointer">
+                    <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                    <span id="capacity-last-sync">Synced just now</span>
+                </button>
+            </div>
+
+            <!-- Club Hours & Quick Trial Trigger -->
+            <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3 text-[11px] text-brand-secondary">
+                <span class="inline-flex items-center gap-1.5 font-semibold">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-royal"></i>
+                    <span>Mon–Sat 05:00–22:30 • Sun 06:30–20:00</span>
+                </span>
+                <button type="button" onclick="openBookingModal()"
+                    class="inline-flex items-center gap-1 font-extrabold text-brand-royal hover:underline cursor-pointer">
+                    <span>Book Trial Pass</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. STICKY NAVIGATION HEADER ==================== -->
+    <header class="bg-brand-surface/95 backdrop-blur-md border-b border-brand-border sticky top-0 z-40 shadow-2xs">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+            <!-- Geometric Brand Emblem + VANGUARD ATHLETIC Wordmark -->
+            <div class="flex items-center gap-6 lg:gap-7 shrink-0">
+                <a href="index.html" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-royal to-blue-800 flex items-center justify-center shadow-md shadow-blue-600/20 group-hover:scale-105 transition" aria-hidden="true">
+                        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 5l8 14 8-14"></path>
+                            <path d="M8.5 5L12 11l3.5-6"></path>
+                        </svg>
+                    </div>
+                    <div class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-brand-ink leading-none">
+                        VANGUARD <span class="text-brand-royal">ATHLETIC</span>
+                    </div>
+                </a>
+
+                <!-- Primary Multi-Page Navigation -->
+                <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+                    <a href="index.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-brand-secondary hover:text-brand-ink hover:bg-brand-subtle transition">Home</a>
+                    <a href="schedule.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-brand-secondary hover:text-brand-ink hover:bg-brand-subtle transition">Schedule</a>
+                    <a href="programs.html" aria-current="page" class="px-3 py-2 rounded-lg text-sm font-bold text-brand-royal bg-blue-50 transition">Programs</a>
+                    <a href="coaches.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-brand-secondary hover:text-brand-ink hover:bg-brand-subtle transition">Coaches</a>
+                    <a href="membership.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-brand-secondary hover:text-brand-ink hover:bg-brand-subtle transition">Membership</a>
+                    <a href="auth.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-brand-secondary hover:text-brand-ink hover:bg-brand-subtle transition">Member Portal</a>
+                </nav>
+            </div>
+
+            <!-- Right Controls: Live Search, Start Free Trial CTA, Mobile Menu -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="relative hidden sm:block">
+                    <i data-lucide="search" class="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input id="global-search-input" type="search" placeholder="Search tracks, goals, gear..."
+                        class="bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-full pl-9 pr-4 py-1.5 text-xs text-brand-ink placeholder:text-brand-muted w-44 md:w-56 xl:w-64 transition">
+                </div>
+
+                <button type="button" onclick="openBookingModal()"
+                    class="bg-brand-royal hover:bg-blue-800 text-white text-xs font-bold px-4 py-2 rounded-full shadow-xs transition cursor-pointer shrink-0">
+                    Start Free Trial
+                </button>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu"
+                    class="lg:hidden p-2 rounded-lg bg-brand-subtle border border-brand-border text-brand-ink hover:bg-slate-200 cursor-pointer">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-nav" class="hidden lg:hidden bg-brand-surface border-t border-brand-border px-4 py-3 space-y-3 shadow-lg">
+            <input id="mobile-search-input" type="search" placeholder="Search tracks, goals, gear..."
+                class="w-full bg-brand-subtle border border-brand-border rounded-xl px-3.5 py-2 text-xs text-brand-ink">
+            <div class="grid grid-cols-3 gap-2 text-center text-xs font-semibold">
+                <a href="index.html" onclick="closeMobileMenu()" class="bg-brand-subtle text-brand-ink py-2 rounded-lg">Home</a>
+                <a href="schedule.html" onclick="closeMobileMenu()" class="bg-brand-subtle text-brand-ink py-2 rounded-lg">Schedule</a>
+                <a href="programs.html" onclick="closeMobileMenu()" class="bg-blue-50 border border-blue-200 text-brand-royal font-bold py-2 rounded-lg">Programs</a>
+                <a href="coaches.html" onclick="closeMobileMenu()" class="bg-brand-subtle text-brand-ink py-2 rounded-lg">Coaches</a>
+                <a href="membership.html" onclick="closeMobileMenu()" class="bg-brand-subtle text-brand-ink py-2 rounded-lg">Membership</a>
+                <a href="auth.html" onclick="closeMobileMenu()" class="bg-brand-subtle text-brand-ink py-2 rounded-lg">Member Portal</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <main class="max-w-7xl mx-auto px-4 py-7 space-y-10">
+
+        <!-- ==================== 3. EDITORIAL HERO & PROGRAM OVERVIEW METRICS ==================== -->
+        <section class="bg-brand-surface border border-brand-border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 tabular-nums-data">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center border-b border-brand-border pb-6">
+                <div class="lg:col-span-8 space-y-2.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-brand-royal bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+                            <i data-lucide="layers" class="w-3 h-3"></i>
+                            PERIODIZED TRAINING TRACKS
+                        </span>
+                        <span class="text-xs font-bold text-brand-teal">Cycle 04 • Winter Strength & Engine Block</span>
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-brand-ink tracking-tight leading-tight">
+                        Structured Programs Built for Measurable Progression
+                    </h1>
+                    <p class="text-xs sm:text-sm text-brand-secondary max-w-2xl leading-relaxed">
+                        Every Vanguard Athletic track pairs progressive overload with targeted energy-system and joint-resilience work. Filter tracks by discipline or level, inspect weekly blueprints, and compare two programs side by side.
+                    </p>
+                </div>
+
+                <!-- Hero Action Cluster -->
+                <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-2.5 lg:items-stretch">
+                    <button type="button" onclick="openBookingModal()"
+                        class="bg-brand-royal hover:bg-blue-800 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-xs transition cursor-pointer inline-flex items-center justify-center gap-2">
+                        <i data-lucide="ticket" class="w-4 h-4"></i>
+                        <span>Start Free Trial Pass</span>
+                    </button>
+                    <a href="schedule.html"
+                        class="bg-brand-subtle hover:bg-slate-200 border border-brand-border text-brand-ink font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition inline-flex items-center justify-center gap-2">
+                        <i data-lucide="calendar" class="w-4 h-4 text-brand-teal"></i>
+                        <span>Browse Live Class Schedule</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3 Key Program Overview Metrics -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-brand-canvas border border-brand-border rounded-xl p-4 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 text-brand-royal flex items-center justify-center shrink-0">
+                        <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-xl sm:text-2xl text-brand-ink">45+ Weekly Classes</div>
+                        <div class="text-xs text-brand-secondary font-medium">Morning, midday & evening waves</div>
+                    </div>
+                </div>
+
+                <div class="bg-brand-canvas border border-brand-border rounded-xl p-4 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 text-brand-teal flex items-center justify-center shrink-0">
+                        <i data-lucide="users" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-xl sm:text-2xl text-brand-ink">1:8 Small-Group Ratio</div>
+                        <div class="text-xs text-brand-secondary font-medium">Hands-on form & load feedback</div>
+                    </div>
+                </div>
+
+                <div class="bg-brand-canvas border border-brand-border rounded-xl p-4 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-brand-emerald flex items-center justify-center shrink-0">
+                        <i data-lucide="trending-up" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-xl sm:text-2xl text-brand-ink">12-Week Periodized Cycles</div>
+                        <div class="text-xs text-brand-secondary font-medium">Foundation, build & deload waves</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Filters: Disciplines + Experience Level / Goal -->
+            <div class="space-y-4 pt-1">
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between text-[11px] font-bold text-brand-muted">
+                        <span class="uppercase tracking-wider">Filter by Discipline</span>
+                        <span id="programs-count-label" class="text-brand-ink">6 programs shown</span>
+                    </div>
+                    <div id="discipline-filters-container" class="flex items-center gap-2 overflow-x-auto pb-1">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-3 border-t border-brand-border">
+                    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+                        <span class="text-[11px] font-bold text-brand-muted mr-1 shrink-0">Level / Goal:</span>
+                        <button type="button" onclick="setLevelGoalFilter('ALL')" data-lg-filter="ALL"
+                            class="lg-pill bg-brand-ink text-white text-xs font-bold px-3 py-1.5 rounded-full transition cursor-pointer shrink-0">All Levels</button>
+                        <button type="button" onclick="setLevelGoalFilter('FOUNDATION')" data-lg-filter="FOUNDATION"
+                            class="lg-pill bg-brand-subtle border border-brand-border hover:bg-slate-200 text-brand-secondary text-xs font-semibold px-3 py-1.5 rounded-full transition cursor-pointer shrink-0">Foundation / All-Levels</button>
+                        <button type="button" onclick="setLevelGoalFilter('STRENGTH_HYPERTROPHY')" data-lg-filter="STRENGTH_HYPERTROPHY"
+                            class="lg-pill bg-brand-subtle border border-brand-border hover:bg-slate-200 text-brand-secondary text-xs font-semibold px-3 py-1.5 rounded-full transition cursor-pointer shrink-0">Strength & Hypertrophy</button>
+                        <button type="button" onclick="setLevelGoalFilter('ENGINE_CONDITIONING')" data-lg-filter="ENGINE_CONDITIONING"
+                            class="lg-pill bg-brand-subtle border border-brand-border hover:bg-slate-200 text-brand-secondary text-xs font-semibold px-3 py-1.5 rounded-full transition cursor-pointer shrink-0">Engine & Conditioning</button>
+                        <button type="button" onclick="setLevelGoalFilter('MOBILITY_LONGEVITY')" data-lg-filter="MOBILITY_LONGEVITY"
+                            class="lg-pill bg-brand-subtle border border-brand-border hover:bg-slate-200 text-brand-secondary text-xs font-semibold px-3 py-1.5 rounded-full transition cursor-pointer shrink-0">Mobility & Longevity</button>
+                    </div>
+
+                    <button type="button" onclick="resetProgramFilters()"
+                        class="self-start md:self-auto px-3 py-1.5 rounded-xl text-xs font-bold text-brand-secondary hover:text-brand-royal hover:bg-blue-50 transition cursor-pointer">
+                        Reset Filters
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. SIDE-BY-SIDE TRACK COMPARISON PANEL ==================== -->
+        <section id="comparison-section" class="bg-brand-surface border border-brand-border rounded-2xl p-5 sm:p-7 shadow-sm space-y-5 tabular-nums-data" aria-label="Side-by-Side Program Comparison">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-border pb-4">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-teal">TRACK COMPARISON</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-brand-ink mt-0.5">
+                        Side-by-Side Track Comparison
+                    </h2>
+                    <p class="text-xs text-brand-secondary mt-0.5">
+                        Select any two programs below using “Compare Track” to contrast weekly volume, primary focus, coaching style, and ideal member profile.
+                    </p>
+                </div>
+                <span id="compare-selection-pill" class="self-start sm:self-auto bg-teal-50 border border-teal-200 text-brand-teal text-xs font-extrabold px-3 py-1 rounded-full">
+                    2 Tracks Selected
+                </span>
+            </div>
+
+            <div id="comparison-grid-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== 5. FILTERABLE TRAINING PROGRAMS CATALOG ==================== -->
+        <section class="space-y-4 tabular-nums-data" aria-label="Training Programs Catalog">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <h2 id="catalog-heading" class="font-display text-xl sm:text-2xl font-bold text-brand-ink">
+                    All Training Programs
+                </h2>
+                <span id="catalog-filter-summary" class="text-xs font-semibold text-brand-muted">
+                    Showing all disciplines & levels
+                </span>
+            </div>
+
+            <div id="programs-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== 6. STRUCTURED 12-WEEK PROGRESSION & WEEKLY BLUEPRINT ==================== -->
+        <section class="bg-brand-surface border border-brand-border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 tabular-nums-data" aria-label="12-Week Periodization Blueprint">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-brand-border pb-4">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-royal">PROGRESSION ARCHITECTURE</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-brand-ink mt-0.5">
+                        How a 12-Week Training Block Cycles
+                    </h2>
+                    <p class="text-xs sm:text-sm text-brand-secondary mt-1 max-w-2xl">
+                        Rather than random daily workouts, every cycle paces volume, intensity, and joint recovery across three structured phases so strength and conditioning climb without burnout.
+                    </p>
+                </div>
+                <a href="schedule.html" class="text-xs font-extrabold text-brand-royal hover:underline inline-flex items-center gap-1 shrink-0">
+                    <span>See This Week's Sessions</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+
+            <!-- 3 Cycle Phases -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-brand-canvas border border-brand-border rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-teal bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                            Weeks 1 – 4
+                        </span>
+                        <span class="text-xs font-bold text-brand-secondary">RPE 6.5 – 7.5</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-brand-ink">Phase 1: Foundation & Tissue Prep</h3>
+                    <p class="text-xs text-brand-secondary leading-relaxed">
+                        Establishes movement quality, tendon resilience, and aerobic base. Moderate loads and tempo control build work capacity before pushing peak output.
+                    </p>
+                    <ul class="space-y-1.5 text-xs font-medium text-brand-ink pt-1">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-teal shrink-0"></i><span>Baseline strength & movement screen</span></li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-teal shrink-0"></i><span>3×10–12 technical compound & accessory sets</span></li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-teal shrink-0"></i><span>Zone 2 aerobic & joint-capsule priming</span></li>
+                    </ul>
+                </div>
+
+                <div class="bg-brand-canvas border border-brand-border rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-royal bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+                            Weeks 5 – 8
+                        </span>
+                        <span class="text-xs font-bold text-brand-secondary">RPE 7.5 – 8.5</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-brand-ink">Phase 2: Accumulation & Volume Build</h3>
+                    <p class="text-xs text-brand-secondary leading-relaxed">
+                        Progressively increases weekly barbell load, hypertrophy density, or threshold interval duration while tracking readiness and recovery scores.
+                    </p>
+                    <ul class="space-y-1.5 text-xs font-medium text-brand-ink pt-1">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-royal shrink-0"></i><span>4×6–8 progressive main lift waves</span></li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-royal shrink-0"></i><span>Higher sled, erg & turf repeat density</span></li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-royal shrink-0"></i><span>Targeted contrast & mobility pairings</span></li>
+                    </ul>
+                </div>
+
+                <div class="bg-brand-canvas border border-brand-border rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-emerald bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                            Weeks 9 – 12
+                        </span>
+                        <span class="text-xs font-bold text-brand-secondary">Peak Wk 11 • Deload Wk 12</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-brand-ink">Phase 3: Peak Output & Deload</h3>
+                    <p class="text-xs text-brand-secondary leading-relaxed">
+                        Shifts toward heavier force expression or crisp conditioning benchmarks in Weeks 9–11, followed by a structured Week 12 deload to supercompensate.
+                    </p>
+                    <ul class="space-y-1.5 text-xs font-medium text-brand-ink pt-1">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-emerald shrink-0"></i><span>Heavy top sets & benchmark test metrics</span></li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-emerald shrink-0"></i><span>50% volume taper during Week 12 deload</span></li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-emerald shrink-0"></i><span>Goal check-in for next 12-week cycle</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Sample Weekly Rhythm Strip -->
+            <div class="bg-brand-subtle/70 border border-brand-border rounded-2xl p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-brand-ink">
+                        Sample Hybrid Weekly Rhythm (4 Sessions / Week)
+                    </span>
+                    <span class="text-[11px] font-semibold text-brand-secondary">Adaptable to 2, 3, or 5 days</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    <div class="bg-brand-surface border border-brand-border rounded-xl p-3">
+                        <div class="font-extrabold text-brand-royal">Day 1 • Lower Force</div>
+                        <div class="text-brand-ink font-semibold mt-0.5">Squat / Hinge + Unilateral + Core</div>
+                    </div>
+                    <div class="bg-brand-surface border border-brand-border rounded-xl p-3">
+                        <div class="font-extrabold text-brand-coral">Day 2 • Turf Engine</div>
+                        <div class="text-brand-ink font-semibold mt-0.5">Sled Drive + Erg Intervals + Carry</div>
+                    </div>
+                    <div class="bg-brand-surface border border-brand-border rounded-xl p-3">
+                        <div class="font-extrabold text-brand-royal">Day 3 • Upper Strength</div>
+                        <div class="text-brand-ink font-semibold mt-0.5">Press / Pull + Row + Shoulder Stability</div>
+                    </div>
+                    <div class="bg-brand-surface border border-brand-border rounded-xl p-3">
+                        <div class="font-extrabold text-brand-teal">Day 4 • Aerobic & Recovery</div>
+                        <div class="text-brand-ink font-semibold mt-0.5">Zone 2 Conditioning + Mobility & Sauna</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. INTERACTIVE FAQ ACCORDION ==================== -->
+        <section class="bg-brand-surface border border-brand-border rounded-2xl p-6 sm:p-8 shadow-sm space-y-5" aria-label="Program Frequently Asked Questions">
+            <div class="border-b border-brand-border pb-4">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-teal">PROGRAM GUIDE</span>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-brand-ink mt-0.5">
+                    Frequently Asked Questions
+                </h2>
+            </div>
+
+            <div id="faq-accordion-container" class="divide-y divide-brand-border">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 8. DAYLIGHT MULTI-COLUMN FOOTER ==================== -->
+    <footer class="bg-brand-surface border-t border-brand-border mt-16">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-brand-border">
+
+                <!-- Brand & Club Location -->
+                <div class="lg:col-span-4 space-y-3.5">
+                    <a href="index.html" class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-brand-royal flex items-center justify-center text-white">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 5l8 14 8-14"></path>
+                                <path d="M8.5 5L12 11l3.5-6"></path>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-lg text-brand-ink">VANGUARD <span class="text-brand-royal">ATHLETIC</span></span>
+                    </a>
+                    <p class="text-xs text-brand-secondary leading-relaxed">
+                        Evidence-based strength training, athletic conditioning, and contrast recovery in a bright, focused training environment.
+                    </p>
+                    <div class="text-xs text-brand-ink space-y-1.5 pt-1 tabular-nums-data">
+                        <div class="flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-brand-royal shrink-0 mt-0.5"></i>
+                            <span>410 Foundry Way, Performance District • Member Parking Included</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-brand-teal shrink-0"></i>
+                            <span>Mon–Sat: 05:00–22:30 • Sun: 06:30–20:00</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-brand-muted shrink-0"></i>
+                            <span>concierge@vanguardathletic.example</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Club Pages -->
+                <div class="lg:col-span-2 space-y-2.5 text-xs">
+                    <h4 class="font-extrabold text-brand-ink uppercase tracking-wider mb-3">Club Pages</h4>
+                    <ul class="space-y-2 text-brand-secondary font-medium">
+                        <li><a href="index.html" class="hover:text-brand-royal transition">Home Front Page</a></li>
+                        <li><a href="schedule.html" class="hover:text-brand-royal transition">Class Schedule</a></li>
+                        <li><a href="programs.html" class="text-brand-royal font-bold">Training Programs</a></li>
+                        <li><a href="coaches.html" class="hover:text-brand-royal transition">Coaching Staff</a></li>
+                        <li><a href="membership.html" class="hover:text-brand-royal transition">Membership & Recovery</a></li>
+                        <li><a href="auth.html" class="hover:text-brand-royal transition">Member Portal</a></li>
+                    </ul>
+                </div>
+
+                <!-- Disciplines -->
+                <div class="lg:col-span-2 space-y-2.5 text-xs">
+                    <h4 class="font-extrabold text-brand-ink uppercase tracking-wider mb-3">Disciplines</h4>
+                    <ul class="space-y-2 text-brand-secondary font-medium">
+                        <li><button type="button" onclick="setDisciplineFilter('STRENGTH_BARBELL')" class="hover:text-brand-royal transition cursor-pointer text-left">Strength & Barbell</button></li>
+                        <li><button type="button" onclick="setDisciplineFilter('METCON_TURF')" class="hover:text-brand-royal transition cursor-pointer text-left">Metcon & Turf</button></li>
+                        <li><button type="button" onclick="setDisciplineFilter('MOBILITY_RECOVERY')" class="hover:text-brand-royal transition cursor-pointer text-left">Mobility & Recovery</button></li>
+                        <li><button type="button" onclick="setDisciplineFilter('ATHLETIC_ENGINE')" class="hover:text-brand-royal transition cursor-pointer text-left">Athletic Engine</button></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Dispatch -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="font-extrabold text-brand-ink text-xs uppercase tracking-wider">Performance Dispatch</h4>
+                    <p class="text-xs text-brand-secondary">
+                        Receive weekly training block notes, open trial windows, and recovery protocols.
+                    </p>
+                    <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="space-y-2.5">
+                        <div class="flex gap-2">
+                            <input id="newsletter-email" type="email" required placeholder="Enter your email address"
+                                class="flex-1 bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-xl px-3.5 py-2 text-xs text-brand-ink">
+                            <button type="submit" class="bg-brand-royal hover:bg-blue-800 text-white font-bold text-xs px-4 py-2 rounded-xl transition shrink-0 cursor-pointer">
+                                Join List
+                            </button>
+                        </div>
+                        <p id="newsletter-feedback" class="hidden text-xs font-bold text-brand-teal"></p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-brand-muted tabular-nums-data">
+                <p>© 2026 Vanguard Athletic Club. All rights reserved.</p>
+                <div class="flex gap-5 font-medium">
+                    <a href="membership.html" class="hover:text-brand-ink">Membership Terms</a>
+                    <a href="schedule.html" class="hover:text-brand-ink">Booking Policy</a>
+                    <a href="auth.html" class="hover:text-brand-ink">Member Access</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SAMPLE WEEK & BLUEPRINT MODAL ==================== -->
+    <div id="blueprint-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="blueprint-modal-title">
+        <div class="bg-brand-surface border border-brand-border rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl space-y-5 tabular-nums-data">
+            <div class="flex items-start justify-between gap-3 border-b border-brand-border pb-3.5">
+                <div>
+                    <span id="blueprint-modal-discipline" class="text-[10px] font-extrabold uppercase tracking-wider text-brand-royal">PROGRAM BLUEPRINT</span>
+                    <h3 id="blueprint-modal-title" class="font-display font-bold text-xl text-brand-ink mt-0.5">Sample Week Blueprint</h3>
+                </div>
+                <button type="button" onclick="closeBlueprintModal()" aria-label="Close Blueprint Modal"
+                    class="p-1.5 rounded-lg bg-brand-subtle hover:bg-slate-200 text-brand-ink transition cursor-pointer shrink-0">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <p id="blueprint-modal-summary" class="text-xs sm:text-sm text-brand-secondary leading-relaxed"></p>
+
+            <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="bg-brand-canvas border border-brand-border rounded-xl p-3">
+                    <div class="text-[10px] font-extrabold uppercase text-brand-muted">Weekly Volume</div>
+                    <div id="blueprint-modal-freq" class="font-display font-extrabold text-sm sm:text-base text-brand-ink mt-0.5"></div>
+                </div>
+                <div class="bg-brand-canvas border border-brand-border rounded-xl p-3">
+                    <div class="text-[10px] font-extrabold uppercase text-brand-muted">Session Length</div>
+                    <div id="blueprint-modal-duration" class="font-display font-extrabold text-sm sm:text-base text-brand-royal mt-0.5"></div>
+                </div>
+                <div class="bg-brand-canvas border border-brand-border rounded-xl p-3">
+                    <div class="text-[10px] font-extrabold uppercase text-brand-muted">Primary Zone</div>
+                    <div id="blueprint-modal-zone" class="font-display font-extrabold text-sm sm:text-base text-brand-teal mt-0.5"></div>
+                </div>
+            </div>
+
+            <div class="space-y-2.5">
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-ink">Sample Training Week</h4>
+                <div id="blueprint-sample-week-list" class="space-y-2">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <div class="pt-3 border-t border-brand-border flex flex-col sm:flex-row items-center justify-between gap-2.5">
+                <a id="blueprint-schedule-link" href="schedule.html"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-subtle hover:bg-slate-200 border border-brand-border text-xs font-bold text-brand-ink transition">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-royal"></i>
+                    <span>Book Matching Class on Schedule</span>
+                </a>
+                <button type="button" id="blueprint-trial-btn"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-brand-royal hover:bg-blue-800 text-white text-xs font-bold transition cursor-pointer">
+                    <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
+                    <span>Start Trial for This Track</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TRIAL PASS BOOKING MODAL ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+        <div class="bg-brand-surface border border-brand-border rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-brand-border pb-3">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-royal">VANGUARD ATHLETIC</span>
+                    <h3 id="booking-modal-title" class="font-display font-bold text-lg text-brand-ink">Start Your Free Trial Pass</h3>
+                </div>
+                <button type="button" onclick="closeBookingModal()" aria-label="Close Booking Modal"
+                    class="p-1.5 rounded-lg bg-brand-subtle hover:bg-slate-200 text-brand-ink transition cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <p class="text-xs text-brand-secondary">
+                Includes one coached session aligned to your chosen program track, movement check-in, and full club access.
+            </p>
+
+            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-3.5 text-xs">
+                <div>
+                    <label for="trial-name" class="block font-bold text-brand-ink mb-1">Full Name</label>
+                    <input id="trial-name" type="text" required placeholder="Rohan Deshmukh"
+                        class="w-full bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-xl px-3.5 py-2 text-brand-ink">
+                </div>
+
+                <div>
+                    <label for="trial-email" class="block font-bold text-brand-ink mb-1">Email Address</label>
+                    <input id="trial-email" type="email" required placeholder="rohan@example.com"
+                        class="w-full bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-xl px-3.5 py-2 text-brand-ink">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="trial-discipline" class="block font-bold text-brand-ink mb-1">Preferred Program Track</label>
+                        <select id="trial-discipline" class="w-full bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-xl px-3 py-2 font-bold text-brand-ink cursor-pointer">
+                            <option value="Strength & Barbell">Strength & Barbell</option>
+                            <option value="Metcon & Turf">Metcon & Turf</option>
+                            <option value="Mobility & Recovery">Mobility & Recovery</option>
+                            <option value="Athletic Engine">Athletic Engine</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="trial-window" class="block font-bold text-brand-ink mb-1">Time Window</label>
+                        <select id="trial-window" class="w-full bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-xl px-3 py-2 font-semibold text-brand-ink cursor-pointer">
+                            <option value="Morning (05:00–11:59)">Morning (05:00–11:59)</option>
+                            <option value="Midday (12:00–16:59)">Midday (12:00–16:59)</option>
+                            <option value="Evening (17:00–22:30)">Evening (17:00–22:30)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-brand-royal hover:bg-blue-800 text-white font-bold text-xs sm:text-sm py-3 rounded-xl shadow-sm transition cursor-pointer">
+                    Confirm Trial Pass
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-banner" role="status" aria-live="polite"
+        class="fixed bottom-5 right-5 z-50 hidden bg-brand-ink text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 max-w-sm tabular-nums-data">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0"></i>
+        <span id="toast-text">Action updated</span>
+    </div>
+
+    <!-- ==================== VANILLA JAVASCRIPT APPLICATION ==================== -->
+    <script>
+        const capacityZones = [
+            { id: 'strength', name: 'Strength Floor', pct: 64, status: 'Moderate' },
+            { id: 'turf', name: 'Conditioning Turf', pct: 42, status: 'Open' },
+            { id: 'recovery', name: 'Recovery & Sauna', pct: 79, status: 'Filling Fast' }
+        ];
+
+        const disciplinesMeta = [
+            { key: 'ALL', label: 'All Disciplines' },
+            { key: 'STRENGTH_BARBELL', label: 'Strength & Barbell' },
+            { key: 'METCON_TURF', label: 'Metcon & Turf' },
+            { key: 'MOBILITY_RECOVERY', label: 'Mobility & Recovery' },
+            { key: 'ATHLETIC_ENGINE', label: 'Athletic Engine' }
+        ];
+
+        const programsCatalog = [
+            {
+                id: 'iron-foundation',
+                discipline: 'STRENGTH_BARBELL',
+                disciplineLabel: 'Strength & Barbell',
+                levelGoal: 'STRENGTH_HYPERTROPHY',
+                levelLabel: 'All Levels • Strength & Hypertrophy',
+                title: 'Barbell Force & Hypertrophy Track',
+                weeklySessions: '3–4× / week',
+                durationMins: 60,
+                zone: 'Platform Hall A',
+                equipment: 'Olympic Barbells, Competition Plates, Racks & Dumbbells',
+                intensityLabel: 'High (RPE 7.5–8.5)',
+                coachingStyle: 'Technical cueing, velocity/RPE tracking & structured accessory waves',
+                targetGoal: 'Increase compound barbell strength and lean muscle mass',
+                idealMember: 'Lifters wanting progressive squat, press, and pull numbers with clear weekly targets',
+                progressionSummary: 'Cycles 3-week load waves into a Week 4 deload across squat, bench/overhead press, deadlift, and upper/lower hypertrophy pairings.',
+                sampleWeek: [
+                    { day: 'Mon', focus: 'Squat & Quad Strength', detail: 'Back squat 4×6, Romanian deadlift 3×8, split squat & core stability' },
+                    { day: 'Wed', focus: 'Horizontal/Vertical Press', detail: 'Barbell bench or incline press 4×6, weighted pull/row 4×8, delt & tricep work' },
+                    { day: 'Fri', focus: 'Posterior Chain & Power', detail: 'Trap or conventional deadlift 3×5, hip thrust 3×10, sled drag & back extensions' }
+                ]
+            },
+            {
+                id: 'turf-metcon-engine',
+                discipline: 'METCON_TURF',
+                disciplineLabel: 'Metcon & Turf',
+                levelGoal: 'ENGINE_CONDITIONING',
+                levelLabel: 'Intermediate • Metcon & Work Capacity',
+                title: 'Turf Metcon & Sprint Conditioning',
+                weeklySessions: '3–5× / week',
+                durationMins: 50,
+                zone: '40m Sprint Turf',
+                equipment: 'Prowler Sleds, Ski/Row/Bike Ergs, Kettlebells & Sandbags',
+                intensityLabel: 'Peak (Intervals & Repeats)',
+                coachingStyle: 'Pacing guidance, heart-rate & split-time accountability, scalable density',
+                targetGoal: 'Build anaerobic power, repeat sprint ability & high-output stamina',
+                idealMember: 'Athletes who enjoy fast-paced turf intervals, sleds, and measurable conditioning splits',
+                progressionSummary: 'Progresses work-to-rest ratios and sled/erg output targets every two weeks while preserving crisp movement mechanics.',
+                sampleWeek: [
+                    { day: 'Tue', focus: 'Alactic & Sprint Power', detail: '20m turf accelerations, heavy sled push 6×20m, kettlebell swings & core' },
+                    { day: 'Thu', focus: 'Mixed-Modal Threshold', detail: 'Ergometer intervals + sandbag carries + thruster/row density blocks' },
+                    { day: 'Sat', focus: 'Team Turf Relay', detail: 'Partner/small-group conditioning rotations with coached pacing checkpoints' }
+                ]
+            },
+            {
+                id: 'joint-longevity-reset',
+                discipline: 'MOBILITY_RECOVERY',
+                disciplineLabel: 'Mobility & Recovery',
+                levelGoal: 'MOBILITY_LONGEVITY',
+                levelLabel: 'All Levels • Joint Health & Recovery',
+                title: 'Articular Mobility & Contrast Recovery',
+                weeklySessions: '2–4× / week',
+                durationMins: 45,
+                zone: 'Recovery Studio & Contrast Suite',
+                equipment: 'Mobility Rings, Bands, Foam Rollers, Sauna & Cold Plunge',
+                intensityLabel: 'Low–Moderate (Restorative)',
+                coachingStyle: 'Calm, detail-oriented end-range control, breath cadence & recovery pacing',
+                targetGoal: 'Expand usable joint range, ease stiffness & accelerate autonomic recovery',
+                idealMember: 'Desk-bound professionals or heavy lifters needing dedicated hip, shoulder & thoracic care',
+                progressionSummary: 'Pairs progressive isometric end-range loading (PAILs/RAILs) with guided nasal breathing and contrast thermal blocks.',
+                sampleWeek: [
+                    { day: 'Mon', focus: 'Spine & Hip Decompression', detail: 'Thoracic rotation, 90/90 hip capsules, breathing down-regulation' },
+                    { day: 'Wed', focus: 'Contrast Thermal Circuit', detail: 'Sauna heat block + cold plunge intervals + gentle joint flow' },
+                    { day: 'Sun', focus: 'Full-Body Reset', detail: 'Ankle, hip & shoulder CARs, low-tension flow & mobility prep for Monday' }
+                ]
+            },
+            {
+                id: 'aerobic-threshold-lab',
+                discipline: 'ATHLETIC_ENGINE',
+                disciplineLabel: 'Athletic Engine',
+                levelGoal: 'ENGINE_CONDITIONING',
+                levelLabel: 'All Levels • Aerobic Base & VO2',
+                title: 'Aerobic Base & Threshold Engine',
+                weeklySessions: '2–4× / week',
+                durationMins: 50,
+                zone: 'Conditioning Turf',
+                equipment: 'Concept2 Rowers, SkiErgs, Air Bikes & Turf Pacing Lanes',
+                intensityLabel: 'Moderate–High (Zone 2 to VO2)',
+                coachingStyle: 'Cadence & split-pace coaching with clear effort zones so you never over-cook',
+                targetGoal: 'Raise aerobic ceiling, lower resting/submaximal heart rate & sustain steady output',
+                idealMember: 'Endurance and hybrid athletes building unshakeable engine efficiency without joint pound',
+                progressionSummary: 'Alternates steady aerobic tempo blocks with structured threshold/VO2 intervals and 2000m/20-min benchmark checks.',
+                sampleWeek: [
+                    { day: 'Tue', focus: 'Aerobic Base & Cadence', detail: '40 min steady ergonomic/turf progression with cadence & posture cues' },
+                    { day: 'Wed', focus: 'Engine & Core Stability', detail: 'Tempo intervals, anti-rotation trunk work & controlled breathing' },
+                    { day: 'Sun', focus: 'Low-Impact Aerobic Prep', detail: 'Smooth steady-state conditioning to prime recovery for the week ahead' }
+                ]
+            },
+            {
+                id: 'first-90-foundations',
+                discipline: 'STRENGTH_BARBELL',
+                disciplineLabel: 'Strength & Barbell',
+                levelGoal: 'FOUNDATION',
+                levelLabel: 'Beginner–All Levels • Movement Foundations',
+                title: 'Foundations Strength & Movement',
+                weeklySessions: '3× / week',
+                durationMins: 55,
+                zone: 'Platform Hall B',
+                equipment: 'Technique Barbells, Kettlebells, Dumbbells & Safety Squat Bars',
+                intensityLabel: 'Foundation (Controlled Tempo)',
+                coachingStyle: 'Patient, step-by-step pattern mastery with individualized load selection',
+                targetGoal: 'Master core human movement patterns—squat, hinge, push, pull, carry & brace',
+                idealMember: 'Newcomers to structured barbell training or returning members rebuilding consistency',
+                progressionSummary: 'Focuses on tempo control, balance, and confident load progression over 12 weeks before advancing to peak lifting blocks.',
+                sampleWeek: [
+                    { day: 'Mon', focus: 'Squat, Push & Brace', detail: 'Goblet/box squat progressions, dumbbell/barbell press & dead-bug core' },
+                    { day: 'Wed', focus: 'Hinge, Pull & Carry', detail: 'RDL/trap-bar hinge mechanics, supported rows & farmer carries' },
+                    { day: 'Fri', focus: 'Full-Body Integration', detail: 'Combined movement patterns, step-ups & low-impact conditioning finisher' }
+                ]
+            },
+            {
+                id: 'agility-explosive-power',
+                discipline: 'ATHLETIC_ENGINE',
+                disciplineLabel: 'Athletic Engine',
+                levelGoal: 'FOUNDATION',
+                levelLabel: 'All Levels • Speed, Agility & Plyos',
+                title: 'Athletic Agility & Explosive Power',
+                weeklySessions: '2–3× / week',
+                durationMins: 55,
+                zone: '40m Sprint Turf',
+                equipment: 'Agility Hurdles, Cones, Medicine Balls, Plyo Boxes & Sleds',
+                intensityLabel: 'Moderate–Peak (Speed & Elasticity)',
+                coachingStyle: 'Sharp deceleration & landing mechanics paired with energetic group pacing',
+                targetGoal: 'Improve first-step acceleration, change of direction, vertical elasticity & coordination',
+                idealMember: 'Field/court athletes and active members wanting sharper reflexes and springier movement',
+                progressionSummary: 'Progresses from bilateral landing mechanics and deceleration control to multi-planar agility and explosive medicine-ball/plyo work.',
+                sampleWeek: [
+                    { day: 'Wed', focus: 'Agility & Plyo Power', detail: 'Deceleration drills, box/hurdle hops, rotational med-ball throws' },
+                    { day: 'Thu', focus: 'Lactate & Turf Repeats', detail: 'Short sprint/shuttle bursts with full recovery intervals for crisp speed' },
+                    { day: 'Sat', focus: 'Dynamic Athletic Flow', detail: 'Coordinate agility ladders, sled drives & core rotational stability' }
+                ]
+            }
+        ];
+
+        const faqItems = [
+            {
+                q: 'Can I mix classes from different programs on the same weekly schedule?',
+                a: 'Yes. Members commonly pair 2–3 Strength & Barbell or Foundations sessions per week with 1–2 Turf Metcon, Athletic Engine, or Mobility & Recovery sessions. Use the side-by-side comparison tool above to see how volume and intensity fit together.'
+            },
+            {
+                q: 'Do I need prior barbell or conditioning experience to start?',
+                a: 'No. Our Foundations Strength & Movement track and coaches scale every session to your current movement quality and fitness level. Every class is capped so coaches can adjust weights, tempos, and intervals safely.'
+            },
+            {
+                q: 'How are loads and paces scaled if I miss a week or travel?',
+                a: 'Coaches track your working blocks and give clear RPE (Rate of Perceived Exertion) and split targets rather than rigid ego numbers. Returning from a break, you simply pick up at the appropriate working load or interval pace for that day.'
+            },
+            {
+                q: 'What is included in a Free Trial Pass?',
+                a: 'A Free Trial Pass gives you one coached session aligned with your preferred discipline and time window, a brief movement and goal check-in with a coach, and a walkthrough of our strength floor, turf, and recovery zones.'
+            }
+        ];
+
+        const state = {
+            selectedZoneId: 'ALL',
+            discipline: 'ALL',
+            levelGoal: 'ALL',
+            searchQuery: '',
+            compareIds: ['iron-foundation', 'turf-metcon-engine'],
+            openFaqIndex: 0
+        };
+
+        function getProgramById(id) {
+            return programsCatalog.find(p => p.id === id);
+        }
+
+        function getDisciplineBadgeClass(discipline) {
+            switch (discipline) {
+                case 'STRENGTH_BARBELL':
+                    return 'bg-blue-50 text-brand-royal border-blue-200';
+                case 'METCON_TURF':
+                    return 'bg-orange-50 text-brand-coral border-orange-200';
+                case 'MOBILITY_RECOVERY':
+                    return 'bg-teal-50 text-brand-teal border-teal-200';
+                case 'ATHLETIC_ENGINE':
+                    return 'bg-amber-50 text-brand-amber border-amber-200';
+                default:
+                    return 'bg-brand-subtle text-brand-ink border-brand-border';
+            }
+        }
+
+        // --- 1. LIVE CAPACITY BAR ---
+        function renderCapacityBar() {
+            const container = document.getElementById('capacity-zones-container');
+            container.innerHTML = capacityZones.map(z => {
+                const isSelected = state.selectedZoneId === z.id;
+                let badgeTone = 'text-brand-teal bg-teal-50 border-teal-200';
+                if (z.pct >= 75) badgeTone = 'text-brand-urgent bg-red-50 border-red-200';
+                else if (z.pct >= 55) badgeTone = 'text-brand-royal bg-blue-50 border-blue-200';
+
+                return `
+                    <button type="button" onclick="toggleZoneFocus('${z.id}')" aria-pressed="${isSelected}"
+                        class="shrink-0 inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-bold transition cursor-pointer ${isSelected ? 'bg-brand-ink text-white border-brand-ink shadow-2xs' : 'bg-brand-subtle/80 hover:bg-brand-subtle text-brand-ink border-brand-border'}">
+                        <span>${z.name}:</span>
+                        <span class="font-extrabold ${isSelected ? 'text-teal-300' : ''}">${z.pct}%</span>
+                        <span class="hidden sm:inline text-[10px] px-1.5 py-0.2 rounded ${isSelected ? 'bg-white/15 text-white' : badgeTone}">${z.status}</span>
+                    </button>`;
+            }).join('');
+        }
+
+        function toggleZoneFocus(zoneId) {
+            state.selectedZoneId = state.selectedZoneId === zoneId ? 'ALL' : zoneId;
+            renderCapacityBar();
+            if (state.selectedZoneId !== 'ALL') {
+                const z = capacityZones.find(item => item.id === zoneId);
+                if (z) showToast(`${z.name} is at ${z.pct}% capacity (${z.status})`);
+            }
+        }
+
+        function refreshZoneCapacity() {
+            capacityZones.forEach(z => {
+                const delta = Math.floor(Math.random() * 11) - 5;
+                z.pct = Math.max(25, Math.min(92, z.pct + delta));
+                if (z.pct >= 78) z.status = 'Filling Fast';
+                else if (z.pct >= 52) z.status = 'Moderate';
+                else z.status = 'Open';
+            });
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('capacity-last-sync').textContent = `Synced ${hh}:${mm}:${ss}`;
+            renderCapacityBar();
+            showToast('Live zone capacity telemetry refreshed');
+        }
+
+        // --- 2. FILTERS & CATALOG RENDERING ---
+        function renderDisciplineFilters() {
+            const container = document.getElementById('discipline-filters-container');
+            container.innerHTML = disciplinesMeta.map(disc => {
+                const active = state.discipline === disc.key;
+                return `
+                    <button type="button" onclick="setDisciplineFilter('${disc.key}')" aria-pressed="${active}"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer shrink-0 ${active ? 'bg-brand-ink text-white' : 'bg-brand-canvas border border-brand-border hover:bg-brand-subtle text-brand-secondary hover:text-brand-ink'}">
+                        ${disc.label}
+                    </button>`;
+            }).join('');
+        }
+
+        function setDisciplineFilter(discKey) {
+            state.discipline = discKey;
+            renderDisciplineFilters();
+            renderProgramsCatalog();
+        }
+
+        function setLevelGoalFilter(lgKey) {
+            state.levelGoal = lgKey;
+            document.querySelectorAll('.lg-pill').forEach(btn => {
+                btn.className = btn.dataset.lgFilter === lgKey
+                    ? 'lg-pill bg-brand-ink text-white text-xs font-bold px-3 py-1.5 rounded-full transition cursor-pointer shrink-0'
+                    : 'lg-pill bg-brand-subtle border border-brand-border hover:bg-slate-200 text-brand-secondary text-xs font-semibold px-3 py-1.5 rounded-full transition cursor-pointer shrink-0';
+            });
+            renderProgramsCatalog();
+        }
+
+        function resetProgramFilters() {
+            state.discipline = 'ALL';
+            state.levelGoal = 'ALL';
+            state.searchQuery = '';
+            const gSearch = document.getElementById('global-search-input');
+            const mSearch = document.getElementById('mobile-search-input');
+            if (gSearch) gSearch.value = '';
+            if (mSearch) mSearch.value = '';
+
+            renderDisciplineFilters();
+            setLevelGoalFilter('ALL');
+            showToast('Program filters reset');
+        }
+
+        function matchesProgramFilters(prog) {
+            if (state.discipline !== 'ALL' && prog.discipline !== state.discipline) return false;
+            if (state.levelGoal !== 'ALL' && prog.levelGoal !== state.levelGoal) return false;
+
+            const q = state.searchQuery.trim().toLowerCase();
+            if (q) {
+                const haystack = `${prog.title} ${prog.disciplineLabel} ${prog.levelLabel} ${prog.zone} ${prog.equipment} ${prog.targetGoal}`.toLowerCase();
+                if (!haystack.includes(q)) return false;
+            }
+            return true;
+        }
+
+        function renderProgramsCatalog() {
+            const grid = document.getElementById('programs-catalog-grid');
+            const countLabel = document.getElementById('programs-count-label');
+            const summaryLabel = document.getElementById('catalog-filter-summary');
+
+            const filtered = programsCatalog.filter(matchesProgramFilters);
+            countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'program' : 'programs'} shown`;
+
+            const discLabel = disciplinesMeta.find(d => d.key === state.discipline)?.label || 'All Disciplines';
+            const notes = [discLabel];
+            if (state.levelGoal !== 'ALL') {
+                const activeBtn = document.querySelector(`.lg-pill[data-lg-filter="${state.levelGoal}"]`);
+                if (activeBtn) notes.push(activeBtn.textContent.trim());
+            }
+            if (state.searchQuery.trim()) notes.push(`"${state.searchQuery.trim()}"`);
+            summaryLabel.textContent = notes.join(' • ');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-brand-surface border border-brand-border rounded-2xl p-8 text-center space-y-3">
+                        <p class="text-sm font-bold text-brand-ink">No training programs match your active filter.</p>
+                        <p class="text-xs text-brand-secondary">Reset discipline or level filters to view all six Vanguard Athletic tracks.</p>
+                        <button type="button" onclick="resetProgramFilters()" class="px-4 py-2 rounded-xl bg-brand-royal text-white text-xs font-bold cursor-pointer">
+                            Reset Filters
+                        </button>
+                    </div>`;
+                lucide.createIcons();
+                return;
+            }
+
+            grid.innerHTML = filtered.map(prog => {
+                const isCompared = state.compareIds.includes(prog.id);
+                const badgeClass = getDisciplineBadgeClass(prog.discipline);
+
+                return `
+                    <article class="bg-brand-surface border rounded-2xl p-5 shadow-2xs hover:shadow-sm transition flex flex-col justify-between gap-4 ${isCompared ? 'border-brand-teal ring-2 ring-teal-600/10' : 'border-brand-border hover:border-blue-200'}">
+                        <div class="space-y-3">
+                            <!-- Top Meta Row + Compare Button -->
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${badgeClass}">
+                                    ${prog.disciplineLabel}
+                                </span>
+                                <button type="button" onclick="toggleCompareTrack('${prog.id}')" aria-pressed="${isCompared}"
+                                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer shrink-0 ${isCompared ? 'bg-teal-50 border-teal-300 text-brand-teal' : 'bg-brand-subtle hover:bg-slate-200 border-brand-border text-brand-secondary hover:text-brand-ink'}">
+                                    <i data-lucide="${isCompared ? 'check-square' : 'square'}" class="w-3.5 h-3.5"></i>
+                                    <span>${isCompared ? 'Comparing' : 'Compare Track'}</span>
+                                </button>
+                            </div>
+
+                            <div>
+                                <div class="text-[11px] font-bold text-brand-secondary">${prog.levelLabel}</div>
+                                <h3 class="font-display font-bold text-lg text-brand-ink leading-snug mt-0.5">
+                                    ${prog.title}
+                                </h3>
+                            </div>
+
+                            <p class="text-xs text-brand-secondary leading-relaxed">
+                                ${prog.progressionSummary}
+                            </p>
+
+                            <!-- Key Specs Grid -->
+                            <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
+                                <div class="bg-brand-canvas border border-brand-border rounded-xl p-2.5">
+                                    <div class="text-[10px] font-bold uppercase text-brand-muted">Frequency & Time</div>
+                                    <div class="font-bold text-brand-ink mt-0.5">${prog.weeklySessions} • ${prog.durationMins}m</div>
+                                </div>
+                                <div class="bg-brand-canvas border border-brand-border rounded-xl p-2.5">
+                                    <div class="text-[10px] font-bold uppercase text-brand-muted">Training Zone</div>
+                                    <div class="font-bold text-brand-ink truncate mt-0.5">${prog.zone}</div>
+                                </div>
+                            </div>
+
+                            <div class="text-[11px] text-brand-secondary bg-brand-subtle/60 border border-brand-border rounded-xl px-3 py-2">
+                                <span class="font-bold text-brand-ink">Equipment:</span> ${prog.equipment}
+                            </div>
+                        </div>
+
+                        <!-- Card Actions -->
+                        <div class="pt-3 border-t border-brand-border flex flex-col gap-2">
+                            <button type="button" onclick="openBlueprintModal('${prog.id}')"
+                                class="w-full px-3.5 py-2 rounded-xl bg-brand-subtle hover:bg-slate-200 border border-brand-border text-xs font-bold text-brand-ink transition cursor-pointer inline-flex items-center justify-center gap-1.5">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5 text-brand-royal"></i>
+                                <span>View Sample Week & Blueprint</span>
+                            </button>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="schedule.html"
+                                    class="px-3 py-2 rounded-xl bg-white hover:bg-blue-50 border border-brand-border hover:border-blue-200 text-xs font-bold text-brand-ink hover:text-brand-royal transition inline-flex items-center justify-center gap-1">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                                    <span>Book Matching Class</span>
+                                </a>
+                                <button type="button" onclick="openBookingModal('${prog.disciplineLabel}')"
+                                    class="px-3 py-2 rounded-xl bg-brand-royal hover:bg-blue-800 text-white text-xs font-bold transition cursor-pointer inline-flex items-center justify-center gap-1">
+                                    <span>Start Trial</span>
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>`;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // --- 3. SIDE-BY-SIDE TRACK COMPARISON ---
+        function toggleCompareTrack(programId) {
+            const prog = getProgramById(programId);
+            if (!prog) return;
+
+            const idx = state.compareIds.indexOf(programId);
+            if (idx !== -1) {
+                if (state.compareIds.length <= 2) {
+                    showToast('Keep at least 2 tracks selected to compare side by side');
+                    return;
+                }
+                state.compareIds.splice(idx, 1);
+            } else {
+                // Keep latest 2 selections for clean side-by-side comparison
+                state.compareIds = [state.compareIds[state.compareIds.length - 1], programId];
+                showToast(`Comparing "${prog.title}" side by side`);
+            }
+
+            renderComparisonPanel();
+            renderProgramsCatalog();
+        }
+
+        function swapComparisonSelection(slotIndex, newProgramId) {
+            if (!getProgramById(newProgramId)) return;
+            state.compareIds[slotIndex] = newProgramId;
+            renderComparisonPanel();
+            renderProgramsCatalog();
+        }
+
+        function renderComparisonPanel() {
+            const container = document.getElementById('comparison-grid-container');
+            const pill = document.getElementById('compare-selection-pill');
+
+            const trackA = getProgramById(state.compareIds[0]) || programsCatalog[0];
+            const trackB = getProgramById(state.compareIds[1]) || programsCatalog[1];
+            const pair = [trackA, trackB];
+
+            pill.textContent = `${trackA.title.split(' ')[0]} vs ${trackB.title.split(' ')[0]}`;
+
+            container.innerHTML = pair.map((prog, slotIdx) => {
+                const badgeClass = getDisciplineBadgeClass(prog.discipline);
+                const optionsHtml = programsCatalog.map(opt =>
+                    `<option value="${opt.id}" ${opt.id === prog.id ? 'selected' : ''}>${opt.title}</option>`
+                ).join('');
+
+                return `
+                    <div class="bg-brand-canvas border border-brand-border rounded-2xl p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-brand-border pb-3">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border self-start ${badgeClass}">
+                                ${prog.disciplineLabel}
+                            </span>
+                            <select aria-label="Choose comparison program ${slotIdx + 1}" onchange="swapComparisonSelection(${slotIdx}, this.value)"
+                                class="bg-brand-surface border border-brand-border focus:border-brand-royal focus:outline-none rounded-xl px-3 py-1.5 text-xs font-bold text-brand-ink cursor-pointer">
+                                ${optionsHtml}
+                            </select>
+                        </div>
+
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-brand-ink">${prog.title}</h3>
+                            <p class="text-xs text-brand-secondary mt-0.5">${prog.levelLabel}</p>
+                        </div>
+
+                        <dl class="space-y-2.5 text-xs">
+                            <div class="flex items-start justify-between gap-3 py-1.5 border-b border-brand-border/70">
+                                <dt class="font-bold text-brand-muted shrink-0">Weekly Volume</dt>
+                                <dd class="font-extrabold text-brand-ink text-right">${prog.weeklySessions} (${prog.durationMins} min)</dd>
+                            </div>
+                            <div class="flex items-start justify-between gap-3 py-1.5 border-b border-brand-border/70">
+                                <dt class="font-bold text-brand-muted shrink-0">Intensity</dt>
+                                <dd class="font-bold text-brand-royal text-right">${prog.intensityLabel}</dd>
+                            </div>
+                            <div class="flex items-start justify-between gap-3 py-1.5 border-b border-brand-border/70">
+                                <dt class="font-bold text-brand-muted shrink-0">Primary Goal</dt>
+                                <dd class="font-semibold text-brand-ink text-right">${prog.targetGoal}</dd>
+                            </div>
+                            <div class="flex items-start justify-between gap-3 py-1.5 border-b border-brand-border/70">
+                                <dt class="font-bold text-brand-muted shrink-0">Coaching Style</dt>
+                                <dd class="font-medium text-brand-secondary text-right">${prog.coachingStyle}</dd>
+                            </div>
+                            <div class="flex items-start justify-between gap-3 py-1.5">
+                                <dt class="font-bold text-brand-muted shrink-0">Ideal For</dt>
+                                <dd class="font-medium text-brand-ink text-right">${prog.idealMember}</dd>
+                            </div>
+                        </dl>
+
+                        <div class="pt-2 flex items-center gap-2">
+                            <button type="button" onclick="openBlueprintModal('${prog.id}')"
+                                class="flex-1 px-3 py-2 rounded-xl bg-brand-surface hover:bg-brand-subtle border border-brand-border text-xs font-bold text-brand-ink transition cursor-pointer">
+                                Sample Week
+                            </button>
+                            <button type="button" onclick="openBookingModal('${prog.disciplineLabel}')"
+                                class="flex-1 px-3 py-2 rounded-xl bg-brand-royal hover:bg-blue-800 text-white text-xs font-bold transition cursor-pointer">
+                                Start Trial
+                            </button>
+                        </div>
+                    </div>`;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // --- 4. SAMPLE WEEK & BLUEPRINT MODAL ---
+        function openBlueprintModal(programId) {
+            const prog = getProgramById(programId);
+            if (!prog) return;
+
+            document.getElementById('blueprint-modal-discipline').textContent = `${prog.disciplineLabel} • ${prog.levelLabel}`;
+            document.getElementById('blueprint-modal-title').textContent = prog.title;
+            document.getElementById('blueprint-modal-summary').textContent = prog.progressionSummary;
+            document.getElementById('blueprint-modal-freq').textContent = prog.weeklySessions;
+            document.getElementById('blueprint-modal-duration').textContent = `${prog.durationMins} min`;
+            document.getElementById('blueprint-modal-zone').textContent = prog.zone;
+
+            const weekList = document.getElementById('blueprint-sample-week-list');
+            weekList.innerHTML = prog.sampleWeek.map(item => `
+                <div class="p-3 rounded-xl bg-brand-canvas border border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                    <div class="text-xs font-extrabold text-brand-royal shrink-0 sm:w-36">${item.day} • ${item.focus}</div>
+                    <div class="text-xs text-brand-secondary sm:text-right">${item.detail}</div>
+                </div>
+            `).join('');
+
+            const trialBtn = document.getElementById('blueprint-trial-btn');
+            trialBtn.onclick = () => {
+                closeBlueprintModal();
+                openBookingModal(prog.disciplineLabel);
+            };
+
+            document.getElementById('blueprint-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeBlueprintModal() {
+            document.getElementById('blueprint-modal').classList.add('hidden');
+        }
+
+        // --- 5. FAQ ACCORDION ---
+        function renderFaqAccordion() {
+            const container = document.getElementById('faq-accordion-container');
+            container.innerHTML = faqItems.map((item, idx) => {
+                const isOpen = state.openFaqIndex === idx;
+                return `
+                    <div class="py-3.5">
+                        <button type="button" onclick="toggleFaq(${idx})" aria-expanded="${isOpen}"
+                            class="w-full flex items-center justify-between gap-4 text-left cursor-pointer group">
+                            <span class="font-display font-bold text-sm sm:text-base text-brand-ink group-hover:text-brand-royal transition">
+                                ${item.q}
+                            </span>
+                            <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4 text-brand-secondary shrink-0"></i>
+                        </button>
+                        <div class="${isOpen ? 'mt-2.5 block' : 'hidden'} text-xs sm:text-sm text-brand-secondary leading-relaxed pr-6">
+                            ${item.a}
+                        </div>
+                    </div>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function toggleFaq(idx) {
+            state.openFaqIndex = state.openFaqIndex === idx ? -1 : idx;
+            renderFaqAccordion();
+        }
+
+        // --- 6. TRIAL MODAL, NEWSLETTER & TOAST ---
+        function openBookingModal(preferredDiscipline) {
+            const select = document.getElementById('trial-discipline');
+            if (preferredDiscipline && select) {
+                const match = Array.from(select.options).find(o => o.value === preferredDiscipline);
+                if (match) select.value = preferredDiscipline;
+            }
+            document.getElementById('booking-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+        }
+
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('trial-name').value.trim() || 'Guest';
+            const discVal = document.getElementById('trial-discipline').value;
+            const winVal = document.getElementById('trial-window').value;
+            closeBookingModal();
+            document.getElementById('booking-form').reset();
+            showToast(`Trial pass confirmed for ${nameVal} (${discVal}, ${winVal})`);
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('newsletter-email');
+            const fb = document.getElementById('newsletter-feedback');
+            fb.textContent = `✓ Subscribed ${input.value.trim()} to Vanguard Athletic dispatches.`;
+            fb.classList.remove('hidden');
+            input.value = '';
+            showToast('Subscribed to Vanguard Performance Dispatch');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-nav').classList.add('hidden');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-banner');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window._vgProgramsToast);
+            window._vgProgramsToast = setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderCapacityBar();
+            renderDisciplineFilters();
+            renderComparisonPanel();
+            renderProgramsCatalog();
+            renderFaqAccordion();
+
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-nav').classList.toggle('hidden');
+            });
+
+            ['global-search-input', 'mobile-search-input'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', (e) => {
+                        state.searchQuery = e.target.value;
+                        renderProgramsCatalog();
+                    });
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeBookingModal();
+                    closeBlueprintModal();
+                }
+            });
+
+            document.getElementById('booking-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'booking-modal') closeBookingModal();
+            });
+
+            document.getElementById('blueprint-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'blueprint-modal') closeBlueprintModal();
+            });
+        });
+    </script>
+</body>
+</html>

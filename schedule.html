@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VANGUARD ATHLETIC | Class Schedule & Session Booking</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            canvas: '#F8FAFC',
+                            surface: '#FFFFFF',
+                            subtle: '#F1F5F9',
+                            border: '#E2E8F0',
+                            ink: '#0F172A',
+                            secondary: '#475569',
+                            muted: '#64748B',
+                            royal: '#1D4ED8',
+                            emerald: '#059669',
+                            urgent: '#DC2626',
+                            amber: '#D97706',
+                            coral: '#EA580C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Enforce tabular figures for timers, capacities, durations, and weekly totals */
+        .tabular-nums-data {
+            font-variant-numeric: tabular-nums;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-brand-canvas text-brand-ink font-sans antialiased selection:bg-brand-royal selection:text-white">
+
+    <!-- ==================== 1. TOP UTILITY & LIVE CLUB CAPACITY BAR ==================== -->
+    <div class="bg-brand-surface border-b border-brand-border text-xs tabular-nums-data">
+        <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+            <!-- Zone Capacity Pills & Live Refresh -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 xl:pb-0">
+                <span class="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-brand-emerald bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-brand-emerald animate-pulse"></span>
+                    LIVE FLOOR CAPACITY
+                </span>
+
+                <div id="capacity-zones-container" class="flex items-center gap-2 shrink-0">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <button type="button" onclick="refreshZoneCapacity()" title="Refresh Live Sensor Telemetry"
+                    class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-subtle hover:bg-blue-50 border border-brand-border hover:border-blue-200 text-[11px] font-bold text-brand-secondary hover:text-brand-royal transition cursor-pointer">
+                    <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                    <span id="capacity-last-sync">Synced just now</span>
+                </button>
+            </div>
+
+            <!-- Club Hours & Quick Trial Trigger -->
+            <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3 text-[11px] text-brand-secondary">
+                <span class="inline-flex items-center gap-1.5 font-semibold">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-royal"></i>
+                    <span>Mon–Sat 05:00–22:30 • Sun 06:30–20:00</span>
+                </span>
+                <button type="button" onclick="openBookingModal({ mode: 'TRIAL' })"
+                    class="inline-flex items-center gap-1 font-extrabold text-brand-royal hover:underline cursor-pointer">
+                    <span>Book Trial Pass</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. STICKY NAVIGATION HEADER ==================== -->
+    <header class="bg-brand-surface/95 backdrop-blur-md border-b border-brand-border sticky top-0 z-40 shadow-2xs">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+            <!-- Geometric Brand Emblem + VANGUARD ATHLETIC Wordmark -->
+            <div class="flex items-center gap-6 lg:gap-7 shrink-0">
+                <a href="index.html" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-royal to-blue-800 flex items-center justify-center shadow-md shadow-blue-600/20 group-hover:scale-105 transition" aria-hidden="true">
+                        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 5l8 14 8-14"></path>
+                            <path d="M8.5 5L12 11l3.5-6"></path>
+                        </svg>
+                    </div>
+                    <div class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-brand-ink leading-none">
+                        VANGUARD <span class="text-brand-royal">ATHLETIC</span>
+                    </div>
+                </a>
+
+                <!-- Primary Multi-Page Navigation -->
+                <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+                    <a href="index.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-brand-secondary hover:text-brand-ink hover:bg-brand-subtle transition">Home</a>
+                    <a href="schedule.html" aria-current="page" class="px-3 py-2 rounded-lg text-sm font-bold text-brand-royal bg-blue-50 transition">Schedule</a>
+                    <a href="programs.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-brand-secondary hover:text-brand-ink hover:bg-brand-subtle transition">Programs</a>
+                    <a href="coaches.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-brand-secondary hover:text-brand-ink hover:bg-brand-subtle transition">Coaches</a>
+                    <a href="membership.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-brand-secondary hover:text-brand-ink hover:bg-brand-subtle transition">Membership</a>
+                    <a href="auth.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-brand-secondary hover:text-brand-ink hover:bg-brand-subtle transition">Member Portal</a>
+                </nav>
+            </div>
+
+            <!-- Right Controls: Live Search, Start Free Trial CTA, Mobile Menu -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="relative hidden sm:block">
+                    <i data-lucide="search" class="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input id="global-search-input" type="search" placeholder="Search class, coach, zone..."
+                        class="bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-full pl-9 pr-4 py-1.5 text-xs text-brand-ink placeholder:text-brand-muted w-44 md:w-56 xl:w-64 transition">
+                </div>
+
+                <button type="button" onclick="openBookingModal({ mode: 'TRIAL' })"
+                    class="bg-brand-royal hover:bg-blue-800 text-white text-xs font-bold px-4 py-2 rounded-full shadow-xs transition cursor-pointer shrink-0">
+                    Start Free Trial
+                </button>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu"
+                    class="lg:hidden p-2 rounded-lg bg-brand-subtle border border-brand-border text-brand-ink hover:bg-slate-200 cursor-pointer">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-nav" class="hidden lg:hidden bg-brand-surface border-t border-brand-border px-4 py-3 space-y-3 shadow-lg">
+            <input id="mobile-search-input" type="search" placeholder="Search class, coach, zone..."
+                class="w-full bg-brand-subtle border border-brand-border rounded-xl px-3.5 py-2 text-xs text-brand-ink">
+            <div class="grid grid-cols-3 gap-2 text-center text-xs font-semibold">
+                <a href="index.html" onclick="closeMobileMenu()" class="bg-brand-subtle text-brand-ink py-2 rounded-lg">Home</a>
+                <a href="schedule.html" onclick="closeMobileMenu()" class="bg-blue-50 border border-blue-200 text-brand-royal font-bold py-2 rounded-lg">Schedule</a>
+                <a href="programs.html" onclick="closeMobileMenu()" class="bg-brand-subtle text-brand-ink py-2 rounded-lg">Programs</a>
+                <a href="coaches.html" onclick="closeMobileMenu()" class="bg-brand-subtle text-brand-ink py-2 rounded-lg">Coaches</a>
+                <a href="membership.html" onclick="closeMobileMenu()" class="bg-brand-subtle text-brand-ink py-2 rounded-lg">Membership</a>
+                <a href="auth.html" onclick="closeMobileMenu()" class="bg-brand-subtle text-brand-ink py-2 rounded-lg">Member Portal</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <main class="max-w-7xl mx-auto px-4 py-7 space-y-8">
+
+        <!-- ==================== 3. SCHEDULE PAGE HEADER & FILTER CONTROLS ==================== -->
+        <section class="bg-brand-surface border border-brand-border rounded-2xl p-5 sm:p-7 shadow-sm space-y-6 tabular-nums-data">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-brand-border pb-5">
+                <div class="space-y-1.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-brand-urgent bg-red-50 border border-red-200 px-2.5 py-0.5 rounded-full">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand-urgent animate-pulse"></span>
+                            LIVE SESSION TIMETABLE
+                        </span>
+                        <span class="text-xs font-bold text-brand-secondary">Week of Dec 7 – Dec 13, 2026</span>
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-brand-ink tracking-tight">
+                        Class Schedule & Session Booking
+                    </h1>
+                    <p class="text-xs sm:text-sm text-brand-secondary max-w-2xl">
+                        Filter sessions by training discipline, time block, coach, or open floor spots. Reservations update live availability and sync to your weekly training log.
+                    </p>
+                </div>
+
+                <!-- View Mode Switcher: Day Sessions vs Full-Week Grid -->
+                <div class="inline-flex items-center bg-brand-subtle border border-brand-border p-1 rounded-xl self-start lg:self-auto shrink-0">
+                    <button type="button" id="view-day-btn" onclick="setScheduleViewMode('DAY')"
+                        class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-royal text-white transition cursor-pointer inline-flex items-center gap-1.5">
+                        <i data-lucide="list-filter" class="w-3.5 h-3.5"></i>
+                        <span>Day Sessions</span>
+                    </button>
+                    <button type="button" id="view-week-btn" onclick="setScheduleViewMode('WEEK')"
+                        class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-brand-secondary hover:text-brand-ink transition cursor-pointer inline-flex items-center gap-1.5">
+                        <i data-lucide="calendar-range" class="w-3.5 h-3.5"></i>
+                        <span>Full-Week Grid</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Full-Week Mon–Sun Selector -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between text-[11px] font-bold text-brand-muted">
+                    <span class="uppercase tracking-wider">Select Day of Week</span>
+                    <span id="day-session-count" class="text-brand-ink">0 sessions shown</span>
+                </div>
+                <div id="week-days-container" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Discipline Filter Pills -->
+            <div class="space-y-2">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted">Training Discipline</span>
+                <div id="discipline-pills-container" class="flex items-center gap-2 overflow-x-auto pb-1">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Secondary Filter Bar: Time-of-Day, Coach Dropdown, Show Only Open Spots Toggle, Reset -->
+            <div class="pt-4 border-t border-brand-border flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+                <!-- Time-of-Day Filter Pills -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+                    <span class="text-[11px] font-bold text-brand-muted mr-1 shrink-0">Time:</span>
+                    <button type="button" onclick="setTimeFilter('ALL')" data-time-filter="ALL"
+                        class="time-pill bg-brand-ink text-white text-xs font-bold px-3 py-1.5 rounded-full transition cursor-pointer shrink-0">All Times</button>
+                    <button type="button" onclick="setTimeFilter('MORNING')" data-time-filter="MORNING"
+                        class="time-pill bg-brand-subtle border border-brand-border hover:bg-slate-200 text-brand-secondary text-xs font-semibold px-3 py-1.5 rounded-full transition cursor-pointer shrink-0">Morning (05:00–11:59)</button>
+                    <button type="button" onclick="setTimeFilter('MIDDAY')" data-time-filter="MIDDAY"
+                        class="time-pill bg-brand-subtle border border-brand-border hover:bg-slate-200 text-brand-secondary text-xs font-semibold px-3 py-1.5 rounded-full transition cursor-pointer shrink-0">Midday (12:00–16:59)</button>
+                    <button type="button" onclick="setTimeFilter('EVENING')" data-time-filter="EVENING"
+                        class="time-pill bg-brand-subtle border border-brand-border hover:bg-slate-200 text-brand-secondary text-xs font-semibold px-3 py-1.5 rounded-full transition cursor-pointer shrink-0">Evening (17:00–22:30)</button>
+                </div>
+
+                <!-- Coach Select + Open Spots Toggle + Reset -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <select id="coach-filter-select" onchange="setCoachFilter(this.value)" aria-label="Filter sessions by coach"
+                        class="bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-xl px-3 py-1.5 text-xs font-bold text-brand-ink cursor-pointer">
+                        <option value="ALL">All Coaches</option>
+                    </select>
+
+                    <button type="button" id="open-spots-toggle" onclick="toggleOpenSpotsOnly()" aria-pressed="false"
+                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-brand-border bg-brand-subtle hover:bg-emerald-50 text-xs font-bold text-brand-ink transition cursor-pointer">
+                        <span id="open-spots-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+                        <span>Show Only Open Spots</span>
+                    </button>
+
+                    <button type="button" onclick="resetScheduleFilters()"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold text-brand-secondary hover:text-brand-royal hover:bg-blue-50 transition cursor-pointer">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. MAIN TWO-COLUMN SCHEDULE & BOOKING WORKSPACE ==================== -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+            <!-- Left 8 Columns: Active Schedule Feed / Full-Week Grid -->
+            <section class="lg:col-span-8 space-y-4 tabular-nums-data" aria-label="Available Class Sessions">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 id="schedule-feed-heading" class="font-display text-xl sm:text-2xl font-bold text-brand-ink">
+                        Monday Sessions
+                    </h2>
+                    <span id="schedule-active-filters-label" class="text-xs font-semibold text-brand-muted">
+                        Showing all disciplines & times
+                    </span>
+                </div>
+
+                <div id="schedule-main-content" class="space-y-4">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </section>
+
+            <!-- Right 4 Columns: My Reserved Sessions Sidebar + Trial CTA + Daily Tip -->
+            <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-20 tabular-nums-data">
+
+                <!-- My Reserved Sessions Card -->
+                <div class="bg-brand-surface border border-brand-border rounded-2xl p-5 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-brand-border pb-3.5">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-royal">WEEKLY PLANNER</span>
+                            <h2 class="font-display text-lg font-bold text-brand-ink mt-0.5">My Reserved Sessions</h2>
+                        </div>
+                        <span id="reserved-badge-count" class="bg-blue-50 border border-blue-200 text-brand-royal text-xs font-extrabold px-2.5 py-1 rounded-full">
+                            0 Booked
+                        </span>
+                    </div>
+
+                    <!-- Weekly Booked Count & Total Training Minutes -->
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="bg-brand-subtle/80 border border-brand-border rounded-xl p-3">
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-brand-muted">Booked Sessions</div>
+                            <div id="sidebar-booked-count" class="font-display font-extrabold text-xl text-brand-ink mt-0.5">0</div>
+                        </div>
+                        <div class="bg-brand-subtle/80 border border-brand-border rounded-xl p-3">
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-brand-muted">Training Volume</div>
+                            <div id="sidebar-total-minutes" class="font-display font-extrabold text-xl text-brand-emerald mt-0.5">0 min</div>
+                        </div>
+                    </div>
+
+                    <!-- Reserved Sessions List -->
+                    <div id="reserved-sessions-list" class="space-y-2.5 max-h-96 overflow-y-auto pr-0.5">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+
+                    <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs">
+                        <button type="button" onclick="clearAllReservations()" id="clear-reservations-btn"
+                            class="font-bold text-brand-secondary hover:text-brand-urgent transition cursor-pointer hidden">
+                            Release all spots
+                        </button>
+                        <button type="button" onclick="openBookingModal({ mode: 'TRIAL' })"
+                            class="ml-auto inline-flex items-center gap-1.5 bg-brand-royal hover:bg-blue-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-2xs transition cursor-pointer">
+                            <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
+                            <span>Book Trial Pass</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Daily Recovery & Warmup Tip Card -->
+                <div class="bg-brand-surface border border-brand-border rounded-2xl p-5 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-brand-emerald bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                            <i data-lucide="flame" class="w-3 h-3"></i>
+                            DAILY WARMUP & RECOVERY TIP
+                        </span>
+                        <button type="button" onclick="cycleRecoveryTip()" title="Next Readiness Tip"
+                            class="text-[11px] font-bold text-brand-royal hover:underline cursor-pointer">
+                            Next Tip
+                        </button>
+                    </div>
+                    <h3 id="recovery-tip-title" class="font-display font-bold text-base text-brand-ink">
+                        90/90 Hip & Thoracic Prime Before Heavy Lifts
+                    </h3>
+                    <p id="recovery-tip-body" class="text-xs text-brand-secondary leading-relaxed">
+                        Spend 6 minutes on controlled hip internal/external rotation and 4 rib-expanding nasal breaths before stepping under a loaded barbell to improve squat depth and trunk stiffness.
+                    </p>
+                </div>
+
+            </aside>
+        </div>
+    </main>
+
+    <!-- ==================== 5. DAYLIGHT MULTI-COLUMN FOOTER ==================== -->
+    <footer class="bg-brand-surface border-t border-brand-border mt-16">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-brand-border">
+
+                <!-- Brand & Club Location -->
+                <div class="lg:col-span-4 space-y-3.5">
+                    <a href="index.html" class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-brand-royal flex items-center justify-center text-white">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 5l8 14 8-14"></path>
+                                <path d="M8.5 5L12 11l3.5-6"></path>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-lg text-brand-ink">VANGUARD <span class="text-brand-royal">ATHLETIC</span></span>
+                    </a>
+                    <p class="text-xs text-brand-secondary leading-relaxed">
+                        Evidence-based strength training, athletic conditioning, and contrast recovery in a bright, focused training environment.
+                    </p>
+                    <div class="text-xs text-brand-ink space-y-1.5 pt-1 tabular-nums-data">
+                        <div class="flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-brand-royal shrink-0 mt-0.5"></i>
+                            <span>410 Foundry Way, Performance District • Member Parking Included</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-brand-emerald shrink-0"></i>
+                            <span>Mon–Sat: 05:00–22:30 • Sun: 06:30–20:00</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-brand-muted shrink-0"></i>
+                            <span>concierge@vanguardathletic.example</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Club Pages -->
+                <div class="lg:col-span-2 space-y-2.5 text-xs">
+                    <h4 class="font-extrabold text-brand-ink uppercase tracking-wider mb-3">Club Pages</h4>
+                    <ul class="space-y-2 text-brand-secondary font-medium">
+                        <li><a href="index.html" class="hover:text-brand-royal transition">Home Front Page</a></li>
+                        <li><a href="schedule.html" class="text-brand-royal font-bold">Class Schedule</a></li>
+                        <li><a href="programs.html" class="hover:text-brand-royal transition">Training Programs</a></li>
+                        <li><a href="coaches.html" class="hover:text-brand-royal transition">Coaching Staff</a></li>
+                        <li><a href="membership.html" class="hover:text-brand-royal transition">Membership & Recovery</a></li>
+                        <li><a href="auth.html" class="hover:text-brand-royal transition">Member Portal</a></li>
+                    </ul>
+                </div>
+
+                <!-- Disciplines -->
+                <div class="lg:col-span-2 space-y-2.5 text-xs">
+                    <h4 class="font-extrabold text-brand-ink uppercase tracking-wider mb-3">Disciplines</h4>
+                    <ul class="space-y-2 text-brand-secondary font-medium">
+                        <li><button type="button" onclick="setDisciplineFilter('STRENGTH_BARBELL')" class="hover:text-brand-royal transition cursor-pointer text-left">Strength & Barbell</button></li>
+                        <li><button type="button" onclick="setDisciplineFilter('METCON_TURF')" class="hover:text-brand-royal transition cursor-pointer text-left">Metcon & Turf</button></li>
+                        <li><button type="button" onclick="setDisciplineFilter('MOBILITY_RECOVERY')" class="hover:text-brand-royal transition cursor-pointer text-left">Mobility & Recovery</button></li>
+                        <li><button type="button" onclick="setDisciplineFilter('ATHLETIC_ENGINE')" class="hover:text-brand-royal transition cursor-pointer text-left">Athletic Engine</button></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Dispatch -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="font-extrabold text-brand-ink text-xs uppercase tracking-wider">Performance Dispatch</h4>
+                    <p class="text-xs text-brand-secondary">
+                        Receive weekly training block notes, open trial windows, and recovery protocols.
+                    </p>
+                    <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="space-y-2.5">
+                        <div class="flex gap-2">
+                            <input id="newsletter-email" type="email" required placeholder="Enter your email address"
+                                class="flex-1 bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-xl px-3.5 py-2 text-xs text-brand-ink">
+                            <button type="submit" class="bg-brand-royal hover:bg-blue-800 text-white font-bold text-xs px-4 py-2 rounded-xl transition shrink-0 cursor-pointer">
+                                Join List
+                            </button>
+                        </div>
+                        <p id="newsletter-feedback" class="hidden text-xs font-bold text-brand-emerald"></p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-brand-muted tabular-nums-data">
+                <p>© 2026 Vanguard Athletic Club. All rights reserved.</p>
+                <div class="flex gap-5 font-medium">
+                    <a href="membership.html" class="hover:text-brand-ink">Membership Terms</a>
+                    <a href="schedule.html" class="hover:text-brand-ink">Booking Policy</a>
+                    <a href="auth.html" class="hover:text-brand-ink">Member Access</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== TRIAL PASS BOOKING MODAL ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+        <div class="bg-brand-surface border border-brand-border rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-brand-border pb-3">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-royal">VANGUARD ATHLETIC</span>
+                    <h3 id="booking-modal-title" class="font-display font-bold text-lg text-brand-ink">Start Your Free Trial Pass</h3>
+                </div>
+                <button type="button" onclick="closeBookingModal()" aria-label="Close Booking Modal"
+                    class="p-1.5 rounded-lg bg-brand-subtle hover:bg-slate-200 text-brand-ink transition cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <p class="text-xs text-brand-secondary">
+                Includes one coached session on the schedule, movement & goal check-in, and full club access.
+            </p>
+
+            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-3.5 text-xs">
+                <div>
+                    <label for="trial-name" class="block font-bold text-brand-ink mb-1">Full Name</label>
+                    <input id="trial-name" type="text" required placeholder="Ananya Kulkarni"
+                        class="w-full bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-xl px-3.5 py-2 text-brand-ink">
+                </div>
+
+                <div>
+                    <label for="trial-email" class="block font-bold text-brand-ink mb-1">Email Address</label>
+                    <input id="trial-email" type="email" required placeholder="ananya@example.com"
+                        class="w-full bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-xl px-3.5 py-2 text-brand-ink">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="trial-discipline" class="block font-bold text-brand-ink mb-1">Preferred Session Type</label>
+                        <select id="trial-discipline" class="w-full bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-xl px-3 py-2 font-bold text-brand-ink cursor-pointer">
+                            <option value="Strength & Barbell">Strength & Barbell</option>
+                            <option value="Metcon & Turf">Metcon & Turf</option>
+                            <option value="Mobility & Recovery">Mobility & Recovery</option>
+                            <option value="Athletic Engine">Athletic Engine</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="trial-window" class="block font-bold text-brand-ink mb-1">Time Window</label>
+                        <select id="trial-window" class="w-full bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-xl px-3 py-2 font-semibold text-brand-ink cursor-pointer">
+                            <option value="Morning (05:00–11:59)">Morning (05:00–11:59)</option>
+                            <option value="Midday (12:00–16:59)">Midday (12:00–16:59)</option>
+                            <option value="Evening (17:00–22:30)">Evening (17:00–22:30)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-brand-royal hover:bg-blue-800 text-white font-bold text-xs sm:text-sm py-3 rounded-xl shadow-sm transition cursor-pointer">
+                    Confirm Trial Pass
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-banner" role="status" aria-live="polite"
+        class="fixed bottom-5 right-5 z-50 hidden bg-brand-ink text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 max-w-sm tabular-nums-data">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toast-text">Action updated</span>
+    </div>
+
+    <!-- ==================== VANILLA JAVASCRIPT APPLICATION ==================== -->
+    <script>
+        const STORAGE_KEY = 'vanguard_schedule_reserved_ids_v1';
+
+        const capacityZones = [
+            { id: 'strength', name: 'Strength Floor', pct: 66, status: 'Moderate' },
+            { id: 'turf', name: 'Conditioning Turf', pct: 44, status: 'Open' },
+            { id: 'recovery', name: 'Recovery & Sauna', pct: 81, status: 'Filling Fast' }
+        ];
+
+        const weekDaysMeta = [
+            { key: 'Mon', label: 'Mon', dateNum: 'Dec 7' },
+            { key: 'Tue', label: 'Tue', dateNum: 'Dec 8' },
+            { key: 'Wed', label: 'Wed', dateNum: 'Dec 9' },
+            { key: 'Thu', label: 'Thu', dateNum: 'Dec 10' },
+            { key: 'Fri', label: 'Fri', dateNum: 'Dec 11' },
+            { key: 'Sat', label: 'Sat', dateNum: 'Dec 12' },
+            { key: 'Sun', label: 'Sun', dateNum: 'Dec 13' }
+        ];
+
+        const disciplinesMeta = [
+            { key: 'ALL', label: 'All Disciplines' },
+            { key: 'STRENGTH_BARBELL', label: 'Strength & Barbell' },
+            { key: 'METCON_TURF', label: 'Metcon & Turf' },
+            { key: 'MOBILITY_RECOVERY', label: 'Mobility & Recovery' },
+            { key: 'ATHLETIC_ENGINE', label: 'Athletic Engine' }
+        ];
+
+        const coachesDirectory = [
+            { name: 'Tariq Al-Mansoor', initials: 'TA', specialty: 'Strength & Barbell' },
+            { name: 'Priya Nair', initials: 'PN', specialty: 'Metcon & Turf' },
+            { name: 'Claire Beaumont', initials: 'CB', specialty: 'Mobility & Recovery' },
+            { name: 'Devon Brooks', initials: 'DB', specialty: 'Athletic Engine' }
+        ];
+
+        const recoveryTips = [
+            {
+                title: '90/90 Hip & Thoracic Prime Before Heavy Lifts',
+                body: 'Spend 6 minutes on controlled hip internal/external rotation and 4 rib-expanding nasal breaths before stepping under a loaded barbell to improve squat depth and trunk stiffness.'
+            },
+            {
+                title: 'Post-Turf Down-Regulation (3 Minutes)',
+                body: 'After high-output sled or threshold intervals, walk 3 minutes until heart rate drops below 120 bpm, then take 6 slow exhales (4s in, 6s out) to kick-start parasympathetic recovery.'
+            },
+            {
+                title: 'Contrast Finish: Heat First, Cold Second',
+                body: 'Finish sauna blocks warm and end your cold plunge cycle on cold if alertness is the goal—or step into a warm shower afterward if you are training in the late evening for sleep.'
+            }
+        ];
+
+        /**
+         * Self-contained weekly session catalog across Mon-Sun.
+         * Each session includes start/end time, duration (mins), discipline, coach, zone,
+         * base remaining spots, capacity, and intensity level (1-4).
+         */
+        const sessionsCatalog = [
+            // MONDAY
+            { id: 'mon-0630', day: 'Mon', startTime: '06:30', endTime: '07:30', durationMins: 60, timeBlock: 'MORNING', discipline: 'STRENGTH_BARBELL', disciplineLabel: 'Strength & Barbell', title: 'Foundations Barbell Strength', coach: 'Tariq Al-Mansoor', zone: 'Platform Hall A', baseSpotsLeft: 4, capacity: 12, intensity: 3 },
+            { id: 'mon-0800', day: 'Mon', startTime: '08:00', endTime: '08:50', durationMins: 50, timeBlock: 'MORNING', discipline: 'METCON_TURF', disciplineLabel: 'Metcon & Turf', title: 'Sled Drive & Sprint Turf', coach: 'Priya Nair', zone: '40m Sprint Turf', baseSpotsLeft: 6, capacity: 16, intensity: 4 },
+            { id: 'mon-1215', day: 'Mon', startTime: '12:15', endTime: '13:00', durationMins: 45, timeBlock: 'MIDDAY', discipline: 'MOBILITY_RECOVERY', disciplineLabel: 'Mobility & Recovery', title: 'Midday Spine & Hip Decompression', coach: 'Claire Beaumont', zone: 'Recovery Studio', baseSpotsLeft: 5, capacity: 12, intensity: 1 },
+            { id: 'mon-1800', day: 'Mon', startTime: '18:00', endTime: '19:00', durationMins: 60, timeBlock: 'EVENING', discipline: 'STRENGTH_BARBELL', disciplineLabel: 'Strength & Barbell', title: 'Barbell Strength & Power', coach: 'Tariq Al-Mansoor', zone: 'Platform Hall A', baseSpotsLeft: 3, capacity: 12, intensity: 4 },
+            { id: 'mon-1915', day: 'Mon', startTime: '19:15', endTime: '20:05', durationMins: 50, timeBlock: 'EVENING', discipline: 'ATHLETIC_ENGINE', disciplineLabel: 'Athletic Engine', title: 'Threshold Erg & Turf Intervals', coach: 'Devon Brooks', zone: 'Conditioning Turf', baseSpotsLeft: 5, capacity: 16, intensity: 4 },
+            { id: 'mon-2030', day: 'Mon', startTime: '20:30', endTime: '21:15', durationMins: 45, timeBlock: 'EVENING', discipline: 'MOBILITY_RECOVERY', disciplineLabel: 'Mobility & Recovery', title: 'Contrast Sauna & Mobility Reset', coach: 'Claire Beaumont', zone: 'Contrast Suite', baseSpotsLeft: 0, capacity: 10, intensity: 1 },
+
+            // TUESDAY
+            { id: 'tue-0700', day: 'Tue', startTime: '07:00', endTime: '07:45', durationMins: 45, timeBlock: 'MORNING', discipline: 'MOBILITY_RECOVERY', disciplineLabel: 'Mobility & Recovery', title: 'Articular Control & Flow', coach: 'Claire Beaumont', zone: 'Recovery Studio', baseSpotsLeft: 6, capacity: 12, intensity: 2 },
+            { id: 'tue-0900', day: 'Tue', startTime: '09:00', endTime: '09:50', durationMins: 50, timeBlock: 'MORNING', discipline: 'ATHLETIC_ENGINE', disciplineLabel: 'Athletic Engine', title: 'Aerobic Base & Tempo Row', coach: 'Devon Brooks', zone: 'Conditioning Turf', baseSpotsLeft: 7, capacity: 16, intensity: 3 },
+            { id: 'tue-1300', day: 'Tue', startTime: '13:00', endTime: '13:45', durationMins: 45, timeBlock: 'MIDDAY', discipline: 'METCON_TURF', disciplineLabel: 'Metcon & Turf', title: 'Lunchtime Metabolic Circuit', coach: 'Priya Nair', zone: '40m Sprint Turf', baseSpotsLeft: 4, capacity: 14, intensity: 3 },
+            { id: 'tue-1830', day: 'Tue', startTime: '18:30', endTime: '19:20', durationMins: 50, timeBlock: 'EVENING', discipline: 'METCON_TURF', disciplineLabel: 'Metcon & Turf', title: 'VO2 Max & Shuttle Conditioning', coach: 'Priya Nair', zone: '40m Sprint Turf', baseSpotsLeft: 2, capacity: 16, intensity: 4 },
+
+            // WEDNESDAY
+            { id: 'wed-0630', day: 'Wed', startTime: '06:30', endTime: '07:30', durationMins: 60, timeBlock: 'MORNING', discipline: 'STRENGTH_BARBELL', disciplineLabel: 'Strength & Barbell', title: 'Upper/Lower Hypertrophy Lab', coach: 'Tariq Al-Mansoor', zone: 'Platform Hall B', baseSpotsLeft: 5, capacity: 12, intensity: 3 },
+            { id: 'wed-1230', day: 'Wed', startTime: '12:30', endTime: '13:20', durationMins: 50, timeBlock: 'MIDDAY', discipline: 'ATHLETIC_ENGINE', disciplineLabel: 'Athletic Engine', title: 'Midday Engine & Core Stability', coach: 'Devon Brooks', zone: 'Conditioning Turf', baseSpotsLeft: 6, capacity: 14, intensity: 3 },
+            { id: 'wed-1800', day: 'Wed', startTime: '18:00', endTime: '19:00', durationMins: 60, timeBlock: 'EVENING', discipline: 'ATHLETIC_ENGINE', disciplineLabel: 'Athletic Engine', title: 'Athletic Agility & Plyo Power', coach: 'Devon Brooks', zone: '40m Sprint Turf', baseSpotsLeft: 3, capacity: 12, intensity: 4 },
+            { id: 'wed-1930', day: 'Wed', startTime: '19:30', endTime: '20:15', durationMins: 45, timeBlock: 'EVENING', discipline: 'MOBILITY_RECOVERY', disciplineLabel: 'Mobility & Recovery', title: 'Guided Sauna & Cold Plunge Circuit', coach: 'Claire Beaumont', zone: 'Contrast Suite', baseSpotsLeft: 0, capacity: 10, intensity: 1 },
+
+            // THURSDAY
+            { id: 'thu-0700', day: 'Thu', startTime: '07:00', endTime: '07:50', durationMins: 50, timeBlock: 'MORNING', discipline: 'METCON_TURF', disciplineLabel: 'Metcon & Turf', title: 'Ergometer & Prowler Intervals', coach: 'Priya Nair', zone: '40m Sprint Turf', baseSpotsLeft: 5, capacity: 16, intensity: 4 },
+            { id: 'thu-1215', day: 'Thu', startTime: '12:15', endTime: '13:00', durationMins: 45, timeBlock: 'MIDDAY', discipline: 'STRENGTH_BARBELL', disciplineLabel: 'Strength & Barbell', title: 'Express Hinge, Press & Carry', coach: 'Tariq Al-Mansoor', zone: 'Platform Hall A', baseSpotsLeft: 4, capacity: 10, intensity: 3 },
+            { id: 'thu-1800', day: 'Thu', startTime: '18:00', endTime: '19:00', durationMins: 60, timeBlock: 'EVENING', discipline: 'STRENGTH_BARBELL', disciplineLabel: 'Strength & Barbell', title: 'Deadlift & Posterior Chain Lab', coach: 'Tariq Al-Mansoor', zone: 'Platform Hall A', baseSpotsLeft: 2, capacity: 12, intensity: 4 },
+            { id: 'thu-1915', day: 'Thu', startTime: '19:15', endTime: '20:05', durationMins: 50, timeBlock: 'EVENING', discipline: 'ATHLETIC_ENGINE', disciplineLabel: 'Athletic Engine', title: 'Lactate Tolerance & Turf Work', coach: 'Devon Brooks', zone: 'Conditioning Turf', baseSpotsLeft: 4, capacity: 16, intensity: 4 },
+
+            // FRIDAY
+            { id: 'fri-0630', day: 'Fri', startTime: '06:30', endTime: '07:30', durationMins: 60, timeBlock: 'MORNING', discipline: 'STRENGTH_BARBELL', disciplineLabel: 'Strength & Barbell', title: 'Full-Body Barbell & Accessory', coach: 'Tariq Al-Mansoor', zone: 'Platform Hall B', baseSpotsLeft: 6, capacity: 12, intensity: 3 },
+            { id: 'fri-1730', day: 'Fri', startTime: '17:30', endTime: '18:20', durationMins: 50, timeBlock: 'EVENING', discipline: 'METCON_TURF', disciplineLabel: 'Metcon & Turf', title: 'Friday Turf Relay & Conditioning', coach: 'Priya Nair', zone: '40m Sprint Turf', baseSpotsLeft: 3, capacity: 16, intensity: 4 },
+            { id: 'fri-1845', day: 'Fri', startTime: '18:45', endTime: '19:30', durationMins: 45, timeBlock: 'EVENING', discipline: 'MOBILITY_RECOVERY', disciplineLabel: 'Mobility & Recovery', title: 'Breathwork, Stretch & Sauna Wind-Down', coach: 'Claire Beaumont', zone: 'Contrast Suite', baseSpotsLeft: 5, capacity: 12, intensity: 1 },
+
+            // SATURDAY
+            { id: 'sat-0830', day: 'Sat', startTime: '08:30', endTime: '09:30', durationMins: 60, timeBlock: 'MORNING', discipline: 'STRENGTH_BARBELL', disciplineLabel: 'Strength & Barbell', title: 'Saturday Strength & Team Lift', coach: 'Tariq Al-Mansoor', zone: 'Platform Hall A', baseSpotsLeft: 3, capacity: 14, intensity: 3 },
+            { id: 'sat-1000', day: 'Sat', startTime: '10:00', endTime: '10:50', durationMins: 50, timeBlock: 'MORNING', discipline: 'METCON_TURF', disciplineLabel: 'Metcon & Turf', title: 'Weekend Turf Engine Session', coach: 'Priya Nair', zone: '40m Sprint Turf', baseSpotsLeft: 5, capacity: 16, intensity: 4 },
+            { id: 'sat-1115', day: 'Sat', startTime: '11:15', endTime: '12:00', durationMins: 45, timeBlock: 'MORNING', discipline: 'MOBILITY_RECOVERY', disciplineLabel: 'Mobility & Recovery', title: 'Contrast Recovery & Joint Care', coach: 'Claire Beaumont', zone: 'Contrast Suite', baseSpotsLeft: 4, capacity: 10, intensity: 1 },
+
+            // SUNDAY
+            { id: 'sun-0900', day: 'Sun', startTime: '09:00', endTime: '09:45', durationMins: 45, timeBlock: 'MORNING', discipline: 'MOBILITY_RECOVERY', disciplineLabel: 'Mobility & Recovery', title: 'Sunday Reset Mobility & Sauna', coach: 'Claire Beaumont', zone: 'Contrast Suite', baseSpotsLeft: 6, capacity: 12, intensity: 1 },
+            { id: 'sun-1030', day: 'Sun', startTime: '10:30', endTime: '11:20', durationMins: 50, timeBlock: 'MORNING', discipline: 'ATHLETIC_ENGINE', disciplineLabel: 'Athletic Engine', title: 'Low-Impact Aerobic & Core Prep', coach: 'Devon Brooks', zone: 'Conditioning Turf', baseSpotsLeft: 5, capacity: 14, intensity: 2 }
+        ];
+
+        function loadSavedReservations() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return new Set(parsed);
+                }
+            } catch (err) {
+                // Fallback gracefully if storage is restricted
+            }
+            return new Set(['mon-1800', 'wed-0630']);
+        }
+
+        function persistReservations() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(state.reservedIds)));
+            } catch (err) {
+                // Ignore storage quota errors
+            }
+        }
+
+        const state = {
+            selectedZoneId: 'ALL',
+            viewMode: 'DAY', // 'DAY' | 'WEEK'
+            selectedDay: 'Mon',
+            discipline: 'ALL',
+            timeBlock: 'ALL',
+            coach: 'ALL',
+            openSpotsOnly: false,
+            searchQuery: '',
+            reservedIds: loadSavedReservations(),
+            waitlistIds: new Set(),
+            tipIndex: 0
+        };
+
+        function getSessionById(id) {
+            return sessionsCatalog.find(s => s.id === id);
+        }
+
+        function getRemainingSpots(session) {
+            const isReserved = state.reservedIds.has(session.id);
+            return isReserved ? Math.max(0, session.baseSpotsLeft - 1) : session.baseSpotsLeft;
+        }
+
+        function getDisciplineBadgeClass(discipline) {
+            switch (discipline) {
+                case 'STRENGTH_BARBELL':
+                    return 'bg-blue-50 text-brand-royal border-blue-200';
+                case 'METCON_TURF':
+                    return 'bg-orange-50 text-brand-coral border-orange-200';
+                case 'MOBILITY_RECOVERY':
+                    return 'bg-emerald-50 text-brand-emerald border-emerald-200';
+                case 'ATHLETIC_ENGINE':
+                    return 'bg-amber-50 text-brand-amber border-amber-200';
+                default:
+                    return 'bg-brand-subtle text-brand-ink border-brand-border';
+            }
+        }
+
+        function getCoachInitials(coachName) {
+            const found = coachesDirectory.find(c => c.name === coachName);
+            if (found) return found.initials;
+            return coachName.split(' ').map(part => part[0]).join('').slice(0, 2).toUpperCase();
+        }
+
+        function matchesFilters(session, { ignoreDay = false } = {}) {
+            if (!ignoreDay && session.day !== state.selectedDay) return false;
+            if (state.discipline !== 'ALL' && session.discipline !== state.discipline) return false;
+            if (state.timeBlock !== 'ALL' && session.timeBlock !== state.timeBlock) return false;
+            if (state.coach !== 'ALL' && session.coach !== state.coach) return false;
+
+            const remaining = getRemainingSpots(session);
+            if (state.openSpotsOnly && remaining <= 0) return false;
+
+            const q = state.searchQuery.trim().toLowerCase();
+            if (q) {
+                const haystack = `${session.title} ${session.coach} ${session.zone} ${session.disciplineLabel} ${session.startTime}`.toLowerCase();
+                if (!haystack.includes(q)) return false;
+            }
+            return true;
+        }
+
+        // --- 1. CAPACITY BAR ---
+        function renderCapacityBar() {
+            const container = document.getElementById('capacity-zones-container');
+            container.innerHTML = capacityZones.map(z => {
+                const isSelected = state.selectedZoneId === z.id;
+                let badgeTone = 'text-brand-emerald bg-emerald-50 border-emerald-200';
+                if (z.pct >= 75) badgeTone = 'text-brand-urgent bg-red-50 border-red-200';
+                else if (z.pct >= 55) badgeTone = 'text-brand-royal bg-blue-50 border-blue-200';
+
+                return `
+                    <button type="button" onclick="toggleZoneFocus('${z.id}')" aria-pressed="${isSelected}"
+                        class="shrink-0 inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-bold transition cursor-pointer ${isSelected ? 'bg-brand-ink text-white border-brand-ink shadow-2xs' : 'bg-brand-subtle/80 hover:bg-brand-subtle text-brand-ink border-brand-border'}">
+                        <span>${z.name}:</span>
+                        <span class="font-extrabold ${isSelected ? 'text-emerald-300' : ''}">${z.pct}%</span>
+                        <span class="hidden sm:inline text-[10px] px-1.5 py-0.2 rounded ${isSelected ? 'bg-white/15 text-white' : badgeTone}">${z.status}</span>
+                    </button>`;
+            }).join('');
+        }
+
+        function toggleZoneFocus(zoneId) {
+            state.selectedZoneId = state.selectedZoneId === zoneId ? 'ALL' : zoneId;
+            renderCapacityBar();
+            if (state.selectedZoneId !== 'ALL') {
+                const z = capacityZones.find(item => item.id === zoneId);
+                if (z) showToast(`${z.name} is at ${z.pct}% capacity (${z.status})`);
+            }
+        }
+
+        function refreshZoneCapacity() {
+            capacityZones.forEach(z => {
+                const delta = Math.floor(Math.random() * 11) - 5;
+                z.pct = Math.max(25, Math.min(94, z.pct + delta));
+                if (z.pct >= 78) z.status = 'Filling Fast';
+                else if (z.pct >= 52) z.status = 'Moderate';
+                else z.status = 'Open';
+            });
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('capacity-last-sync').textContent = `Synced ${hh}:${mm}:${ss}`;
+            renderCapacityBar();
+            showToast('Live zone capacity telemetry refreshed');
+        }
+
+        // --- 2. FILTER CONTROLS ---
+        function renderWeekDays() {
+            const container = document.getElementById('week-days-container');
+            container.innerHTML = weekDaysMeta.map(d => {
+                const active = state.selectedDay === d.key;
+                const dayBookedCount = sessionsCatalog.filter(s => s.day === d.key && state.reservedIds.has(s.id)).length;
+                return `
+                    <button type="button" onclick="selectDay('${d.key}')" aria-pressed="${active}"
+                        class="p-2.5 rounded-xl border text-left transition cursor-pointer flex items-center justify-between lg:flex-col lg:items-start gap-1 ${active ? 'bg-brand-royal text-white border-brand-royal shadow-xs' : 'bg-brand-surface hover:bg-brand-subtle text-brand-ink border-brand-border'}">
+                        <div class="flex items-center justify-between w-full">
+                            <span class="font-display font-extrabold text-sm">${d.label}</span>
+                            <span class="text-[11px] font-semibold ${active ? 'text-blue-100' : 'text-brand-muted'}">${d.dateNum}</span>
+                        </div>
+                        <span class="text-[10px] font-bold ${dayBookedCount > 0 ? (active ? 'text-emerald-200' : 'text-brand-emerald') : (active ? 'text-blue-200/80' : 'text-brand-muted')}">
+                            ${dayBookedCount > 0 ? `${dayBookedCount} booked` : 'Open slate'}
+                        </span>
+                    </button>`;
+            }).join('');
+        }
+
+        function selectDay(dayKey) {
+            state.selectedDay = dayKey;
+            if (state.viewMode !== 'DAY') {
+                state.viewMode = 'DAY';
+                updateViewModeButtons();
+            }
+            renderWeekDays();
+            renderMainSchedule();
+        }
+
+        function setScheduleViewMode(mode) {
+            state.viewMode = mode;
+            updateViewModeButtons();
+            renderMainSchedule();
+        }
+
+        function updateViewModeButtons() {
+            const dayBtn = document.getElementById('view-day-btn');
+            const weekBtn = document.getElementById('view-week-btn');
+            if (state.viewMode === 'DAY') {
+                dayBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-royal text-white transition cursor-pointer inline-flex items-center gap-1.5';
+                weekBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-brand-secondary hover:text-brand-ink transition cursor-pointer inline-flex items-center gap-1.5';
+            } else {
+                weekBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-royal text-white transition cursor-pointer inline-flex items-center gap-1.5';
+                dayBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-brand-secondary hover:text-brand-ink transition cursor-pointer inline-flex items-center gap-1.5';
+            }
+        }
+
+        function renderDisciplinePills() {
+            const container = document.getElementById('discipline-pills-container');
+            container.innerHTML = disciplinesMeta.map(disc => {
+                const active = state.discipline === disc.key;
+                return `
+                    <button type="button" onclick="setDisciplineFilter('${disc.key}')" aria-pressed="${active}"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer shrink-0 ${active ? 'bg-brand-ink text-white' : 'bg-brand-surface border border-brand-border hover:bg-brand-subtle text-brand-secondary hover:text-brand-ink'}">
+                        ${disc.label}
+                    </button>`;
+            }).join('');
+        }
+
+        function setDisciplineFilter(discKey) {
+            state.discipline = discKey;
+            renderDisciplinePills();
+            renderMainSchedule();
+        }
+
+        function setTimeFilter(timeKey) {
+            state.timeBlock = timeKey;
+            document.querySelectorAll('.time-pill').forEach(btn => {
+                btn.className = btn.dataset.timeFilter === timeKey
+                    ? 'time-pill bg-brand-ink text-white text-xs font-bold px-3 py-1.5 rounded-full transition cursor-pointer shrink-0'
+                    : 'time-pill bg-brand-subtle border border-brand-border hover:bg-slate-200 text-brand-secondary text-xs font-semibold px-3 py-1.5 rounded-full transition cursor-pointer shrink-0';
+            });
+            renderMainSchedule();
+        }
+
+        function populateCoachSelect() {
+            const select = document.getElementById('coach-filter-select');
+            coachesDirectory.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.name;
+                opt.textContent = `Coach ${c.name}`;
+                select.appendChild(opt);
+            });
+        }
+
+        function setCoachFilter(coachName) {
+            state.coach = coachName;
+            renderMainSchedule();
+        }
+
+        function toggleOpenSpotsOnly() {
+            state.openSpotsOnly = !state.openSpotsOnly;
+            const btn = document.getElementById('open-spots-toggle');
+            const dot = document.getElementById('open-spots-dot');
+            btn.setAttribute('aria-pressed', String(state.openSpotsOnly));
+            if (state.openSpotsOnly) {
+                btn.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-emerald-300 bg-emerald-50 text-xs font-bold text-brand-emerald transition cursor-pointer';
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-brand-emerald';
+            } else {
+                btn.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-brand-border bg-brand-subtle hover:bg-emerald-50 text-xs font-bold text-brand-ink transition cursor-pointer';
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400';
+            }
+            renderMainSchedule();
+        }
+
+        function resetScheduleFilters() {
+            state.discipline = 'ALL';
+            state.timeBlock = 'ALL';
+            state.coach = 'ALL';
+            state.openSpotsOnly = false;
+            state.searchQuery = '';
+            document.getElementById('coach-filter-select').value = 'ALL';
+            const gSearch = document.getElementById('global-search-input');
+            const mSearch = document.getElementById('mobile-search-input');
+            if (gSearch) gSearch.value = '';
+            if (mSearch) mSearch.value = '';
+
+            const btn = document.getElementById('open-spots-toggle');
+            const dot = document.getElementById('open-spots-dot');
+            btn.setAttribute('aria-pressed', 'false');
+            btn.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-brand-border bg-brand-subtle hover:bg-emerald-50 text-xs font-bold text-brand-ink transition cursor-pointer';
+            dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400';
+
+            renderDisciplinePills();
+            setTimeFilter('ALL');
+            showToast('Schedule filters cleared');
+        }
+
+        // --- 3. RESERVATION & WAITLIST ACTIONS ---
+        function handleSessionAction(sessionId) {
+            const session = getSessionById(sessionId);
+            if (!session) return;
+
+            const isReserved = state.reservedIds.has(sessionId);
+            const remaining = getRemainingSpots(session);
+
+            if (isReserved) {
+                state.reservedIds.delete(sessionId);
+                persistReservations();
+                showToast(`Released spot for ${session.title} (${session.day} ${session.startTime})`);
+            } else if (remaining > 0) {
+                state.reservedIds.add(sessionId);
+                state.waitlistIds.delete(sessionId);
+                persistReservations();
+                showToast(`Reserved: ${session.title} • ${session.day} ${session.startTime}`);
+            } else {
+                if (state.waitlistIds.has(sessionId)) {
+                    state.waitlistIds.delete(sessionId);
+                    showToast(`Removed from waitlist for ${session.title}`);
+                } else {
+                    state.waitlistIds.add(sessionId);
+                    showToast(`Joined waitlist for ${session.title} (${session.day} ${session.startTime})`);
+                }
+            }
+
+            renderWeekDays();
+            renderMainSchedule();
+            renderReservedSidebar();
+        }
+
+        function releaseReservation(sessionId) {
+            const session = getSessionById(sessionId);
+            if (!state.reservedIds.has(sessionId)) return;
+            state.reservedIds.delete(sessionId);
+            persistReservations();
+            renderWeekDays();
+            renderMainSchedule();
+            renderReservedSidebar();
+            if (session) showToast(`Canceled ${session.title} (${session.day} ${session.startTime})`);
+        }
+
+        function clearAllReservations() {
+            if (state.reservedIds.size === 0) return;
+            state.reservedIds.clear();
+            persistReservations();
+            renderWeekDays();
+            renderMainSchedule();
+            renderReservedSidebar();
+            showToast('All reserved sessions for the week were released');
+        }
+
+        // --- 4. RENDERING SESSION CARDS & FULL-WEEK GRID ---
+        function renderIntensityMeter(level) {
+            const bars = [1, 2, 3, 4].map(step => {
+                const active = step <= level;
+                let color = 'bg-slate-200';
+                if (active) {
+                    color = level >= 4 ? 'bg-brand-urgent' : (level === 3 ? 'bg-brand-royal' : 'bg-brand-emerald');
+                }
+                return `<span class="h-2 w-3.5 rounded-xs ${color}"></span>`;
+            }).join('');
+            const label = level >= 4 ? 'Peak' : (level === 3 ? 'High' : (level === 2 ? 'Moderate' : 'Low'));
+            return `
+                <div class="inline-flex items-center gap-1.5" title="Intensity: ${label}">
+                    <span class="text-[10px] font-bold text-brand-muted">Intensity</span>
+                    <div class="flex items-center gap-0.5">${bars}</div>
+                    <span class="text-[10px] font-bold text-brand-secondary">${label}</span>
+                </div>`;
+        }
+
+        function renderSessionCard(s) {
+            const isReserved = state.reservedIds.has(s.id);
+            const isWaitlisted = state.waitlistIds.has(s.id);
+            const remaining = getRemainingSpots(s);
+            const isFull = remaining === 0 && !isReserved;
+            const badgeClass = getDisciplineBadgeClass(s.discipline);
+            const initials = getCoachInitials(s.coach);
+
+            let spotStatusHtml = '';
+            if (isReserved) {
+                spotStatusHtml = `<span class="inline-flex items-center gap-1 text-xs font-extrabold text-brand-royal"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Spot Reserved</span>`;
+            } else if (remaining === 0) {
+                spotStatusHtml = `<span class="inline-flex items-center gap-1 text-xs font-extrabold text-brand-urgent"><span class="w-2 h-2 rounded-full bg-brand-urgent"></span> Waitlist Only • 0/${s.capacity} open</span>`;
+            } else if (remaining <= 2) {
+                spotStatusHtml = `<span class="inline-flex items-center gap-1 text-xs font-extrabold text-brand-urgent"><span class="w-2 h-2 rounded-full bg-brand-urgent animate-pulse"></span> ${remaining} spots left (${s.capacity} cap)</span>`;
+            } else {
+                spotStatusHtml = `<span class="inline-flex items-center gap-1 text-xs font-bold text-brand-emerald"><span class="w-2 h-2 rounded-full bg-brand-emerald"></span> ${remaining} of ${s.capacity} spots open</span>`;
+            }
+
+            let actionBtnHtml = '';
+            if (isReserved) {
+                actionBtnHtml = `
+                    <button type="button" onclick="handleSessionAction('${s.id}')"
+                        class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-red-50 text-brand-emerald hover:text-brand-urgent border border-emerald-200 hover:border-red-200 transition cursor-pointer inline-flex items-center gap-1.5">
+                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                        <span>Joined • Release</span>
+                    </button>`;
+            } else if (isFull) {
+                actionBtnHtml = `
+                    <button type="button" onclick="handleSessionAction('${s.id}')"
+                        class="px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5 ${isWaitlisted ? 'bg-red-50 text-brand-urgent border border-red-200' : 'bg-brand-subtle hover:bg-red-50 text-brand-ink hover:text-brand-urgent border border-brand-border hover:border-red-200'}">
+                        <i data-lucide="clock-alert" class="w-3.5 h-3.5"></i>
+                        <span>${isWaitlisted ? 'On Waitlist ✓' : 'Join Waitlist'}</span>
+                    </button>`;
+            } else {
+                actionBtnHtml = `
+                    <button type="button" onclick="handleSessionAction('${s.id}')"
+                        class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-royal hover:bg-blue-800 text-white shadow-2xs transition cursor-pointer inline-flex items-center gap-1.5">
+                        <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+                        <span>Reserve Spot</span>
+                    </button>`;
+            }
+
+            return `
+                <article class="bg-brand-surface border rounded-2xl p-4 sm:p-5 shadow-2xs hover:shadow-sm transition ${isReserved ? 'border-brand-royal ring-2 ring-blue-600/10' : 'border-brand-border hover:border-blue-200'}">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <!-- Time Block + Session Details -->
+                        <div class="flex items-start gap-4 min-w-0">
+                            <div class="bg-brand-subtle border border-brand-border rounded-xl px-3 py-2 text-center shrink-0 min-w-[84px]">
+                                <div class="font-display font-extrabold text-sm sm:text-base text-brand-ink">${s.startTime}</div>
+                                <div class="text-[10px] font-semibold text-brand-muted">to ${s.endTime}</div>
+                                <div class="mt-1 inline-block text-[10px] font-extrabold text-brand-royal bg-blue-50 border border-blue-200 px-1.5 py-0.2 rounded">
+                                    ${s.durationMins} min
+                                </div>
+                            </div>
+
+                            <div class="space-y-1.5 min-w-0">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${badgeClass}">
+                                        ${s.disciplineLabel}
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-brand-secondary inline-flex items-center gap-1">
+                                        <i data-lucide="map-pin" class="w-3 h-3 text-brand-muted"></i>
+                                        ${s.zone}
+                                    </span>
+                                </div>
+
+                                <h3 class="font-display font-bold text-base sm:text-lg text-brand-ink leading-snug">
+                                    ${s.title}
+                                </h3>
+
+                                <div class="flex flex-wrap items-center gap-3 text-xs text-brand-secondary">
+                                    <span class="inline-flex items-center gap-1.5 font-semibold text-brand-ink">
+                                        <span class="w-5 h-5 rounded-md bg-brand-ink text-white text-[10px] font-extrabold flex items-center justify-center">${initials}</span>
+                                        Coach ${s.coach}
+                                    </span>
+                                    ${renderIntensityMeter(s.intensity)}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Availability & Action -->
+                        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2.5 pt-3 sm:pt-0 border-t sm:border-t-0 border-brand-border shrink-0">
+                            ${spotStatusHtml}
+                            ${actionBtnHtml}
+                        </div>
+                    </div>
+                </article>`;
+        }
+
+        function renderMainSchedule() {
+            const container = document.getElementById('schedule-main-content');
+            const headingEl = document.getElementById('schedule-feed-heading');
+            const countEl = document.getElementById('day-session-count');
+            const filterLabelEl = document.getElementById('schedule-active-filters-label');
+
+            const dayMeta = weekDaysMeta.find(d => d.key === state.selectedDay) || weekDaysMeta[0];
+            const discLabel = disciplinesMeta.find(d => d.key === state.discipline)?.label || 'All Disciplines';
+
+            const filterNotes = [discLabel];
+            if (state.timeBlock !== 'ALL') filterNotes.push(state.timeBlock.toLowerCase());
+            if (state.coach !== 'ALL') filterNotes.push(state.coach);
+            if (state.openSpotsOnly) filterNotes.push('open spots only');
+            if (state.searchQuery.trim()) filterNotes.push(`"${state.searchQuery.trim()}"`);
+            filterLabelEl.textContent = filterNotes.join(' • ');
+
+            if (state.viewMode === 'DAY') {
+                const daySessions = sessionsCatalog.filter(s => matchesFilters({ ...s }, { ignoreDay: false }));
+                headingEl.textContent = `${dayMeta.label}, ${dayMeta.dateNum} Sessions`;
+                countEl.textContent = `${daySessions.length} ${daySessions.length === 1 ? 'session' : 'sessions'} shown`;
+
+                if (daySessions.length === 0) {
+                    container.innerHTML = `
+                        <div class="bg-brand-surface border border-brand-border rounded-2xl p-8 text-center space-y-3">
+                            <p class="text-sm font-bold text-brand-ink">No classes match your current filters on ${dayMeta.label}.</p>
+                            <p class="text-xs text-brand-secondary">Try switching days, clearing the coach/time filter, or turning off "Show Only Open Spots".</p>
+                            <button type="button" onclick="resetScheduleFilters()" class="px-4 py-2 rounded-xl bg-brand-royal text-white text-xs font-bold cursor-pointer">
+                                Reset All Filters
+                            </button>
+                        </div>`;
+                } else {
+                    container.innerHTML = daySessions.map(renderSessionCard).join('');
+                }
+            } else {
+                // Full-Week Grid Overview
+                const allMatching = sessionsCatalog.filter(s => matchesFilters(s, { ignoreDay: true }));
+                headingEl.textContent = 'Full-Week Grid Overview (Mon – Sun)';
+                countEl.textContent = `${allMatching.length} weekly ${allMatching.length === 1 ? 'session' : 'sessions'} shown`;
+
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                        ${weekDaysMeta.map(d => {
+                            const items = allMatching.filter(s => s.day === d.key);
+                            return `
+                                <div class="bg-brand-surface border border-brand-border rounded-2xl p-4 shadow-2xs space-y-3">
+                                    <div class="flex items-center justify-between border-b border-brand-border pb-2">
+                                        <div>
+                                            <span class="font-display font-extrabold text-sm text-brand-ink">${d.label}</span>
+                                            <span class="text-[11px] font-semibold text-brand-muted ml-1.5">${d.dateNum}</span>
+                                        </div>
+                                        <span class="text-[11px] font-bold text-brand-secondary">${items.length} classes</span>
+                                    </div>
+                                    ${items.length === 0
+                                        ? `<p class="text-xs text-brand-muted py-4 text-center">No matching sessions</p>`
+                                        : `<div class="space-y-2.5">
+                                            ${items.map(s => {
+                                                const isReserved = state.reservedIds.has(s.id);
+                                                const remaining = getRemainingSpots(s);
+                                                return `
+                                                    <div class="p-3 rounded-xl bg-brand-subtle/60 border ${isReserved ? 'border-brand-royal bg-blue-50/40' : 'border-brand-border'} space-y-1.5">
+                                                        <div class="flex items-center justify-between text-[11px] font-bold">
+                                                            <span class="text-brand-ink">${s.startTime} • ${s.durationMins}m</span>
+                                                            <span class="${remaining > 0 ? 'text-brand-emerald' : 'text-brand-urgent'}">${remaining > 0 ? `${remaining} open` : 'Waitlist'}</span>
+                                                        </div>
+                                                        <div class="font-display font-bold text-xs text-brand-ink leading-snug">${s.title}</div>
+                                                        <div class="flex items-center justify-between pt-1">
+                                                            <span class="text-[10px] text-brand-secondary truncate max-w-[120px]">${s.coach}</span>
+                                                            <button type="button" onclick="handleSessionAction('${s.id}')"
+                                                                class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition cursor-pointer ${isReserved ? 'bg-emerald-100 text-brand-emerald' : 'bg-brand-royal hover:bg-blue-800 text-white'}">
+                                                                ${isReserved ? 'Reserved ✓' : (remaining > 0 ? 'Reserve' : 'Waitlist')}
+                                                            </button>
+                                                        </div>
+                                                    </div>`;
+                                            }).join('')}
+                                        </div>`}
+                                </div>`;
+                        }).join('')}
+                    </div>`;
+            }
+
+            lucide.createIcons();
+        }
+
+        // --- 5. MY RESERVED SESSIONS SIDEBAR & RECOVERY TIP ---
+        function renderReservedSidebar() {
+            const listEl = document.getElementById('reserved-sessions-list');
+            const badgeEl = document.getElementById('reserved-badge-count');
+            const countEl = document.getElementById('sidebar-booked-count');
+            const minsEl = document.getElementById('sidebar-total-minutes');
+            const clearBtn = document.getElementById('clear-reservations-btn');
+
+            const reservedSessions = Array.from(state.reservedIds)
+                .map(id => getSessionById(id))
+                .filter(Boolean);
+
+            const totalMinutes = reservedSessions.reduce((acc, s) => acc + s.durationMins, 0);
+
+            badgeEl.textContent = `${reservedSessions.length} Booked`;
+            countEl.textContent = String(reservedSessions.length);
+            minsEl.textContent = `${totalMinutes} min`;
+
+            if (reservedSessions.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            if (reservedSessions.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-5 rounded-xl bg-brand-subtle/60 border border-dashed border-brand-border text-center space-y-1">
+                        <p class="text-xs font-bold text-brand-ink">No sessions reserved yet</p>
+                        <p class="text-[11px] text-brand-secondary">Tap “Reserve Spot” on any class to add it to your weekly plan.</p>
+                    </div>`;
+                return;
+            }
+
+            listEl.innerHTML = reservedSessions.map(s => `
+                <div class="p-3 rounded-xl bg-brand-subtle/70 border border-brand-border flex items-center justify-between gap-2.5">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 text-[10px] font-extrabold text-brand-royal">
+                            <span>${s.day}</span>
+                            <span>•</span>
+                            <span>${s.startTime}–${s.endTime}</span>
+                            <span class="text-brand-muted font-semibold">(${s.durationMins}m)</span>
+                        </div>
+                        <div class="font-display font-bold text-xs text-brand-ink truncate mt-0.5">${s.title}</div>
+                        <div class="text-[10px] text-brand-secondary truncate">${s.coach} • ${s.zone}</div>
+                    </div>
+                    <button type="button" onclick="releaseReservation('${s.id}')" title="Release spot"
+                        class="shrink-0 px-2.5 py-1.5 rounded-lg bg-white hover:bg-red-50 border border-brand-border hover:border-red-200 text-[11px] font-bold text-brand-secondary hover:text-brand-urgent transition cursor-pointer">
+                        Cancel
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function cycleRecoveryTip() {
+            state.tipIndex = (state.tipIndex + 1) % recoveryTips.length;
+            const tip = recoveryTips[state.tipIndex];
+            document.getElementById('recovery-tip-title').textContent = tip.title;
+            document.getElementById('recovery-tip-body').textContent = tip.body;
+            showToast('Updated daily readiness tip');
+        }
+
+        // --- 6. TRIAL PASS MODAL, NEWSLETTER & TOAST ---
+        function openBookingModal() {
+            document.getElementById('booking-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+        }
+
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('trial-name').value.trim() || 'Guest';
+            const discVal = document.getElementById('trial-discipline').value;
+            const winVal = document.getElementById('trial-window').value;
+            closeBookingModal();
+            document.getElementById('booking-form').reset();
+            showToast(`Trial pass confirmed for ${nameVal} (${discVal}, ${winVal})`);
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('newsletter-email');
+            const fb = document.getElementById('newsletter-feedback');
+            fb.textContent = `✓ Subscribed ${input.value.trim()} to Vanguard Athletic dispatches.`;
+            fb.classList.remove('hidden');
+            input.value = '';
+            showToast('Subscribed to Vanguard Performance Dispatch');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-nav').classList.add('hidden');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-banner');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window._vgScheduleToast);
+            window._vgScheduleToast = setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            populateCoachSelect();
+            renderCapacityBar();
+            renderWeekDays();
+            renderDisciplinePills();
+            renderMainSchedule();
+            renderReservedSidebar();
+
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-nav').classList.toggle('hidden');
+            });
+
+            ['global-search-input', 'mobile-search-input'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', (e) => {
+                        state.searchQuery = e.target.value;
+                        renderMainSchedule();
+                    });
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeBookingModal();
+            });
+
+            document.getElementById('booking-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'booking-modal') closeBookingModal();
+            });
+        });
+    </script>
+</body>
+</html>

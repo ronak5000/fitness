@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VANGUARD ATHLETIC | Strength, Conditioning & Recovery Club</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            canvas: '#F8FAFC',
+                            surface: '#FFFFFF',
+                            subtle: '#F1F5F9',
+                            border: '#E2E8F0',
+                            ink: '#0F172A',
+                            secondary: '#475569',
+                            muted: '#64748B',
+                            royal: '#1D4ED8',
+                            emerald: '#059669',
+                            amber: '#D97706',
+                            coral: '#EA580C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Enforce tabular figures for timers, metrics, pricing, and schedules */
+        .tabular-nums-data {
+            font-variant-numeric: tabular-nums;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-brand-canvas text-brand-ink font-sans antialiased selection:bg-brand-royal selection:text-white">
+
+    <!-- ==================== 1. TOP UTILITY & LIVE CLUB CAPACITY BAR ==================== -->
+    <div class="bg-brand-surface border-b border-brand-border text-xs tabular-nums-data">
+        <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+            <!-- Zone Capacity Pills & Filter -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 xl:pb-0">
+                <span class="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-brand-emerald bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-brand-emerald animate-pulse"></span>
+                    LIVE FLOOR CAPACITY
+                </span>
+
+                <div id="capacity-zones-container" class="flex items-center gap-2 shrink-0">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <button type="button" onclick="refreshZoneCapacity()" title="Refresh Live Sensor Telemetry"
+                    class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-subtle hover:bg-blue-50 border border-brand-border hover:border-blue-200 text-[11px] font-bold text-brand-secondary hover:text-brand-royal transition cursor-pointer">
+                    <i id="capacity-refresh-icon" data-lucide="refresh-cw" class="w-3 h-3"></i>
+                    <span id="capacity-last-sync">Synced just now</span>
+                </button>
+            </div>
+
+            <!-- Club Hours & Quick Trial Trigger -->
+            <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3 text-[11px] text-brand-secondary">
+                <span class="inline-flex items-center gap-1.5 font-semibold">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-royal"></i>
+                    <span>Mon–Sat 05:00–22:30 • Sun 06:30–20:00</span>
+                </span>
+                <button type="button" onclick="openBookingModal({ mode: 'TRIAL' })"
+                    class="inline-flex items-center gap-1 font-extrabold text-brand-royal hover:underline cursor-pointer">
+                    <span>Book Trial Pass</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. STICKY NAVIGATION HEADER ==================== -->
+    <header class="bg-brand-surface/95 backdrop-blur-md border-b border-brand-border sticky top-0 z-40 shadow-2xs">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+            <!-- Geometric Brand Emblem + VANGUARD ATHLETIC Wordmark -->
+            <div class="flex items-center gap-6 lg:gap-8 shrink-0">
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-royal to-blue-800 flex items-center justify-center shadow-md shadow-blue-600/20 group-hover:scale-105 transition" aria-hidden="true">
+                        <!-- Custom Geometric Vanguard Emblem SVG -->
+                        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 5l8 14 8-14"></path>
+                            <path d="M8.5 5L12 11l3.5-6"></path>
+                        </svg>
+                    </div>
+                    <div class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-brand-ink leading-none">
+                        VANGUARD <span class="text-brand-royal">ATHLETIC</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+                    <a href="#hero-section" class="px-3 py-2 rounded-lg text-sm font-bold text-brand-royal bg-blue-50 transition">Home</a>
+                    <a href="#programs-section" class="px-3 py-2 rounded-lg text-sm font-semibold text-brand-secondary hover:text-brand-ink hover:bg-brand-subtle transition">Programs</a>
+                    <a href="#schedule-section" class="px-3 py-2 rounded-lg text-sm font-semibold text-brand-secondary hover:text-brand-ink hover:bg-brand-subtle transition">Schedule</a>
+                    <a href="#coaches-section" class="px-3 py-2 rounded-lg text-sm font-semibold text-brand-secondary hover:text-brand-ink hover:bg-brand-subtle transition">Coaches</a>
+                    <a href="#membership-section" class="px-3 py-2 rounded-lg text-sm font-semibold text-brand-secondary hover:text-brand-ink hover:bg-brand-subtle transition">Membership</a>
+                    <a href="#footer-section" class="px-3 py-2 rounded-lg text-sm font-semibold text-brand-secondary hover:text-brand-ink hover:bg-brand-subtle transition">Join</a>
+                </nav>
+            </div>
+
+            <!-- Right Controls: Search/Filter Bar, Primary CTA, Mobile Menu -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="relative hidden sm:block">
+                    <i data-lucide="search" class="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input id="global-search-input" type="search" placeholder="Search programs, classes, coaches..."
+                        class="bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-full pl-9 pr-4 py-1.5 text-xs text-brand-ink placeholder:text-brand-muted w-44 md:w-56 xl:w-64 transition">
+                </div>
+
+                <button type="button" onclick="openBookingModal({ mode: 'TRIAL' })"
+                    class="bg-brand-royal hover:bg-blue-800 text-white text-xs font-bold px-4 py-2 rounded-full shadow-xs transition cursor-pointer shrink-0">
+                    Start Free Trial
+                </button>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu"
+                    class="lg:hidden p-2 rounded-lg bg-brand-subtle border border-brand-border text-brand-ink hover:bg-slate-200 cursor-pointer">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-nav" class="hidden lg:hidden bg-brand-surface border-t border-brand-border px-4 py-3 space-y-3 shadow-lg">
+            <input id="mobile-search-input" type="search" placeholder="Search programs, classes, coaches..."
+                class="w-full bg-brand-subtle border border-brand-border rounded-xl px-3.5 py-2 text-xs text-brand-ink">
+            <div class="grid grid-cols-3 gap-2 text-center text-xs font-semibold">
+                <a href="#hero-section" onclick="closeMobileMenu()" class="bg-blue-50 border border-blue-200 text-brand-royal font-bold py-2 rounded-lg">Home</a>
+                <a href="#programs-section" onclick="closeMobileMenu()" class="bg-brand-subtle text-brand-ink py-2 rounded-lg">Programs</a>
+                <a href="#schedule-section" onclick="closeMobileMenu()" class="bg-brand-subtle text-brand-ink py-2 rounded-lg">Schedule</a>
+                <a href="#coaches-section" onclick="closeMobileMenu()" class="bg-brand-subtle text-brand-ink py-2 rounded-lg">Coaches</a>
+                <a href="#membership-section" onclick="closeMobileMenu()" class="bg-brand-subtle text-brand-ink py-2 rounded-lg">Membership</a>
+                <a href="#footer-section" onclick="closeMobileMenu()" class="bg-brand-subtle text-brand-ink py-2 rounded-lg">Join</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="max-w-7xl mx-auto px-4 py-7 space-y-14">
+
+        <!-- ==================== 3. EDITORIAL HERO & LIVE CLASS SPOTLIGHT ==================== -->
+        <section id="hero-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+            <!-- Left 7 Cols: Editorial Headline, Value Prop, CTAs, Key Facility Metrics & Feature Visual -->
+            <div class="lg:col-span-7 bg-brand-surface border border-brand-border rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-orange-50 border border-orange-200 text-brand-coral text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                            Athletic Performance & Recovery Club
+                        </span>
+                        <span class="bg-blue-50 border border-blue-200 text-brand-royal text-[11px] font-bold px-2.5 py-1 rounded-full">
+                            Sports Science & Strength
+                        </span>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-brand-ink tracking-tight leading-[1.08]">
+                        Train With Precision. Recover Like a Pro.
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-brand-secondary leading-relaxed max-w-2xl">
+                        Vanguard Athletic pairs competition-grade strength platforms, metabolic turf conditioning, and contrast recovery suites under one roof—coached in tight-knit small groups with measurable progression.
+                    </p>
+
+                    <!-- Primary & Secondary CTAs -->
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <button type="button" onclick="openBookingModal({ mode: 'TRIAL' })"
+                            class="bg-brand-royal hover:bg-blue-800 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-xl shadow-sm transition cursor-pointer inline-flex items-center gap-2">
+                            <span>Book a Trial Session</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <a href="#programs-section"
+                            class="bg-brand-subtle hover:bg-slate-200 border border-brand-border text-brand-ink text-xs sm:text-sm font-bold px-5 py-3 rounded-xl transition inline-flex items-center gap-2">
+                            <span>Explore Programs</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Key Facility Metrics Strip -->
+                <div class="grid grid-cols-3 gap-3 pt-4 border-t border-brand-border tabular-nums-data">
+                    <div class="bg-brand-subtle/70 border border-brand-border rounded-xl p-3 sm:p-3.5">
+                        <div class="font-display font-extrabold text-xl sm:text-2xl text-brand-ink">28,000</div>
+                        <div class="text-[11px] font-semibold text-brand-secondary mt-0.5">Sq. Ft. Training Floor</div>
+                    </div>
+                    <div class="bg-brand-subtle/70 border border-brand-border rounded-xl p-3 sm:p-3.5">
+                        <div class="font-display font-extrabold text-xl sm:text-2xl text-brand-royal">45+</div>
+                        <div class="text-[11px] font-semibold text-brand-secondary mt-0.5">Weekly Coached Classes</div>
+                    </div>
+                    <div class="bg-brand-subtle/70 border border-brand-border rounded-xl p-3 sm:p-3.5">
+                        <div class="font-display font-extrabold text-xl sm:text-2xl text-brand-emerald">1:8</div>
+                        <div class="text-[11px] font-semibold text-brand-secondary mt-0.5">Small-Group Ratio</div>
+                    </div>
+                </div>
+
+                <!-- Editorial Facility Banner Photo -->
+                <div class="relative rounded-2xl overflow-hidden border border-brand-border aspect-[21/9] bg-slate-900">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=80"
+                         onerror="this.src='https://placehold.co/1200x520/E2E8F0/0F172A?text=VANGUARD+ATHLETIC+TRAINING+FLOOR'"
+                         alt="Vanguard Athletic strength racks and performance floor"
+                         class="w-full h-full object-cover object-center opacity-95">
+                    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-900/35 to-transparent flex items-end p-4 sm:p-5">
+                        <div class="text-white text-xs">
+                            <span class="font-extrabold uppercase tracking-wider text-amber-300 block">Flagship Performance Floor</span>
+                            <span class="font-medium text-slate-200">16 Calibrated Competition Racks • 40m Sprint Turf • Cold Plunge & Infrared Suite</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right 5 Cols: Today's Featured Classes & Live Slot Status -->
+            <aside class="lg:col-span-5 bg-brand-surface border border-brand-border rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-5 tabular-nums-data">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-brand-border pb-3.5">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-coral flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-brand-coral animate-ping"></span>
+                                LIVE CLASS BOOKING
+                            </span>
+                            <h2 class="font-display text-xl font-bold text-brand-ink mt-0.5">
+                                Today’s Featured Classes
+                            </h2>
+                        </div>
+                        <span class="text-xs font-bold text-brand-secondary bg-brand-subtle border border-brand-border px-2.5 py-1 rounded-lg">
+                            Mon, Dec 7
+                        </span>
+                    </div>
+
+                    <div id="featured-classes-list" class="space-y-3">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-brand-border flex items-center justify-between text-xs">
+                    <span id="reserved-spots-summary" class="font-bold text-brand-emerald">0 spots reserved today</span>
+                    <a href="#schedule-section" class="font-extrabold text-brand-royal hover:underline inline-flex items-center gap-1">
+                        Full Weekly Timetable <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+            </aside>
+        </section>
+
+        <!-- ==================== 4. TRAINING DISCIPLINES / PROGRAMS GRID ==================== -->
+        <section id="programs-section" class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-brand-border pb-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-brand-royal">Structured Training Tracks</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-brand-ink mt-0.5">
+                        Training Disciplines & Programs
+                    </h2>
+                    <p class="text-xs sm:text-sm text-brand-secondary mt-1">
+                        Periodized blocks built by strength & conditioning specialists for sustainable power, stamina, and longevity.
+                    </p>
+                </div>
+
+                <!-- Discipline Filter Pills -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+                    <button type="button" onclick="setProgramFilter('ALL')" data-prog-filter="ALL"
+                        class="prog-pill bg-brand-ink text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition cursor-pointer shrink-0">All</button>
+                    <button type="button" onclick="setProgramFilter('STRENGTH')" data-prog-filter="STRENGTH"
+                        class="prog-pill bg-brand-surface border border-brand-border hover:bg-brand-subtle text-brand-secondary text-xs font-semibold px-3.5 py-1.5 rounded-full transition cursor-pointer shrink-0">Strength & Hypertrophy</button>
+                    <button type="button" onclick="setProgramFilter('CONDITIONING')" data-prog-filter="CONDITIONING"
+                        class="prog-pill bg-brand-surface border border-brand-border hover:bg-brand-subtle text-brand-secondary text-xs font-semibold px-3.5 py-1.5 rounded-full transition cursor-pointer shrink-0">Athletic Conditioning</button>
+                    <button type="button" onclick="setProgramFilter('RECOVERY')" data-prog-filter="RECOVERY"
+                        class="prog-pill bg-brand-surface border border-brand-border hover:bg-brand-subtle text-brand-secondary text-xs font-semibold px-3.5 py-1.5 rounded-full transition cursor-pointer shrink-0">Mobility & Recovery</button>
+                    <button type="button" onclick="setProgramFilter('COACHING')" data-prog-filter="COACHING"
+                        class="prog-pill bg-brand-surface border border-brand-border hover:bg-brand-subtle text-brand-secondary text-xs font-semibold px-3.5 py-1.5 rounded-full transition cursor-pointer shrink-0">Personal Coaching</button>
+                </div>
+            </div>
+
+            <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 tabular-nums-data">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== 5. INTERACTIVE WEEKLY SCHEDULE & TRAINER SPOTLIGHT ==================== -->
+        <section id="schedule-section" class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+            <!-- Left 7 Cols: Interactive Weekly Class Timetable -->
+            <div class="lg:col-span-7 bg-brand-surface border border-brand-border rounded-2xl p-5 sm:p-6 shadow-sm space-y-5 tabular-nums-data">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-border pb-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-royal">Live Timetable</span>
+                        <h2 class="font-display text-2xl font-bold text-brand-ink mt-0.5">Weekly Class Schedule</h2>
+                    </div>
+
+                    <!-- Discipline Filter for Schedule -->
+                    <select id="schedule-discipline-select" onchange="setScheduleDiscipline(this.value)" aria-label="Filter schedule by discipline"
+                        class="bg-brand-subtle border border-brand-border focus:border-brand-royal focus:outline-none rounded-xl px-3 py-1.5 text-xs font-bold text-brand-ink cursor-pointer self-start sm:self-auto">
+                        <option value="ALL">All Disciplines</option>
+                        <option value="STRENGTH">Strength & Hypertrophy</option>
+                        <option value="CONDITIONING">Athletic Conditioning</option>
+                        <option value="RECOVERY">Mobility & Recovery</option>
+                        <option value="COACHING">Personal Coaching</option>
+                    </select>
+                </div>
+
+                <!-- Day Pills (Mon - Sun) -->
+                <div id="schedule-days-bar" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <!-- Class Rows Container -->
+                <div id="schedule-rows-container" class="space-y-3">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Right 5 Cols: Coach / Trainer Spotlight -->
+            <aside id="coaches-section" class="lg:col-span-5 bg-brand-surface border border-brand-border rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-brand-border pb-3.5">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emerald">Performance Staff</span>
+                        <h2 class="font-display text-2xl font-bold text-brand-ink mt-0.5">Coach Spotlight</h2>
+                    </div>
+                    <span class="text-[11px] font-bold text-brand-muted">CSCS • EXOS • FRC</span>
+                </div>
+
+                <div id="coaches-list" class="space-y-3.5">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </aside>
+        </section>
+
+        <!-- ==================== 6. TRANSPARENT MEMBERSHIP PLANS & RECOVERY / FACILITY HIGHLIGHTS ==================== -->
+        <section id="membership-section" class="space-y-8 tabular-nums-data">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-brand-border pb-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-brand-royal">Transparent Pricing</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-brand-ink mt-0.5">
+                        Membership Plans
+                    </h2>
+                    <p class="text-xs sm:text-sm text-brand-secondary mt-1">
+                        No hidden initiation fees. Switch between monthly flexibility and annual member savings.
+                    </p>
+                </div>
+
+                <!-- Monthly vs Annual Billing Toggle -->
+                <div class="inline-flex items-center bg-brand-surface border border-brand-border p-1 rounded-xl shadow-2xs self-start md:self-auto">
+                    <button type="button" id="billing-monthly-btn" onclick="setBillingCycle('MONTHLY')"
+                        class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-royal text-white transition cursor-pointer">
+                        Monthly Billing
+                    </button>
+                    <button type="button" id="billing-annual-btn" onclick="setBillingCycle('ANNUAL')"
+                        class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-brand-secondary hover:text-brand-ink transition cursor-pointer flex items-center gap-1.5">
+                        <span>Annual Billing</span>
+                        <span class="bg-emerald-100 text-brand-emerald text-[10px] font-extrabold px-1.5 py-0.5 rounded">Save 20%</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3 Membership Tiers -->
+            <div id="membership-cards-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Recovery & Facility Highlights Sub-Section -->
+            <div class="bg-brand-surface border border-brand-border rounded-2xl p-6 sm:p-7 shadow-sm space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-brand-border pb-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emerald">Recovery & Performance Lab</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink mt-0.5">
+                            Built for Output & Restoration
+                        </h3>
+                    </div>
+                    <span class="text-xs font-bold text-brand-secondary">Included in Performance & All-Access tiers</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Amenity 1: Contrast Therapy -->
+                    <div class="rounded-2xl border border-brand-border bg-brand-subtle/50 overflow-hidden flex flex-col">
+                        <div class="aspect-[16/9] overflow-hidden bg-slate-200">
+                            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80"
+                                 onerror="this.src='https://placehold.co/600x340/E2E8F0/0F172A?text=CONTRAST+THERAPY+SUITE'"
+                                 alt="Cedar sauna and cold plunge recovery suite"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-4 space-y-1.5">
+                            <span class="text-[10px] font-extrabold uppercase text-brand-emerald">Contrast Therapy</span>
+                            <h4 class="font-display font-bold text-base text-brand-ink">Cold Plunge (7°C) & Finnish Sauna (90°C)</h4>
+                            <p class="text-xs text-brand-secondary leading-relaxed">
+                                Guided thermal contrast circuits to reduce soreness, down-regulate nervous system fatigue, and speed between-session recovery.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Amenity 2: Olympic Platforms -->
+                    <div class="rounded-2xl border border-brand-border bg-brand-subtle/50 overflow-hidden flex flex-col">
+                        <div class="aspect-[16/9] overflow-hidden bg-slate-200">
+                            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"
+                                 onerror="this.src='https://placehold.co/600x340/E2E8F0/0F172A?text=OLYMPIC+LIFTING+PLATFORMS'"
+                                 alt="Olympic weightlifting platforms and barbells"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-4 space-y-1.5">
+                            <span class="text-[10px] font-extrabold uppercase text-brand-royal">Strength Hall</span>
+                            <h4 class="font-display font-bold text-base text-brand-ink">Competition Platforms & Velocity Sensors</h4>
+                            <p class="text-xs text-brand-secondary leading-relaxed">
+                                Calibrated kilo plates, dual-pulley functional towers, and bar-velocity trackers for measurable force and hypertrophy progress.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Amenity 3: Performance Lab -->
+                    <div class="rounded-2xl border border-brand-border bg-brand-subtle/50 overflow-hidden flex flex-col">
+                        <div class="aspect-[16/9] overflow-hidden bg-slate-200">
+                            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=80"
+                                 onerror="this.src='https://placehold.co/600x340/E2E8F0/0F172A?text=PERFORMANCE+TESTING+LAB'"
+                                 alt="Athletic testing and movement screening"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-4 space-y-1.5">
+                            <span class="text-[10px] font-extrabold uppercase text-brand-coral">Performance Lab</span>
+                            <h4 class="font-display font-bold text-base text-brand-ink">VO2, Force-Plate & Movement Screening</h4>
+                            <p class="text-xs text-brand-secondary leading-relaxed">
+                                Quarterly jump-asymmetry diagnostics, aerobic threshold testing, and individualized training load reviews every 8 weeks.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. MEMBER TRANSFORMATIONS / TESTIMONIALS & FAQ ACCORDION ==================== -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+            <!-- Left 6 Cols: Member Stories / Testimonials -->
+            <div class="lg:col-span-6 space-y-4">
+                <div class="border-b border-brand-border pb-3">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emerald">Member Results</span>
+                    <h2 class="font-display text-2xl font-bold text-brand-ink mt-0.5">Member Transformations</h2>
+                </div>
+
+                <div class="space-y-3.5 tabular-nums-data">
+                    <article class="bg-brand-surface border border-brand-border rounded-2xl p-5 shadow-2xs space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-bold text-sm text-brand-ink">Nikhil Deshmukh</h3>
+                                <p class="text-[11px] text-brand-muted">Performance Member • 9 Months at Vanguard</p>
+                            </div>
+                            <span class="bg-emerald-50 border border-emerald-200 text-brand-emerald text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                                +42 kg Squat • Sub-42 10K
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-brand-secondary leading-relaxed">
+                            “Moving from random gym workouts to structured strength blocks and sled intervals transformed my durability. I finished my autumn half-marathon with zero knee flare-ups.”
+                        </p>
+                    </article>
+
+                    <article class="bg-brand-surface border border-brand-border rounded-2xl p-5 shadow-2xs space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-bold text-sm text-brand-ink">Hannah Lindholm</h3>
+                                <p class="text-[11px] text-brand-muted">All-Access + Recovery Member • 14 Months</p>
+                            </div>
+                            <span class="bg-blue-50 border border-blue-200 text-brand-royal text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                                6 Unassisted Pull-Ups • Better Sleep
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-brand-secondary leading-relaxed">
+                            “The 1:8 coaching ratio means someone actually cues your posture on every set. Evening sauna and cold plunge sessions have become my favorite way to unwind after work.”
+                        </p>
+                    </article>
+
+                    <article class="bg-brand-surface border border-brand-border rounded-2xl p-5 shadow-2xs space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-bold text-sm text-brand-ink">Devon Alverez</h3>
+                                <p class="text-[11px] text-brand-muted">1-on-1 & Small-Group Athlete • 6 Months</p>
+                            </div>
+                            <span class="bg-orange-50 border border-orange-200 text-brand-coral text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                                -6.4% Body Fat • Peak Sprint Speed
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-brand-secondary leading-relaxed">
+                            “Clean, calm, and serious without ego. The coaches track real numbers every week so you never guess whether your program is working.”
+                        </p>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Right 6 Cols: Expandable FAQ Accordion -->
+            <div class="lg:col-span-6 space-y-4">
+                <div class="border-b border-brand-border pb-3">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-brand-royal">Common Questions</span>
+                    <h2 class="font-display text-2xl font-bold text-brand-ink mt-0.5">Frequently Asked Questions</h2>
+                </div>
+
+                <div id="faq-accordion" class="space-y-2.5">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 8. DAYLIGHT MULTI-COLUMN FOOTER & CONTACT/NEWSLETTER ==================== -->
+    <footer id="footer-section" class="bg-brand-surface border-t border-brand-border mt-16">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-brand-border">
+
+                <!-- Brand & Club Location -->
+                <div class="lg:col-span-4 space-y-3.5">
+                    <a href="#" class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-brand-royal flex items-center justify-center text-white">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 5l8 14 8-14"></path>
+                                <path d="M8.5 5L12 11l3.5-6"></path>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-lg text-brand-ink">VANGUARD <span class="text-brand-royal">ATHLETIC</span></span>
+                    </a>
+                    <p class="text-xs text-brand-secondary leading-relaxed">
+                        Evidence-based strength training, athletic conditioning, and contrast recovery in a bright, focused training environment.
+                    </p>
+                    <div class="text-xs text-brand-ink space-y-1.5 pt-1 tabular-nums-data">
+                        <div class="flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-brand-royal shrink-0 mt-0.5"></i>
+                            <span>410 Foundry Way, Performance District • Member Parking Included</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-brand-emerald shrink-0"></i>
+                            <span>Mon–Sat: 05:00–22:30 • Sun: 06:30–20:00</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-brand-muted shrink-0"></i>
+                            <span>concierge@vanguardathletic.example</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="lg:col-span-2 space-y-2.5 text-xs">
+                    <h4 class="font-extrabold text-brand-ink uppercase tracking-wider mb-3">Club</h4>
+                    <ul class="space-y-2 text-brand-secondary font-medium">
+                        <li><a href="#hero-section" class="hover:text-brand-royal transition">Home & Live Slots</a></li>
+                        <li><a href="#programs-section" class="hover:text-brand-royal transition">Training Programs</a></li>
+                        <li><a href="#schedule-section" class="hover:text-brand-royal transition">Weekly Schedule</a></li>
+                        <li><a href="#coaches-section" class="hover:text-brand-royal transition">Coaching Staff</a></li>
+                        <li><a href="#membership-section" class="hover:text-brand-royal transition">Membership & Recovery</a></li>
+                    </ul>
+                </div>
+
+                <!-- Programs Quick Links -->
+                <div class="lg:col-span-2 space-y-2.5 text-xs">
+                    <h4 class="font-extrabold text-brand-ink uppercase tracking-wider mb-3">Disciplines</h4>
+                    <ul class="space-y-2 text-brand-secondary font-medium">
+                        <li><a href="#programs-section" onclick="setProgramFilter('STRENGTH')" class="hover:text-brand-royal transition">Strength & Hypertrophy</a></li>
+                        <li><a href="#programs-section" onclick="setProgramFilter('CONDITIONING')" class="hover:text-brand-royal transition">Athletic Conditioning</a></li>
+                        <li><a href="#programs-section" onclick="setProgramFilter('RECOVERY')" class="hover:text-brand-royal transition">Mobility & Recovery</a></li>
+                        <li><a href="#programs-section" onclick="setProgramFilter('COACHING')" class="hover:text-brand-royal transition">1-on-1 Coaching</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter & Quick Inquiry -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="font-extrabold text-brand-ink text-xs uppercase tracking-wider">Performance Dispatch & Inquiry</h4>
+                    <p class="text-xs text-brand-secondary">
+                        Get weekly training block notes, recovery guides, and trial pass availability.
+                    </p>
+                    <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="space-y-2.5">
+                        <div class="flex gap-2">
+                            <input id="newsletter-email" type="email" required placeholder="Enter your email address"
+                                class="flex-1 bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-xl px-3.5 py-2 text-xs text-brand-ink">
+                            <button type="submit" class="bg-brand-royal hover:bg-blue-800 text-white font-bold text-xs px-4 py-2 rounded-xl transition shrink-0 cursor-pointer">
+                                Join List
+                            </button>
+                        </div>
+                        <p id="newsletter-feedback" class="hidden text-xs font-bold text-brand-emerald"></p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-brand-muted tabular-nums-data">
+                <p>© 2026 Vanguard Athletic Club. All rights reserved.</p>
+                <div class="flex gap-5 font-medium">
+                    <a href="#membership-section" class="hover:text-brand-ink">Membership Terms</a>
+                    <a href="#footer-section" class="hover:text-brand-ink">Facility Safety</a>
+                    <a href="#footer-section" class="hover:text-brand-ink">Privacy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== PROGRAM DETAILS MODAL ==================== -->
+    <div id="program-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="prog-modal-title">
+        <div class="bg-brand-surface border border-brand-border rounded-2xl max-w-xl w-full max-h-[88vh] overflow-y-auto shadow-2xl">
+            <div class="sticky top-0 bg-brand-surface/95 backdrop-blur border-b border-brand-border px-6 py-4 flex items-center justify-between">
+                <span id="prog-modal-badge" class="text-xs font-extrabold uppercase tracking-wider text-brand-royal">DISCIPLINE</span>
+                <button type="button" onclick="closeProgramModal()" aria-label="Close Program Details"
+                    class="p-1.5 rounded-lg bg-brand-subtle hover:bg-slate-200 text-brand-ink transition cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="prog-modal-body" class="p-6 space-y-5 tabular-nums-data">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TRIAL PASS / MEMBERSHIP BOOKING MODAL ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+        <div class="bg-brand-surface border border-brand-border rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-brand-border pb-3">
+                <div>
+                    <span id="booking-modal-kicker" class="text-[10px] font-extrabold uppercase tracking-wider text-brand-royal">VANGUARD ATHLETIC</span>
+                    <h3 id="booking-modal-title" class="font-display font-bold text-lg text-brand-ink">Start Your Free Trial Pass</h3>
+                </div>
+                <button type="button" onclick="closeBookingModal()" aria-label="Close Booking Modal"
+                    class="p-1.5 rounded-lg bg-brand-subtle hover:bg-slate-200 text-brand-ink transition cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <p id="booking-modal-subtitle" class="text-xs text-brand-secondary">
+                Includes one coached session, movement & goal check-in, and full club walkthrough.
+            </p>
+
+            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-3.5 text-xs">
+                <div>
+                    <label for="booking-name" class="block font-bold text-brand-ink mb-1">Full Name</label>
+                    <input id="booking-name" type="text" required placeholder="Rohan Verma"
+                        class="w-full bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-xl px-3.5 py-2 text-brand-ink">
+                </div>
+
+                <div>
+                    <label for="booking-email" class="block font-bold text-brand-ink mb-1">Email Address</label>
+                    <input id="booking-email" type="email" required placeholder="rohan@example.com"
+                        class="w-full bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-xl px-3.5 py-2 text-brand-ink">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="booking-plan" class="block font-bold text-brand-ink mb-1">Selected Plan / Pass</label>
+                        <select id="booking-plan" class="w-full bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-xl px-3 py-2 font-bold text-brand-ink cursor-pointer">
+                            <option value="Complimentary 1-Day Trial Pass">Complimentary 1-Day Trial Pass</option>
+                            <option value="Foundation Membership">Foundation Membership</option>
+                            <option value="Performance Membership">Performance Membership</option>
+                            <option value="All-Access + Recovery">All-Access + Recovery</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="booking-goal" class="block font-bold text-brand-ink mb-1">Primary Focus</label>
+                        <select id="booking-goal" class="w-full bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-xl px-3 py-2 font-bold text-brand-ink cursor-pointer">
+                            <option value="Strength & Hypertrophy">Strength & Hypertrophy</option>
+                            <option value="Athletic Conditioning">Athletic Conditioning</option>
+                            <option value="Mobility & Recovery">Mobility & Recovery</option>
+                            <option value="Personal Coaching">Personal Coaching</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="booking-time" class="block font-bold text-brand-ink mb-1">Preferred Visit Window</label>
+                    <select id="booking-time" class="w-full bg-brand-subtle border border-brand-border focus:bg-white focus:border-brand-royal focus:outline-none rounded-xl px-3 py-2 font-semibold text-brand-ink cursor-pointer">
+                        <option value="Morning (06:00 - 10:00)">Morning (06:00 – 10:00)</option>
+                        <option value="Midday (11:00 - 15:00)">Midday (11:00 – 15:00)</option>
+                        <option value="Evening Peak (17:30 - 21:00)">Evening Peak (17:30 – 21:00)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full bg-brand-royal hover:bg-blue-800 text-white font-bold text-xs sm:text-sm py-3 rounded-xl shadow-sm transition cursor-pointer">
+                    Confirm Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-banner" role="status" aria-live="polite"
+        class="fixed bottom-5 right-5 z-50 hidden bg-brand-ink text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 max-w-sm tabular-nums-data">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toast-text">Action confirmed</span>
+    </div>
+
+    <!-- ==================== VANILLA JAVASCRIPT APPLICATION ==================== -->
+    <script>
+        /**
+         * Core data for live club floor capacity zones, featured classes, training programs,
+         * weekly class timetable, coaches, membership plans, and FAQ items.
+         */
+        const capacityZones = [
+            { id: 'strength', name: 'Strength Floor', pct: 68, status: 'Moderate' },
+            { id: 'turf', name: 'Conditioning Turf', pct: 46, status: 'Open' },
+            { id: 'recovery', name: 'Recovery & Sauna', pct: 82, status: 'Filling Fast' }
+        ];
+
+        const featuredClasses = [
+            {
+                id: 'cls-1',
+                time: '18:00',
+                title: 'Barbell Strength & Power',
+                coach: 'Coach Tariq Al-Mansoor',
+                zone: 'Strength Floor',
+                spotsLeft: 3,
+                totalSpots: 12,
+                intensity: 'High Intensity'
+            },
+            {
+                id: 'cls-2',
+                time: '19:15',
+                title: 'Turf Engine & Threshold Intervals',
+                coach: 'Coach Priya Nair',
+                zone: 'Conditioning Turf',
+                spotsLeft: 5,
+                totalSpots: 16,
+                intensity: 'Peak Conditioning'
+            },
+            {
+                id: 'cls-3',
+                time: '20:30',
+                title: 'Contrast Recovery & Mobility Reset',
+                coach: 'Coach Claire Beaumont',
+                zone: 'Recovery & Sauna',
+                spotsLeft: 0,
+                totalSpots: 10,
+                intensity: 'Restorative'
+            }
+        ];
+
+        const programsData = [
+            {
+                id: 'prog-strength',
+                discipline: 'STRENGTH',
+                badgeLabel: 'Strength & Hypertrophy',
+                badgeClass: 'bg-blue-50 text-brand-royal border-blue-200',
+                title: 'Linear & Wave Strength Block',
+                duration: '60 Min',
+                level: 'All Levels',
+                cadence: '4x / Week • 8-Week Cycle',
+                summary: 'Progressive barbell, dumbbell, and machine hypertrophy built around clean technique, joint resilience, and tracked overload.',
+                outcomes: [
+                    'Structured squat, press, hinge, and row progressions with weekly RPE targets',
+                    'Accessory muscle balance for shoulder stability, posterior chain, and core stiffness',
+                    'Baseline strength testing at Week 1 and Week 8'
+                ]
+            },
+            {
+                id: 'prog-conditioning',
+                discipline: 'CONDITIONING',
+                badgeLabel: 'Athletic Conditioning',
+                badgeClass: 'bg-orange-50 text-brand-coral border-orange-200',
+                title: 'Metabolic Turf & Engine',
+                duration: '50 Min',
+                level: 'Intermediate–Adv',
+                cadence: '3–5x / Week • Rolling',
+                summary: 'Sled pushes, SkiErg/rower intervals, shuttle agility, and aerobic threshold work engineered for repeat sprint power.',
+                outcomes: [
+                    'Develops aerobic base without excessive joint impact',
+                    'Paced heart-rate and work-to-rest intervals coached in real time',
+                    'Ideal for runners, court/field athletes, and high-energy finishers'
+                ]
+            },
+            {
+                id: 'prog-recovery',
+                discipline: 'RECOVERY',
+                badgeLabel: 'Mobility & Recovery',
+                badgeClass: 'bg-emerald-50 text-brand-emerald border-emerald-200',
+                title: 'Articular Mobility & Sauna Contrast',
+                duration: '45 Min',
+                level: 'All Levels',
+                cadence: 'Daily Sessions • Guided',
+                summary: 'End-range joint control, thoracic and hip decompression, and guided sauna-to-plunge contrast protocols to restore readiness.',
+                outcomes: [
+                    'Unlocks stiff hips, ankles, and upper back after desk or training days',
+                    'Breath-led nervous system down-regulation for deeper sleep',
+                    'Safe for active deloads and return-to-training phases'
+                ]
+            },
+            {
+                id: 'prog-coaching',
+                discipline: 'COACHING',
+                badgeLabel: 'Personal Coaching',
+                badgeClass: 'bg-amber-50 text-brand-amber border-amber-200',
+                title: '1-on-1 Performance Blueprint',
+                duration: '60 Min',
+                level: 'Tailored',
+                cadence: 'Custom Weekly Cadence',
+                summary: 'Private movement screen, individualized programming, and direct coach accountability tailored to your timeline and sport.',
+                outcomes: [
+                    'Full biomechanics & strength asymmetry assessment on day one',
+                    'Custom block design synced with your travel, work, or competition calendar',
+                    'Bi-weekly check-ins and video form feedback'
+                ]
+            }
+        ];
+
+        const daysOfWeek = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+        const weeklyScheduleData = {
+            Mon: [
+                { id: 'w-mon-1', time: '06:30', duration: '60m', name: 'Foundations Barbell Strength', coach: 'Tariq Al-Mansoor', discipline: 'STRENGTH', spotsLeft: 4, capacity: 12 },
+                { id: 'w-mon-2', time: '08:00', duration: '50m', name: 'Turf Conditioning & Sleds', coach: 'Priya Nair', discipline: 'CONDITIONING', spotsLeft: 6, capacity: 16 },
+                { id: 'w-mon-3', time: '18:00', duration: '60m', name: 'Barbell Strength & Power', coach: 'Tariq Al-Mansoor', discipline: 'STRENGTH', spotsLeft: 3, capacity: 12 },
+                { id: 'w-mon-4', time: '19:15', duration: '50m', name: 'Turf Engine & Threshold Intervals', coach: 'Priya Nair', discipline: 'CONDITIONING', spotsLeft: 5, capacity: 16 },
+                { id: 'w-mon-5', time: '20:30', duration: '45m', name: 'Contrast Recovery & Mobility Reset', coach: 'Claire Beaumont', discipline: 'RECOVERY', spotsLeft: 0, capacity: 10 }
+            ],
+            Tue: [
+                { id: 'w-tue-1', time: '07:00', duration: '45m', name: 'Morning Joint Mobility & Flow', coach: 'Claire Beaumont', discipline: 'RECOVERY', spotsLeft: 5, capacity: 12 },
+                { id: 'w-tue-2', time: '12:15', duration: '45m', name: 'Express Strength & Core', coach: 'Devon Brooks', discipline: 'COACHING', spotsLeft: 2, capacity: 8 },
+                { id: 'w-tue-3', time: '18:30', duration: '50m', name: 'VO2 & Anaerobic Conditioning', coach: 'Priya Nair', discipline: 'CONDITIONING', spotsLeft: 4, capacity: 16 }
+            ],
+            Wed: [
+                { id: 'w-wed-1', time: '06:30', duration: '60m', name: 'Upper/Lower Hypertrophy Lab', coach: 'Tariq Al-Mansoor', discipline: 'STRENGTH', spotsLeft: 5, capacity: 12 },
+                { id: 'w-wed-2', time: '18:00', duration: '60m', name: 'Athletic Agility & Power', coach: 'Devon Brooks', discipline: 'COACHING', spotsLeft: 3, capacity: 10 },
+                { id: 'w-wed-3', time: '19:30', duration: '45m', name: 'Sauna & Cold Plunge Contrast', coach: 'Claire Beaumont', discipline: 'RECOVERY', spotsLeft: 2, capacity: 10 }
+            ],
+            Thu: [
+                { id: 'w-thu-1', time: '07:00', duration: '50m', name: 'Tempo Erg & Turf Intervals', coach: 'Priya Nair', discipline: 'CONDITIONING', spotsLeft: 7, capacity: 16 },
+                { id: 'w-thu-2', time: '18:00', duration: '60m', name: 'Deadlift, Hinge & Posterior Chain', coach: 'Tariq Al-Mansoor', discipline: 'STRENGTH', spotsLeft: 2, capacity: 12 },
+                { id: 'w-thu-3', time: '19:15', duration: '60m', name: 'Small-Group Performance Pod', coach: 'Devon Brooks', discipline: 'COACHING', spotsLeft: 1, capacity: 8 }
+            ],
+            Fri: [
+                { id: 'w-fri-1', time: '06:30', duration: '60m', name: 'Full-Body Strength Circuit', coach: 'Tariq Al-Mansoor', discipline: 'STRENGTH', spotsLeft: 6, capacity: 12 },
+                { id: 'w-fri-2', time: '17:30', duration: '50m', name: 'Friday Finishers & Turf Relay', coach: 'Priya Nair', discipline: 'CONDITIONING', spotsLeft: 4, capacity: 16 },
+                { id: 'w-fri-3', time: '18:45', duration: '45m', name: 'Unwind Mobility & Breathwork', coach: 'Claire Beaumont', discipline: 'RECOVERY', spotsLeft: 6, capacity: 12 }
+            ],
+            Sat: [
+                { id: 'w-sat-1', time: '08:30', duration: '60m', name: 'Saturday Strength & Conditioning', coach: 'Tariq Al-Mansoor', discipline: 'STRENGTH', spotsLeft: 3, capacity: 14 },
+                { id: 'w-sat-2', time: '10:00', duration: '50m', name: 'Team Turf Endurance Session', coach: 'Priya Nair', discipline: 'CONDITIONING', spotsLeft: 5, capacity: 16 },
+                { id: 'w-sat-3', time: '11:15', duration: '45m', name: 'Recovery & Contrast Lounge', coach: 'Claire Beaumont', discipline: 'RECOVERY', spotsLeft: 4, capacity: 10 }
+            ],
+            Sun: [
+                { id: 'w-sun-1', time: '09:00', duration: '45m', name: 'Sunday Reset Mobility & Sauna', coach: 'Claire Beaumont', discipline: 'RECOVERY', spotsLeft: 7, capacity: 12 },
+                { id: 'w-sun-2', time: '10:30', duration: '60m', name: '1-on-1 & Semi-Private Check-Ins', coach: 'Devon Brooks', discipline: 'COACHING', spotsLeft: 3, capacity: 8 }
+            ]
+        };
+
+        const coachesData = [
+            {
+                initials: 'TA',
+                name: 'Tariq Al-Mansoor',
+                role: 'Director of Strength & Hypertrophy',
+                certs: 'CSCS • USAW L2',
+                bio: '11 years coaching strength athletes and busy professionals on progressive barbell mechanics and sustainable lean mass.'
+            },
+            {
+                initials: 'PN',
+                name: 'Priya Nair',
+                role: 'Lead Conditioning & Energy Systems Coach',
+                certs: 'EXOS XPS • Precision Nutrition',
+                bio: 'Specializes in aerobic threshold development, turf speed mechanics, and pacing strategies for endurance and court sports.'
+            },
+            {
+                initials: 'CB',
+                name: 'Claire Beaumont',
+                role: 'Head of Mobility & Contrast Recovery',
+                certs: 'FRCms • Breathwork Specialist',
+                bio: 'Focuses on joint range expansion, spinal decompression, and structured cold-heat exposure for faster recovery.'
+            },
+            {
+                initials: 'DB',
+                name: 'Devon Brooks',
+                role: 'Senior Performance & 1-on-1 Coach',
+                certs: 'NASM-PES • FMS L2',
+                bio: 'Bridges movement diagnostics and personalized training blocks for athletes returning from injury or chasing new PRs.'
+            }
+        ];
+
+        const membershipPlans = [
+            {
+                id: 'foundation',
+                name: 'Foundation',
+                tagline: 'Essential floor access & structured starter programming.',
+                monthlyPrice: 89,
+                annualPrice: 71,
+                featured: false,
+                features: [
+                    'Full access to 28,000 sq. ft. training floor',
+                    '2 coached small-group classes per week',
+                    'Onboarding movement & goal session',
+                    'Mobile workout log & progress tracking'
+                ]
+            },
+            {
+                id: 'performance',
+                name: 'Performance',
+                tagline: 'Unlimited classes plus weekly recovery & lab insights.',
+                monthlyPrice: 139,
+                annualPrice: 111,
+                featured: true,
+                features: [
+                    'Unlimited strength, turf & mobility classes',
+                    '4 contrast therapy (sauna & plunge) visits / mo',
+                    'Quarterly force-plate & VO2 readiness check',
+                    'Priority 24-hour booking window for peak slots'
+                ]
+            },
+            {
+                id: 'all-access',
+                name: 'All-Access + Recovery',
+                tagline: 'Complete recovery suite, 1-on-1 check-ins & guest perks.',
+                monthlyPrice: 199,
+                annualPrice: 159,
+                featured: false,
+                features: [
+                    'Unlimited training classes + unlimited recovery suite',
+                    'Two 1-on-1 coaching & programming sessions / mo',
+                    'Personalized 8-week training & recovery plan',
+                    '2 complimentary guest trial passes each month'
+                ]
+            }
+        ];
+
+        const faqData = [
+            {
+                q: 'What does a Free Trial Pass include?',
+                a: 'Your trial includes a full club tour, a brief goal and movement check-in with a coach, and spot entry into one coached class or open-floor session so you can experience the coaching quality firsthand.'
+            },
+            {
+                q: 'Do I need prior barbell or athletic experience to join classes?',
+                a: 'No. Every class is scaled by load, tempo, and movement variation. Coaches adjust weights and progressions on the floor so beginners train safely alongside experienced lifters.'
+            },
+            {
+                q: 'How does the live floor capacity meter work?',
+                a: 'Turnstile and zone check-in counters estimate occupancy across the Strength Floor, Conditioning Turf, and Recovery & Sauna zones so you can pick quieter windows or plan peak sessions.'
+            },
+            {
+                q: 'Can I switch between Monthly and Annual billing or pause my membership?',
+                a: 'Yes. Members can switch billing cycles at renewal, and travel or recovery pauses can be arranged smoothly with zero hidden cancellation traps.'
+            }
+        ];
+
+        // --- APPLICATION STATE ---
+        const state = {
+            selectedZoneId: 'ALL',
+            searchQuery: '',
+            reservedClassIds: new Set(['cls-1']),
+            waitlistedClassIds: new Set(),
+            programFilter: 'ALL',
+            scheduleDay: 'Mon',
+            scheduleDiscipline: 'ALL',
+            billingCycle: 'MONTHLY',
+            openFaqIndex: 0
+        };
+
+        // --- 1. CAPACITY BAR ---
+        function renderCapacityBar() {
+            const container = document.getElementById('capacity-zones-container');
+            container.innerHTML = capacityZones.map(z => {
+                const isSelected = state.selectedZoneId === z.id;
+                let badgeTone = 'text-brand-emerald bg-emerald-50 border-emerald-200';
+                if (z.pct >= 75) badgeTone = 'text-brand-coral bg-orange-50 border-orange-200';
+                else if (z.pct >= 55) badgeTone = 'text-brand-royal bg-blue-50 border-blue-200';
+
+                return `
+                    <button type="button" onclick="toggleZoneFocus('${z.id}')" aria-pressed="${isSelected}"
+                        class="shrink-0 inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-bold transition cursor-pointer ${isSelected ? 'bg-brand-ink text-white border-brand-ink shadow-2xs' : 'bg-brand-subtle/80 hover:bg-brand-subtle text-brand-ink border-brand-border'}">
+                        <span>${z.name}:</span>
+                        <span class="font-extrabold ${isSelected ? 'text-emerald-300' : ''}">${z.pct}%</span>
+                        <span class="hidden sm:inline text-[10px] px-1.5 py-0.2 rounded ${isSelected ? 'bg-white/15 text-white' : badgeTone}">${z.status}</span>
+                    </button>`;
+            }).join('');
+        }
+
+        function toggleZoneFocus(zoneId) {
+            state.selectedZoneId = state.selectedZoneId === zoneId ? 'ALL' : zoneId;
+            renderCapacityBar();
+            if (state.selectedZoneId !== 'ALL') {
+                const z = capacityZones.find(item => item.id === zoneId);
+                if (z) showToast(`${z.name} is currently at ${z.pct}% capacity (${z.status})`);
+            }
+        }
+
+        function refreshZoneCapacity() {
+            capacityZones.forEach(z => {
+                const delta = Math.floor(Math.random() * 11) - 5; // -5 to +5
+                z.pct = Math.max(24, Math.min(94, z.pct + delta));
+                if (z.pct >= 78) z.status = 'Filling Fast';
+                else if (z.pct >= 52) z.status = 'Moderate';
+                else z.status = 'Open';
+            });
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('capacity-last-sync').textContent = `Synced ${hh}:${mm}:${ss}`;
+            renderCapacityBar();
+            showToast('Live zone capacity refreshed');
+        }
+
+        // --- 2. HERO FEATURED CLASSES ---
+        function toggleClassReservation(classId) {
+            const cls = featuredClasses.find(c => c.id === classId);
+            if (!cls) return;
+
+            if (state.reservedClassIds.has(classId)) {
+                state.reservedClassIds.delete(classId);
+                cls.spotsLeft = Math.min(cls.totalSpots, cls.spotsLeft + 1);
+                showToast(`Canceled spot for ${cls.title} (${cls.time})`);
+            } else if (cls.spotsLeft > 0) {
+                state.reservedClassIds.add(classId);
+                cls.spotsLeft = Math.max(0, cls.spotsLeft - 1);
+                showToast(`Spot reserved: ${cls.title} at ${cls.time}`);
+            } else {
+                if (state.waitlistedClassIds.has(classId)) {
+                    state.waitlistedClassIds.delete(classId);
+                    showToast(`Removed from waitlist for ${cls.title}`);
+                } else {
+                    state.waitlistedClassIds.add(classId);
+                    showToast(`Joined waitlist for ${cls.title} (${cls.time})`);
+                }
+            }
+            renderFeaturedClasses();
+            renderScheduleRows();
+        }
+
+        function renderFeaturedClasses() {
+            const listEl = document.getElementById('featured-classes-list');
+            listEl.innerHTML = featuredClasses.map(cls => {
+                const isReserved = state.reservedClassIds.has(cls.id);
+                const isWaitlisted = state.waitlistedClassIds.has(cls.id);
+                const isFull = cls.spotsLeft === 0 && !isReserved;
+
+                let statusText = `${cls.spotsLeft} of ${cls.totalSpots} spots left`;
+                let statusColor = 'text-brand-emerald';
+                if (isReserved) {
+                    statusText = 'Spot Reserved • Checked In';
+                    statusColor = 'text-brand-royal';
+                } else if (isFull) {
+                    statusText = 'Class Full • Waitlist Open';
+                    statusColor = 'text-brand-coral';
+                }
+
+                let btnLabel = 'Reserve Spot';
+                let btnStyle = 'bg-brand-royal hover:bg-blue-800 text-white';
+                if (isReserved) {
+                    btnLabel = 'Reserved ✓';
+                    btnStyle = 'bg-emerald-50 hover:bg-emerald-100 text-brand-emerald border border-emerald-200';
+                } else if (isFull) {
+                    btnLabel = isWaitlisted ? 'On Waitlist ✓' : 'Join Waitlist';
+                    btnStyle = isWaitlisted
+                        ? 'bg-amber-50 hover:bg-amber-100 text-brand-amber border border-amber-200'
+                        : 'bg-brand-subtle hover:bg-slate-200 text-brand-ink border border-brand-border';
+                }
+
+                return `
+                    <div class="p-4 rounded-xl bg-brand-subtle/60 border border-brand-border flex items-center justify-between gap-3 transition hover:border-blue-200">
+                        <div class="min-w-0 space-y-1">
+                            <div class="flex items-center gap-2 text-[11px] font-bold">
+                                <span class="px-2 py-0.5 rounded bg-white border border-brand-border font-display font-extrabold text-brand-ink">${cls.time}</span>
+                                <span class="text-brand-secondary truncate">${cls.zone}</span>
+                            </div>
+                            <h3 class="font-display font-bold text-sm sm:text-base text-brand-ink truncate">${cls.title}</h3>
+                            <div class="text-[11px] text-brand-muted truncate">with <strong class="text-brand-secondary">${cls.coach}</strong> • <span class="font-bold ${statusColor}">${statusText}</span></div>
+                        </div>
+                        <button type="button" onclick="toggleClassReservation('${cls.id}')"
+                            class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${btnStyle}">
+                            ${btnLabel}
+                        </button>
+                    </div>`;
+            }).join('');
+
+            const totalReserved = state.reservedClassIds.size + state.waitlistedClassIds.size;
+            document.getElementById('reserved-spots-summary').textContent =
+                totalReserved === 1 ? '1 active booking / waitlist today' : `${totalReserved} active bookings / waitlists today`;
+        }
+
+        // --- 3. PROGRAMS GRID & DETAILS MODAL ---
+        function setProgramFilter(filterKey) {
+            state.programFilter = filterKey;
+            document.querySelectorAll('.prog-pill').forEach(btn => {
+                btn.className = btn.dataset.progFilter === filterKey
+                    ? 'prog-pill bg-brand-ink text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition cursor-pointer shrink-0'
+                    : 'prog-pill bg-brand-surface border border-brand-border hover:bg-brand-subtle text-brand-secondary text-xs font-semibold px-3.5 py-1.5 rounded-full transition cursor-pointer shrink-0';
+            });
+            renderProgramsGrid();
+        }
+
+        function renderProgramsGrid() {
+            const grid = document.getElementById('programs-grid');
+            const q = state.searchQuery.trim().toLowerCase();
+
+            const filtered = programsData.filter(p => {
+                const okDisc = state.programFilter === 'ALL' || p.discipline === state.programFilter;
+                if (!okDisc) return false;
+                if (!q) return true;
+                return p.title.toLowerCase().includes(q)
+                    || p.badgeLabel.toLowerCase().includes(q)
+                    || p.summary.toLowerCase().includes(q)
+                    || p.level.toLowerCase().includes(q);
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-brand-surface border border-brand-border rounded-2xl p-8 text-center text-xs text-brand-secondary">No training programs match your current filter.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => `
+                <article class="bg-brand-surface border border-brand-border hover:border-blue-300 rounded-2xl p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${p.badgeClass}">
+                                ${p.badgeLabel}
+                            </span>
+                            <span class="text-[11px] font-bold text-brand-muted">${p.level}</span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-lg text-brand-ink leading-snug">${p.title}</h3>
+                        <p class="text-xs text-brand-secondary leading-relaxed">${p.summary}</p>
+                    </div>
+
+                    <div class="space-y-3 pt-3 border-t border-brand-border">
+                        <div class="flex items-center justify-between text-[11px] font-bold text-brand-ink">
+                            <span class="inline-flex items-center gap-1 text-brand-secondary"><i data-lucide="clock" class="w-3.5 h-3.5 text-brand-royal"></i> ${p.duration}</span>
+                            <span>${p.cadence}</span>
+                        </div>
+                        <button type="button" onclick="openProgramModal('${p.id}')"
+                            class="w-full py-2 px-3 rounded-xl bg-brand-subtle hover:bg-blue-50 border border-brand-border hover:border-blue-200 text-xs font-bold text-brand-ink hover:text-brand-royal transition cursor-pointer inline-flex items-center justify-center gap-1.5">
+                            <span>View Program Details</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function openProgramModal(programId) {
+            const p = programsData.find(item => item.id === programId);
+            if (!p) return;
+
+            document.getElementById('prog-modal-badge').textContent = `${p.badgeLabel} • ${p.duration}`;
+            document.getElementById('prog-modal-body').innerHTML = `
+                <div class="space-y-2">
+                    <h2 id="prog-modal-title" class="font-display text-2xl font-bold text-brand-ink">${p.title}</h2>
+                    <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-brand-secondary">
+                        <span class="px-2.5 py-0.5 rounded bg-brand-subtle border border-brand-border">${p.level}</span>
+                        <span class="px-2.5 py-0.5 rounded bg-brand-subtle border border-brand-border">${p.cadence}</span>
+                    </div>
+                </div>
+
+                <p class="text-sm text-brand-secondary leading-relaxed">${p.summary}</p>
+
+                <div class="space-y-2">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-brand-ink">What You’ll Achieve</div>
+                    <ul class="space-y-2 text-xs">
+                        ${p.outcomes.map(o => `
+                            <li class="p-3 rounded-xl bg-brand-subtle/70 border border-brand-border flex items-start gap-2 font-medium text-brand-ink">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-emerald shrink-0 mt-0.5"></i>
+                                <span>${o}</span>
+                            </li>`).join('')}
+                    </ul>
+                </div>
+
+                <div class="pt-3 border-t border-brand-border flex flex-col sm:flex-row gap-2.5 justify-end">
+                    <button type="button" onclick="closeProgramModal()" class="px-4 py-2.5 rounded-xl bg-brand-subtle hover:bg-slate-200 text-xs font-bold text-brand-ink cursor-pointer">
+                        Close
+                    </button>
+                    <button type="button" onclick="bookFromProgram('${p.badgeLabel}')" class="px-5 py-2.5 rounded-xl bg-brand-royal hover:bg-blue-800 text-xs font-bold text-white shadow-xs cursor-pointer">
+                        Book Trial For This Track
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('program-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeProgramModal() {
+            document.getElementById('program-modal').classList.add('hidden');
+        }
+
+        function bookFromProgram(focusLabel) {
+            closeProgramModal();
+            openBookingModal({ mode: 'TRIAL', goal: focusLabel });
+        }
+
+        // --- 4. WEEKLY SCHEDULE & COACHES ---
+        function renderScheduleDays() {
+            const bar = document.getElementById('schedule-days-bar');
+            bar.innerHTML = daysOfWeek.map(day => {
+                const active = state.scheduleDay === day;
+                return `
+                    <button type="button" onclick="setScheduleDay('${day}')"
+                        class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer shrink-0 ${active ? 'bg-brand-royal text-white shadow-2xs' : 'bg-brand-subtle hover:bg-slate-200 text-brand-secondary hover:text-brand-ink'}">
+                        ${day}
+                    </button>`;
+            }).join('');
+        }
+
+        function setScheduleDay(day) {
+            state.scheduleDay = day;
+            renderScheduleDays();
+            renderScheduleRows();
+        }
+
+        function setScheduleDiscipline(disc) {
+            state.scheduleDiscipline = disc;
+            renderScheduleRows();
+        }
+
+        function toggleWeeklyClassSpot(itemId, title, time, day) {
+            if (state.reservedClassIds.has(itemId)) {
+                state.reservedClassIds.delete(itemId);
+                showToast(`Canceled ${title} (${day} ${time})`);
+            } else {
+                state.reservedClassIds.add(itemId);
+                showToast(`Reserved ${title} for ${day} at ${time}`);
+            }
+            renderScheduleRows();
+            renderFeaturedClasses();
+        }
+
+        function renderScheduleRows() {
+            const container = document.getElementById('schedule-rows-container');
+            const q = state.searchQuery.trim().toLowerCase();
+            const dayClasses = weeklyScheduleData[state.scheduleDay] || [];
+
+            const filtered = dayClasses.filter(c => {
+                const okDisc = state.scheduleDiscipline === 'ALL' || c.discipline === state.scheduleDiscipline;
+                if (!okDisc) return false;
+                if (!q) return true;
+                return c.name.toLowerCase().includes(q)
+                    || c.coach.toLowerCase().includes(q)
+                    || c.discipline.toLowerCase().includes(q);
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="p-6 rounded-xl bg-brand-subtle/60 border border-brand-border text-center text-xs text-brand-secondary">No classes match this day, discipline, or search filter.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(c => {
+                const isReserved = state.reservedClassIds.has(c.id);
+                const displayedSpots = isReserved ? Math.max(0, c.spotsLeft - 1) : c.spotsLeft;
+
+                return `
+                    <div class="p-3.5 sm:px-4 rounded-xl border transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isReserved ? 'bg-blue-50/50 border-blue-200' : 'bg-brand-subtle/50 border-brand-border hover:border-blue-200'}">
+                        <div class="flex items-start sm:items-center gap-3.5">
+                            <div class="bg-white border border-brand-border rounded-xl px-2.5 py-1.5 text-center shrink-0 min-w-[66px]">
+                                <div class="font-display font-extrabold text-sm text-brand-ink">${c.time}</div>
+                                <div class="text-[10px] font-bold text-brand-muted">${c.duration}</div>
+                            </div>
+                            <div>
+                                <div class="font-display font-bold text-sm text-brand-ink">${c.name}</div>
+                                <div class="text-xs text-brand-secondary">Coach ${c.coach} • <span class="font-semibold text-brand-muted">${c.discipline}</span></div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-brand-border">
+                            <span class="text-[11px] font-bold ${isReserved ? 'text-brand-royal' : (displayedSpots > 0 ? 'text-brand-emerald' : 'text-brand-coral')}">
+                                ${isReserved ? 'Reserved ✓' : (displayedSpots > 0 ? `${displayedSpots} open` : 'Waitlist')}
+                            </span>
+                            <button type="button" onclick="toggleWeeklyClassSpot('${c.id}', '${c.name.replace(/'/g, "\\'")}', '${c.time}', '${state.scheduleDay}')"
+                                class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${isReserved ? 'bg-emerald-100 text-brand-emerald border border-emerald-200' : 'bg-brand-royal hover:bg-blue-800 text-white'}">
+                                ${isReserved ? 'Cancel' : 'Book Spot'}
+                            </button>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function renderCoaches() {
+            const container = document.getElementById('coaches-list');
+            const q = state.searchQuery.trim().toLowerCase();
+
+            const filtered = coachesData.filter(ch => {
+                if (!q) return true;
+                return ch.name.toLowerCase().includes(q)
+                    || ch.role.toLowerCase().includes(q)
+                    || ch.certs.toLowerCase().includes(q)
+                    || ch.bio.toLowerCase().includes(q);
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="p-5 rounded-xl bg-brand-subtle/60 border border-brand-border text-center text-xs text-brand-secondary">No coaches match "${state.searchQuery}".</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(ch => `
+                <div class="p-4 rounded-xl bg-brand-subtle/60 border border-brand-border space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-royal to-blue-800 text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+                                ${ch.initials}
+                            </span>
+                            <div>
+                                <h3 class="font-display font-bold text-sm text-brand-ink">${ch.name}</h3>
+                                <p class="text-[11px] font-semibold text-brand-secondary">${ch.role}</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-extrabold text-brand-royal bg-blue-50 border border-blue-200 px-2 py-0.5 rounded shrink-0">
+                            ${ch.certs}
+                        </span>
+                    </div>
+                    <p class="text-xs text-brand-secondary leading-relaxed">${ch.bio}</p>
+                </div>
+            `).join('');
+        }
+
+        // --- 5. MEMBERSHIP PLANS & BILLING TOGGLE ---
+        function setBillingCycle(cycle) {
+            state.billingCycle = cycle;
+            const monthlyBtn = document.getElementById('billing-monthly-btn');
+            const annualBtn = document.getElementById('billing-annual-btn');
+
+            if (cycle === 'MONTHLY') {
+                monthlyBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-royal text-white transition cursor-pointer';
+                annualBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-brand-secondary hover:text-brand-ink transition cursor-pointer flex items-center gap-1.5';
+            } else {
+                annualBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-royal text-white transition cursor-pointer flex items-center gap-1.5';
+                monthlyBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-brand-secondary hover:text-brand-ink transition cursor-pointer';
+            }
+            renderMembershipCards();
+        }
+
+        function renderMembershipCards() {
+            const grid = document.getElementById('membership-cards-grid');
+            const isAnnual = state.billingCycle === 'ANNUAL';
+
+            grid.innerHTML = membershipPlans.map(plan => {
+                const price = isAnnual ? plan.annualPrice : plan.monthlyPrice;
+                const annualSavings = (plan.monthlyPrice - plan.annualPrice) * 12;
+
+                return `
+                    <div class="bg-brand-surface rounded-2xl p-6 flex flex-col justify-between space-y-6 transition ${plan.featured ? 'border-2 border-brand-royal ring-4 ring-blue-600/10 shadow-md' : 'border border-brand-border shadow-2xs'}">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-display text-xl font-bold text-brand-ink">${plan.name}</h3>
+                                ${plan.featured
+                                    ? '<span class="bg-blue-50 border border-blue-200 text-brand-royal text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">Most Popular</span>'
+                                    : ''}
+                            </div>
+
+                            <p class="text-xs text-brand-secondary">${plan.tagline}</p>
+
+                            <div class="pt-1">
+                                <div class="flex items-baseline gap-1.5">
+                                    <span class="font-display font-extrabold text-3xl text-brand-ink">$${price}</span>
+                                    <span class="text-xs font-semibold text-brand-muted">/ month</span>
+                                </div>
+                                <p class="text-[11px] font-semibold mt-1 ${isAnnual ? 'text-brand-emerald' : 'text-brand-muted'}">
+                                    ${isAnnual ? `Billed annually • Saves $${annualSavings}/yr` : `Billed monthly • $${plan.annualPrice}/mo on annual plan`}
+                                </p>
+                            </div>
+
+                            <ul class="space-y-2.5 pt-3 border-t border-brand-border text-xs">
+                                ${plan.features.map(f => `
+                                    <li class="flex items-start gap-2 text-brand-ink font-medium">
+                                        <i data-lucide="check" class="w-4 h-4 text-brand-emerald shrink-0 mt-0.5"></i>
+                                        <span>${f}</span>
+                                    </li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <button type="button" onclick="openBookingModal({ mode: 'PLAN', planName: '${plan.name} Membership (${isAnnual ? 'Annual' : 'Monthly'})' })"
+                            class="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${plan.featured ? 'bg-brand-royal hover:bg-blue-800 text-white shadow-xs' : 'bg-brand-subtle hover:bg-blue-50 border border-brand-border hover:border-blue-200 text-brand-ink hover:text-brand-royal'}">
+                            Select ${plan.name}
+                        </button>
+                    </div>`;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // --- 6. FAQ ACCORDION ---
+        function renderFaqAccordion() {
+            const container = document.getElementById('faq-accordion');
+            container.innerHTML = faqData.map((item, idx) => {
+                const isOpen = state.openFaqIndex === idx;
+                return `
+                    <div class="bg-brand-surface border border-brand-border rounded-2xl overflow-hidden shadow-2xs">
+                        <button type="button" onclick="toggleFaqItem(${idx})" aria-expanded="${isOpen}"
+                            class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-display font-bold text-sm text-brand-ink hover:bg-brand-subtle/50 transition cursor-pointer">
+                            <span>${item.q}</span>
+                            <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4 text-brand-royal shrink-0"></i>
+                        </button>
+                        <div class="${isOpen ? 'block' : 'hidden'} px-5 pb-4 pt-1 text-xs sm:text-sm text-brand-secondary leading-relaxed border-t border-brand-border/60">
+                            ${item.a}
+                        </div>
+                    </div>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function toggleFaqItem(idx) {
+            state.openFaqIndex = state.openFaqIndex === idx ? null : idx;
+            renderFaqAccordion();
+        }
+
+        // --- 7. BOOKING MODAL, NEWSLETTER & TOAST ---
+        function openBookingModal(opts = {}) {
+            const modal = document.getElementById('booking-modal');
+            const kicker = document.getElementById('booking-modal-kicker');
+            const title = document.getElementById('booking-modal-title');
+            const subtitle = document.getElementById('booking-modal-subtitle');
+            const planSelect = document.getElementById('booking-plan');
+            const goalSelect = document.getElementById('booking-goal');
+
+            if (opts.mode === 'PLAN' && opts.planName) {
+                kicker.textContent = 'MEMBERSHIP ENROLLMENT';
+                title.textContent = `Join ${opts.planName}`;
+                subtitle.textContent = 'Lock in your rate with a walkthrough or instant onboarding slot.';
+                if (opts.planName.includes('Foundation')) planSelect.value = 'Foundation Membership';
+                else if (opts.planName.includes('Performance')) planSelect.value = 'Performance Membership';
+                else if (opts.planName.includes('All-Access')) planSelect.value = 'All-Access + Recovery';
+            } else {
+                kicker.textContent = 'COMPLIMENTARY CLUB PASS';
+                title.textContent = 'Start Your Free Trial Pass';
+                subtitle.textContent = 'Includes one coached session, movement & goal check-in, and full club walkthrough.';
+                planSelect.value = 'Complimentary 1-Day Trial Pass';
+            }
+
+            if (opts.goal) {
+                const matchedOption = Array.from(goalSelect.options).find(o => o.value === opts.goal);
+                if (matchedOption) goalSelect.value = opts.goal;
+            }
+
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+        }
+
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('booking-name').value.trim() || 'Guest';
+            const planVal = document.getElementById('booking-plan').value;
+            const timeVal = document.getElementById('booking-time').value;
+            closeBookingModal();
+            document.getElementById('booking-form').reset();
+            showToast(`Confirmed for ${nameVal}: ${planVal} (${timeVal})`);
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('newsletter-email');
+            const feedback = document.getElementById('newsletter-feedback');
+            feedback.textContent = `✓ Subscribed ${emailInput.value.trim()} to the Vanguard Performance Dispatch.`;
+            feedback.classList.remove('hidden');
+            emailInput.value = '';
+            showToast('Subscribed to Vanguard Athletic updates');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-nav').classList.add('hidden');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-banner');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window._vgToastTimer);
+            window._vgToastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        // --- INITIALIZATION & EVENT LISTENERS ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderCapacityBar();
+            renderFeaturedClasses();
+            renderProgramsGrid();
+            renderScheduleDays();
+            renderScheduleRows();
+            renderCoaches();
+            renderMembershipCards();
+            renderFaqAccordion();
+
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-nav').classList.toggle('hidden');
+            });
+
+            ['global-search-input', 'mobile-search-input'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', (e) => {
+                        state.searchQuery = e.target.value;
+                        renderProgramsGrid();
+                        renderScheduleRows();
+                        renderCoaches();
+                    });
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeProgramModal();
+                    closeBookingModal();
+                }
+            });
+
+            document.getElementById('program-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'program-modal') closeProgramModal();
+            });
+
+            document.getElementById('booking-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'booking-modal') closeBookingModal();
+            });
+        });
+    </script>
+</body>
+</html>
